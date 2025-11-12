@@ -1,14 +1,24 @@
 import { TodoList } from "@/components/TodoList";
+import { CheckCircle2 } from "lucide-react";
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
-      <div className="w-full max-w-2xl space-y-6">
-        <div className="text-center">
-          <h1 className="mb-2 text-4xl font-bold">Todo App</h1>
-          <p className="text-muted-foreground">Manage your tasks efficiently</p>
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
+      <div className="container mx-auto px-4 py-12">
+        <div className="flex flex-col items-center space-y-8">
+          <div className="text-center space-y-4">
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <CheckCircle2 className="h-12 w-12 text-primary" />
+              <h1 className="text-5xl font-bold bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
+                Todo App
+              </h1>
+            </div>
+            <p className="text-lg text-muted-foreground max-w-md mx-auto">
+              A simple and beautiful way to manage your daily tasks. Add, complete, and organize your todos effortlessly.
+            </p>
+          </div>
+          <TodoList />
         </div>
-        <TodoList />
       </div>
     </div>
   );

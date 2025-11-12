@@ -22,9 +22,6 @@ export const TodoList = () => {
   const { data: todos = [], isLoading } = useQuery({
     queryKey: ["todos"],
     queryFn: async () => {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) throw new Error("Not authenticated");
-
       const { data, error } = await supabase
         .from("todos")
         .select("*")
@@ -37,12 +34,9 @@ export const TodoList = () => {
 
   const addTodoMutation = useMutation({
     mutationFn: async (title: string) => {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) throw new Error("Not authenticated");
-
       const { error } = await supabase
         .from("todos")
-        .insert({ title, user_id: user.id });
+        .insert({ title });
 
       if (error) throw error;
     },
@@ -103,21 +97,21 @@ export const TodoList = () => {
   }
 
   return (
-    <Card className="w-full max-w-2xl">
-      <CardHeader>
-        <CardTitle>My Todos</CardTitle>
+    <Card className="w-full max-w-2xl shadow-lg">
+      <CardHeader className="border-b bg-card/50">
+        <CardTitle className="text-2xl">My Todos</CardTitle>
       </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-4 pt-6">
         <form onSubmit={handleAddTodo} className="flex gap-2">
           <Input
             type="text"
-            placeholder="Add a new todo..."
+            placeholder="What needs to be done?"
             value={newTodo}
             onChange={(e) => setNewTodo(e.target.value)}
-            className="flex-1"
+            className="flex-1 h-12 text-base"
           />
-          <Button type="submit" disabled={addTodoMutation.isPending}>
-            <Plus className="h-4 w-4 mr-2" />
+          <Button type="submit" disabled={addTodoMutation.isPending} className="h-12 px-6">
+            <Plus className="h-5 w-5 mr-2" />
             Add
           </Button>
         </form>
@@ -131,17 +125,18 @@ export const TodoList = () => {
             todos.map((todo) => (
               <div
                 key={todo.id}
-                className="flex items-center gap-3 p-3 rounded-lg border bg-card hover:bg-accent/50 transition-colors"
+                className="flex items-center gap-4 p-4 rounded-lg border bg-card hover:bg-accent/50 transition-all hover:shadow-md group"
               >
                 <Checkbox
                   checked={todo.completed}
                   onCheckedChange={() =>
                     toggleTodoMutation.mutate({ id: todo.id, completed: todo.completed })
                   }
+                  className="h-5 w-5"
                 />
                 <span
-                  className={`flex-1 ${
-                    todo.completed ? "line-through text-muted-foreground" : ""
+                  className={`flex-1 text-base ${
+                    todo.completed ? "line-through text-muted-foreground" : "text-foreground"
                   }`}
                 >
                   {todo.title}
@@ -151,6 +146,7 @@ export const TodoList = () => {
                   size="icon"
                   onClick={() => deleteTodoMutation.mutate(todo.id)}
                   disabled={deleteTodoMutation.isPending}
+                  className="opacity-0 group-hover:opacity-100 transition-opacity"
                 >
                   <Trash2 className="h-4 w-4 text-destructive" />
                 </Button>
