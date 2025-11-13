@@ -14,27 +14,27 @@ export type Database = {
   }
   public: {
     Tables: {
-      todos: {
+      waitlist: {
         Row: {
-          completed: boolean
+          company: string | null
           created_at: string
+          email: string
           id: string
-          title: string
-          user_id: string | null
+          name: string | null
         }
         Insert: {
-          completed?: boolean
+          company?: string | null
           created_at?: string
+          email: string
           id?: string
-          title: string
-          user_id?: string | null
+          name?: string | null
         }
         Update: {
-          completed?: boolean
+          company?: string | null
           created_at?: string
+          email?: string
           id?: string
-          title?: string
-          user_id?: string | null
+          name?: string | null
         }
         Relationships: []
       }

@@ -1,0 +1,18 @@
+[Unit]
+Description=Reframe Pi Client - Person detection and ad display
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/reframe/pi-client
+Environment="PATH=/home/pi/reframe/pi-client/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+ExecStart=/home/pi/reframe/pi-client/venv/bin/python main.py --config config.yaml
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

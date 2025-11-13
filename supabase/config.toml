@@ -1,1 +1,7 @@
 project_id = "wmthxjlofbomzmjcwhan"
+
+[functions.send-contact-email]
+verify_jwt = false
+
+[functions.notify-waitlist-signup]
+verify_jwt = false

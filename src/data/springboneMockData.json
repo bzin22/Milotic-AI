@@ -1,0 +1,1451 @@
+{
+  "user": {
+    "id": "user-owner-springbone-1",
+    "email": "owner@springbone.com",
+    "name": "Jack Marcus",
+    "role": "restaurant-owner",
+    "restaurantId": "restaurant-springbone-1",
+    "createdAt": "2024-06-01T09:00:00.000Z"
+  },
+  "restaurant": {
+    "id": "restaurant-springbone-1",
+    "name": "Springbone Kitchen",
+    "brandName": "Springbone Kitchen",
+    "logoUrl": "/assets/springbone/logo-springbone.png",
+    "ownerId": "user-owner-springbone-1",
+    "isActive": true,
+    "createdAt": "2024-06-01T09:00:00.000Z",
+    "settings": {
+      "primaryColor": "#2D5F3F",
+      "timezone": "America/New_York",
+      "currency": "USD"
+    }
+  },
+  "locations": [
+    {
+      "id": "location-springbone-nyc-01",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Brookfield Place",
+      "address": "230 Vesey St, New York, NY 10281",
+      "coordinates": {
+        "lat": 40.7132,
+        "lng": -74.0158
+      },
+      "displayId": "SB-NYC-01",
+      "isActive": true,
+      "createdAt": "2024-07-15T12:00:00.000Z"
+    },
+    {
+      "id": "location-springbone-nyc-02",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "NoMad",
+      "address": "175 5th Ave, New York, NY 10010",
+      "coordinates": {
+        "lat": 40.7414,
+        "lng": -73.9899
+      },
+      "displayId": "SB-NYC-02",
+      "isActive": true,
+      "createdAt": "2024-07-15T12:00:00.000Z"
+    }
+  ],
+  "nearbyEvents": [
+    {
+      "id": "event-wtc-memorial",
+      "name": "WTC Memorial Tours",
+      "type": "cultural",
+      "date": "2025-11-10T15:00:00.000Z",
+      "venue": "World Trade Center Memorial",
+      "description": "Daily tours bringing reflective foot traffic to FiDi area.",
+      "distance": 0.3,
+      "coordinates": {
+        "lat": 40.7115,
+        "lng": -74.0134
+      }
+    },
+    {
+      "id": "event-nomad-market",
+      "name": "NoMad Artisan Market",
+      "type": "market-day",
+      "date": "2025-11-09T13:00:00.000Z",
+      "venue": "Madison Square Park",
+      "description": "Weekend artisan market bringing wellness-minded crowds.",
+      "distance": 0.4,
+      "coordinates": {
+        "lat": 40.7423,
+        "lng": -73.9879
+      }
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-springbone-grandmas-chicken",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Grandma's Chicken & Rice",
+      "description": "Chicken thigh, bone broth rice, lemon garlic broccoli, cabbage slaw, cashew white sauce, hot sauce",
+      "price": 13.95,
+      "inStock": true,
+      "createdAt": "2024-08-01T09:00:00.000Z",
+      "category": "Bowls",
+      "images": [
+        {
+          "id": "img-1",
+          "url": "/assets/springbone/grandmas-chicken.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-mexican-bowl",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Mexican Bowl",
+      "description": "Chicken thigh, bone broth rice, black beans, corn salad, guac, feta cheese, hot sauce",
+      "price": 13.95,
+      "inStock": true,
+      "createdAt": "2024-08-02T09:00:00.000Z",
+      "category": "Bowls",
+      "images": [
+        {
+          "id": "img-2",
+          "url": "/assets/springbone/mexican-bowl.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-mediterranean-chicken",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Mediterranean Chicken",
+      "description": "Chicken thigh, herbed quinoa, tahini beet salad, kale mix, hummus, pickled turnips, feta cheese, tzatziki",
+      "price": 14.95,
+      "inStock": true,
+      "createdAt": "2024-08-03T09:00:00.000Z",
+      "category": "Bowls",
+      "images": [
+        {
+          "id": "img-3",
+          "url": "/assets/springbone/mediterranean-chicken.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-honey-dijon-salmon",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Honey Dijon Salmon",
+      "description": "Sustainable salmon, herbed quinoa, romesco cauliflower, marinated cucumbers, romesco sauce",
+      "price": 17.45,
+      "inStock": true,
+      "createdAt": "2024-08-04T09:00:00.000Z",
+      "category": "Bowls",
+      "images": [
+        {
+          "id": "img-4",
+          "url": "/assets/springbone/honey-dijon-salmon.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-beef-picadillo",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Grass-Fed Beef Picadillo",
+      "description": "Grass-fed beef picadillo, herbed quinoa, black beans, pickled turnips, cashew white sauce",
+      "price": 16.95,
+      "inStock": true,
+      "createdAt": "2024-08-05T09:00:00.000Z",
+      "category": "Bowls",
+      "images": [
+        {
+          "id": "img-5",
+          "url": "/assets/springbone/beef-picadillo.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-bbq-chicken",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "BBQ Chicken",
+      "description": "Chicken breast, sweet potato, cabbage slaw, kale mix, pickled turnips, BBQ sauce",
+      "price": 14.95,
+      "inStock": true,
+      "createdAt": "2024-08-06T09:00:00.000Z",
+      "category": "Bowls",
+      "images": [
+        {
+          "id": "img-6",
+          "url": "/assets/springbone/bbq-chicken.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-seasonal-veggie",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Seasonal Veggie Bowl",
+      "description": "Lemon garlic broccoli, sweet potato, kale mix, herbed quinoa, guac, pickled turnips, romesco sauce",
+      "price": 13.95,
+      "inStock": true,
+      "createdAt": "2024-08-07T09:00:00.000Z",
+      "category": "Bowls",
+      "images": [
+        {
+          "id": "img-7",
+          "url": "/assets/springbone/seasonal-veggie.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-chili-tofu",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Chili Tofu Noodle Bowl",
+      "description": "Organic chili tofu, rice noodles, lemon garlic broccoli, marinated cucumber, pickled carrots",
+      "price": 13.95,
+      "inStock": true,
+      "createdAt": "2024-08-08T09:00:00.000Z",
+      "category": "Bowls",
+      "images": [
+        {
+          "id": "img-8",
+          "url": "/assets/springbone/chili-tofu.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-summer-salad",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Summer Salad",
+      "description": "Kale mix, herbed quinoa, corn salad, feta cheese, pickled turnips, red wine vinaigrette",
+      "price": 13.25,
+      "inStock": true,
+      "createdAt": "2024-08-09T09:00:00.000Z",
+      "category": "Bowls",
+      "images": [
+        {
+          "id": "img-9",
+          "url": "/assets/springbone/summer-salad.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-kale-caesar",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Kale Caesar Salad",
+      "description": "Kale mix, red cabbage, cashew Caesar dressing, gluten-free croutons, vegan parm",
+      "price": 11.95,
+      "inStock": true,
+      "createdAt": "2024-08-10T09:00:00.000Z",
+      "category": "Bowls",
+      "images": [
+        {
+          "id": "img-10",
+          "url": "/assets/springbone/kale-caesar.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-byo-bowl",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Build Your Own",
+      "description": "Customize your perfect bowl with your choice of proteins, bases, and toppings",
+      "price": 13.95,
+      "inStock": true,
+      "createdAt": "2024-08-11T09:00:00.000Z",
+      "category": "Bowls",
+      "images": [
+        {
+          "id": "img-11",
+          "url": "/assets/springbone/build-your-own.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-classic-chicken-broth",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Classic Chicken",
+      "description": "Chicken bones slow-simmered with herbs and veggies",
+      "price": 4.95,
+      "inStock": true,
+      "createdAt": "2024-08-12T09:00:00.000Z",
+      "category": "Broth",
+      "images": [
+        {
+          "id": "img-12",
+          "url": "/assets/springbone/classic-chicken-broth.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-immunity-broth",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Immunity Broth",
+      "description": "Classic Chicken Broth, ginger, garlic, vitamin C",
+      "price": 5.95,
+      "inStock": true,
+      "createdAt": "2024-08-13T09:00:00.000Z",
+      "category": "Broth",
+      "images": [
+        {
+          "id": "img-13",
+          "url": "/assets/springbone/immunity-broth.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-liquid-gold",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Liquid Gold",
+      "description": "Classic Chicken Broth, coconut milk, turmeric",
+      "price": 5.95,
+      "inStock": true,
+      "createdAt": "2024-08-14T09:00:00.000Z",
+      "category": "Broth",
+      "images": [
+        {
+          "id": "img-14",
+          "url": "/assets/springbone/liquid-gold.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-chicken-zoodle",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Chicken Zoodle",
+      "description": "Classic Chicken Broth, chicken thigh, zucchini noodles",
+      "price": 9.85,
+      "inStock": true,
+      "createdAt": "2024-08-15T09:00:00.000Z",
+      "category": "Broth",
+      "images": [
+        {
+          "id": "img-15",
+          "url": "/assets/springbone/chicken-zoodle.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-bad-hombre",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Bad Hombre",
+      "description": "Classic Chicken Broth, chicken thigh, bone broth rice, spicy mix",
+      "price": 9.85,
+      "inStock": true,
+      "createdAt": "2024-08-16T09:00:00.000Z",
+      "category": "Broth",
+      "images": [
+        {
+          "id": "img-16",
+          "url": "/assets/springbone/bad-hombre.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-shiitake-roots",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Shiitake Roots",
+      "description": "Shiitakes simmered with root veggies, kombu and herbs",
+      "price": 4.96,
+      "inStock": true,
+      "createdAt": "2024-08-17T09:00:00.000Z",
+      "category": "Broth",
+      "images": [
+        {
+          "id": "img-17",
+          "url": "/assets/springbone/shiitake-roots.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-spicy-vegan",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Spicy Vegan",
+      "description": "Shiitake Roots Broth, garlic, turmeric, spicy mix",
+      "price": 5.95,
+      "inStock": true,
+      "createdAt": "2024-08-18T09:00:00.000Z",
+      "category": "Broth",
+      "images": [
+        {
+          "id": "img-18",
+          "url": "/assets/springbone/spicy-vegan.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-box-of-broth",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Box of Broth",
+      "description": "96oz container of hot broth with spout. Perfect for office settings, friendly gatherings, or to treat yourself for a couple days!",
+      "price": 49.95,
+      "inStock": true,
+      "createdAt": "2024-08-19T09:00:00.000Z",
+      "category": "Broth",
+      "images": [
+        {
+          "id": "img-19",
+          "url": "/assets/springbone/box-of-broth.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-tomato-cheddar-soup",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Tomato Cheddar Soup",
+      "description": "Tomatoes, Kerrygold cheddar, Classic Chicken Broth",
+      "price": 6.95,
+      "inStock": true,
+      "createdAt": "2024-08-20T09:00:00.000Z",
+      "category": "Soup",
+      "images": [
+        {
+          "id": "img-20",
+          "url": "/assets/springbone/tomato-cheddar-soup.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-carrot-ginger-soup",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Carrot Ginger Soup",
+      "description": "Carrot, ginger, onion, Shiitake Roots Broth, coconut milk, turmeric, maple syrup",
+      "price": 6.95,
+      "inStock": true,
+      "createdAt": "2024-08-21T09:00:00.000Z",
+      "category": "Soup",
+      "images": [
+        {
+          "id": "img-21",
+          "url": "/assets/springbone/carrot-ginger-soup.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-black-beans",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Black Beans Side",
+      "description": "Slow-simmered black beans with saut\u00e9ed onions, tomatoes, and garlic",
+      "price": 4.95,
+      "inStock": true,
+      "createdAt": "2024-08-22T09:00:00.000Z",
+      "category": "Sides",
+      "images": [
+        {
+          "id": "img-22",
+          "url": "/assets/springbone/black-beans.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-bone-broth-rice",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Bone Broth Rice Side",
+      "description": "Fragrant basmati rice simmered in our house-made chicken bone broth",
+      "price": 4.95,
+      "inStock": true,
+      "createdAt": "2024-08-23T09:00:00.000Z",
+      "category": "Sides",
+      "images": [
+        {
+          "id": "img-23",
+          "url": "/assets/springbone/bone-broth-rice.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-cabbage-slaw",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Cabbage Slaw Side",
+      "description": "A crisp and colorful mix of green and red cabbage, carrots, and chives",
+      "price": 4.95,
+      "inStock": true,
+      "createdAt": "2024-08-24T09:00:00.000Z",
+      "category": "Sides",
+      "images": [
+        {
+          "id": "img-24",
+          "url": "/assets/springbone/cabbage-slaw.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-cauliflower-rice",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Cauliflower Rice Side",
+      "description": "Riced cauliflower with roasted jalape\u00f1o, fresh lime juice, and cilantro",
+      "price": 5.95,
+      "inStock": true,
+      "createdAt": "2024-08-25T09:00:00.000Z",
+      "category": "Sides",
+      "images": [
+        {
+          "id": "img-25",
+          "url": "/assets/springbone/cauliflower-rice.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-chicken-breast-side",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Chicken Breast Side",
+      "description": "Tender, oven-roasted chicken breast seasoned with our herb marinade",
+      "price": 8.95,
+      "inStock": true,
+      "createdAt": "2024-08-26T09:00:00.000Z",
+      "category": "Sides",
+      "images": [
+        {
+          "id": "img-26",
+          "url": "/assets/springbone/chicken-breast-side.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-chicken-thigh-side",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Chicken Thigh Side",
+      "description": "Juicy, roasted chicken thighs with our signature marinade",
+      "price": 7.95,
+      "inStock": true,
+      "createdAt": "2024-08-27T09:00:00.000Z",
+      "category": "Sides",
+      "images": [
+        {
+          "id": "img-27",
+          "url": "/assets/springbone/chicken-thigh-side.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-corn-salad",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Corn Salad Side",
+      "description": "Sweet corn tossed with red onions, plum tomatoes, cilantro, lime juice",
+      "price": 5.95,
+      "inStock": true,
+      "createdAt": "2024-08-28T09:00:00.000Z",
+      "category": "Sides",
+      "images": [
+        {
+          "id": "img-28",
+          "url": "/assets/springbone/corn-salad.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-picadillo-side",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Grass-Fed Picadillo Side",
+      "description": "Flavorful grass-fed ground beef with tomatoes, potatoes, olives, peppers",
+      "price": 7.95,
+      "inStock": true,
+      "createdAt": "2024-08-29T09:00:00.000Z",
+      "category": "Sides",
+      "images": [
+        {
+          "id": "img-29",
+          "url": "/assets/springbone/picadillo-side.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-herbed-quinoa",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Herbed Quinoa Side",
+      "description": "Earthy quinoa flavored with garlic, parsley, and rosemary",
+      "price": 4.95,
+      "inStock": true,
+      "createdAt": "2024-08-30T09:00:00.000Z",
+      "category": "Sides",
+      "images": [
+        {
+          "id": "img-30",
+          "url": "/assets/springbone/herbed-quinoa.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-lemon-garlic-broccoli",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Lemon Garlic Broccoli Side",
+      "description": "Roasted broccoli tossed in a lemon-garlic dressing",
+      "price": 6.95,
+      "inStock": true,
+      "createdAt": "2024-08-31T09:00:00.000Z",
+      "category": "Sides",
+      "images": [
+        {
+          "id": "img-31",
+          "url": "/assets/springbone/lemon-garlic-broccoli.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-chili-tofu-side",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Organic Chili Tofu Side",
+      "description": "Organic tofu marinated in a bold, zesty sauce of garlic, ginger, chili flakes",
+      "price": 6.95,
+      "inStock": true,
+      "createdAt": "2024-09-01T09:00:00.000Z",
+      "category": "Sides",
+      "images": [
+        {
+          "id": "img-32",
+          "url": "/assets/springbone/chili-tofu-side.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-romesco-cauliflower",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Romesco Cauliflower Side",
+      "description": "Roasted cauliflower coated in our peppered romesco sauce",
+      "price": 6.95,
+      "inStock": true,
+      "createdAt": "2024-09-02T09:00:00.000Z",
+      "category": "Sides",
+      "images": [
+        {
+          "id": "img-33",
+          "url": "/assets/springbone/romesco-cauliflower.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-salmon-side",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Sustainable Salmon Side",
+      "description": "Sustainable salmon baked in a savory-sweet glaze of honey, Dijon mustard, garlic",
+      "price": 7.95,
+      "inStock": true,
+      "createdAt": "2024-09-03T09:00:00.000Z",
+      "category": "Sides",
+      "images": [
+        {
+          "id": "img-34",
+          "url": "/assets/springbone/salmon-side.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-sweet-potato",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Sweet Potato Side",
+      "description": "Roasted sweet potatoes seasoned with garlic, cumin, and smoked paprika",
+      "price": 6.95,
+      "inStock": true,
+      "createdAt": "2024-09-04T09:00:00.000Z",
+      "category": "Sides",
+      "images": [
+        {
+          "id": "img-35",
+          "url": "/assets/springbone/sweet-potato.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-tahini-beet",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Tahini Beet Salad Side",
+      "description": "Purple beets tossed with celery, onion, green pepper, and creamy tahini dressing",
+      "price": 5.95,
+      "inStock": true,
+      "createdAt": "2024-09-05T09:00:00.000Z",
+      "category": "Sides",
+      "images": [
+        {
+          "id": "img-36",
+          "url": "/assets/springbone/tahini-beet.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-granola",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Granola",
+      "description": "Homemade blend of crunchy clusters of nuts, seeds, and gluten-free oats",
+      "price": 4.45,
+      "inStock": true,
+      "createdAt": "2024-09-06T09:00:00.000Z",
+      "category": "Dessert",
+      "images": [
+        {
+          "id": "img-37",
+          "url": "/assets/springbone/granola.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-chocolate-chip-cookie",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Chocolate Chip Cookie",
+      "description": "Soft and chewy chocolate chip cookies made with almond flour",
+      "price": 2.95,
+      "inStock": true,
+      "createdAt": "2024-09-07T09:00:00.000Z",
+      "category": "Dessert",
+      "images": [
+        {
+          "id": "img-38",
+          "url": "/assets/springbone/chocolate-chip-cookie.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-dark-chocolate-brownie",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Dark Chocolate Brownie",
+      "description": "Rich, fudgy brownies made with dark chocolate, almond flour, and coconut sugar",
+      "price": 3.95,
+      "inStock": true,
+      "createdAt": "2024-09-08T09:00:00.000Z",
+      "category": "Dessert",
+      "images": [
+        {
+          "id": "img-39",
+          "url": "/assets/springbone/dark-chocolate-brownie.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-tahini-chocolate-cookie",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Tahini Chocolate Cookie",
+      "description": "Chocolate cookies with a rich tahini taste, garnished with sea salt flakes",
+      "price": 2.95,
+      "inStock": true,
+      "createdAt": "2024-09-09T09:00:00.000Z",
+      "category": "Dessert",
+      "images": [
+        {
+          "id": "img-40",
+          "url": "/assets/springbone/tahini-chocolate-cookie.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-oatmeal-cookie",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Oatmeal Chocolate Chunk Cookie",
+      "description": "Gluten-free oats and vegan dark chocolate chips come together",
+      "price": 2.95,
+      "inStock": true,
+      "createdAt": "2024-09-10T09:00:00.000Z",
+      "category": "Dessert",
+      "images": [
+        {
+          "id": "img-41",
+          "url": "/assets/springbone/oatmeal-cookie.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-water-still",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Saratoga Springs Water Still",
+      "description": "Premium still spring water",
+      "price": 2.25,
+      "inStock": true,
+      "createdAt": "2024-09-11T09:00:00.000Z",
+      "category": "Cold Drinks",
+      "images": [
+        {
+          "id": "img-42",
+          "url": "/assets/springbone/water-still.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-water-sparkling",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Saratoga Springs Water Sparkling",
+      "description": "Premium sparkling spring water",
+      "price": 2.25,
+      "inStock": true,
+      "createdAt": "2024-09-12T09:00:00.000Z",
+      "category": "Cold Drinks",
+      "images": [
+        {
+          "id": "img-43",
+          "url": "/assets/springbone/water-sparkling.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-kombucha-passionfruit",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Health-Ade Passionfruit Tangerine",
+      "description": "Probiotic-rich kombucha with passionfruit and tangerine",
+      "price": 5.73,
+      "inStock": true,
+      "createdAt": "2024-09-13T09:00:00.000Z",
+      "category": "Cold Drinks",
+      "images": [
+        {
+          "id": "img-44",
+          "url": "/assets/springbone/kombucha-passionfruit.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-kombucha-pomegranate",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Health-Ade Pomegranate Blueberry",
+      "description": "Probiotic-rich kombucha with pomegranate and blueberry",
+      "price": 5.73,
+      "inStock": true,
+      "createdAt": "2024-09-14T09:00:00.000Z",
+      "category": "Cold Drinks",
+      "images": [
+        {
+          "id": "img-45",
+          "url": "/assets/springbone/kombucha-pomegranate.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-spindrift-raspberry",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "SpinDrift Raspberry Lime",
+      "description": "Sparkling water with real squeezed fruit",
+      "price": 2.5,
+      "inStock": true,
+      "createdAt": "2024-09-15T09:00:00.000Z",
+      "category": "Cold Drinks",
+      "images": [
+        {
+          "id": "img-46",
+          "url": "/assets/springbone/spindrift-raspberry.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-spindrift-grapefruit",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "SpinDrift Grapefruit",
+      "description": "Sparkling water with real squeezed grapefruit",
+      "price": 2.5,
+      "inStock": true,
+      "createdAt": "2024-09-16T09:00:00.000Z",
+      "category": "Cold Drinks",
+      "images": [
+        {
+          "id": "img-47",
+          "url": "/assets/springbone/spindrift-grapefruit.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-something-pineapple",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Something & Nothing Pineapple & Pink Grapefruit",
+      "description": "Light and refreshing sparkling beverage",
+      "price": 3.46,
+      "inStock": true,
+      "createdAt": "2024-09-17T09:00:00.000Z",
+      "category": "Cold Drinks",
+      "images": [
+        {
+          "id": "img-48",
+          "url": "/assets/springbone/something-pineapple.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-something-yuzu",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "Something & Nothing Yuzu",
+      "description": "Light and refreshing sparkling beverage with yuzu",
+      "price": 3.46,
+      "inStock": true,
+      "createdAt": "2024-09-18T09:00:00.000Z",
+      "category": "Cold Drinks",
+      "images": [
+        {
+          "id": "img-49",
+          "url": "/assets/springbone/something-yuzu.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-hot-sauce",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "SB Hot Sauce",
+      "description": "Bold, cult-favorite hot sauce made in-house with organic red peppers, habaneros, garlic",
+      "price": 6.95,
+      "inStock": true,
+      "createdAt": "2024-09-19T09:00:00.000Z",
+      "category": "SB Specialties",
+      "images": [
+        {
+          "id": "img-50",
+          "url": "/assets/springbone/hot-sauce.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-springbone-kimchi",
+      "restaurantId": "restaurant-springbone-1",
+      "name": "SB Kimchi",
+      "description": "16oz jar of our delicious housemade fermented kimchi. Paleo and Vegan. Gluten, Dairy, & Soy free",
+      "price": 11.95,
+      "inStock": true,
+      "createdAt": "2024-09-20T09:00:00.000Z",
+      "category": "SB Specialties",
+      "images": [
+        {
+          "id": "img-51",
+          "url": "/assets/springbone/kimchi.webp",
+          "isPrimary": true
+        }
+      ]
+    }
+  ],
+  "adVariants": [
+    {
+      "id": "variant-springbone-immunity-boost",
+      "restaurantId": "restaurant-springbone-1",
+      "headline": "Boost Your Immunity \ud83d\udee1\ufe0f",
+      "bodyText": "Immunity Broth \u2014 ginger, garlic, vitamin C in bone broth. Defense starts here.",
+      "cta": "Stay well",
+      "productId": "prod-springbone-immunity-broth",
+      "triggers": {
+        "weather": [
+          "rainy",
+          "snowy",
+          "cloudy"
+        ],
+        "timeOfDay": [
+          "morning",
+          "lunch"
+        ],
+        "audience": [
+          "office-workers",
+          "commuters"
+        ]
+      },
+      "status": "live",
+      "metrics": {
+        "views": 1620,
+        "scans": 342,
+        "conversions": 256,
+        "dwellTime": 5.2,
+        "lastUpdated": "2025-11-06T12:00:00.000Z"
+      },
+      "priority": 10,
+      "createdAt": "2024-09-15T10:00:00.000Z",
+      "imageUrl": "/assets/springbone/immunity-broth.webp",
+      "imageDescription": "Product image",
+      "backgroundColor": "#2c1810",
+      "fontColor": "#ffffff"
+    },
+    {
+      "id": "variant-springbone-liquid-gold-wellness",
+      "restaurantId": "restaurant-springbone-1",
+      "headline": "Sip Liquid Gold",
+      "bodyText": "Turmeric-infused bone broth with coconut milk \u2014 anti-inflammatory wellness in every cup.",
+      "cta": "Feel the glow",
+      "productId": "prod-springbone-liquid-gold",
+      "triggers": {
+        "weather": [
+          "rainy",
+          "snowy",
+          "cloudy"
+        ],
+        "timeOfDay": [
+          "afternoon",
+          "evening"
+        ],
+        "audience": [
+          "office-workers",
+          "shoppers"
+        ]
+      },
+      "status": "live",
+      "metrics": {
+        "views": 1450,
+        "scans": 298,
+        "conversions": 221,
+        "dwellTime": 4.8,
+        "lastUpdated": "2025-11-06T12:00:00.000Z"
+      },
+      "priority": 9,
+      "createdAt": "2024-09-15T11:00:00.000Z",
+      "imageUrl": "/assets/springbone/liquid-gold.webp",
+      "imageDescription": "Product image",
+      "backgroundColor": "#2c1810",
+      "fontColor": "#ffffff"
+    },
+    {
+      "id": "variant-springbone-salmon-power",
+      "restaurantId": "restaurant-springbone-1",
+      "headline": "Sustainable Power Lunch",
+      "bodyText": "Honey Dijon Salmon over herbed quinoa \u2014 omega-3s and energy to fuel your day.",
+      "cta": "Order now",
+      "productId": "prod-springbone-honey-dijon-salmon",
+      "triggers": {
+        "timeOfDay": [
+          "lunch",
+          "afternoon"
+        ],
+        "audience": [
+          "office-workers",
+          "students"
+        ]
+      },
+      "status": "live",
+      "metrics": {
+        "views": 2140,
+        "scans": 486,
+        "conversions": 362,
+        "dwellTime": 4.5,
+        "lastUpdated": "2025-11-06T12:00:00.000Z"
+      },
+      "priority": 9,
+      "createdAt": "2024-09-16T10:00:00.000Z",
+      "imageUrl": "/assets/springbone/honey-dijon-salmon.webp",
+      "imageDescription": "Product image",
+      "backgroundColor": "#2c1810",
+      "fontColor": "#ffffff"
+    },
+    {
+      "id": "variant-springbone-comfort-soup",
+      "restaurantId": "restaurant-springbone-1",
+      "headline": "Cozy Tomato Cheddar",
+      "bodyText": "Tomato Cheddar Soup made with Kerrygold \u2014 warm comfort for cold days.",
+      "cta": "Warm up",
+      "productId": "prod-springbone-tomato-cheddar-soup",
+      "triggers": {
+        "weather": [
+          "rainy",
+          "snowy"
+        ],
+        "timeOfDay": [
+          "lunch",
+          "evening"
+        ],
+        "audience": [
+          "commuters",
+          "families"
+        ]
+      },
+      "status": "live",
+      "metrics": {
+        "views": 1280,
+        "scans": 254,
+        "conversions": 189,
+        "dwellTime": 4.2,
+        "lastUpdated": "2025-11-06T12:00:00.000Z"
+      },
+      "priority": 8,
+      "createdAt": "2024-09-17T10:00:00.000Z",
+      "imageUrl": "/assets/springbone/tomato-cheddar-soup.webp",
+      "imageDescription": "Product image",
+      "backgroundColor": "#2c1810",
+      "fontColor": "#ffffff"
+    },
+    {
+      "id": "variant-springbone-veggie-fresh",
+      "restaurantId": "restaurant-springbone-1",
+      "headline": "Fresh & Plant-Powered",
+      "bodyText": "Seasonal Veggie Bowl \u2014 vibrant vegetables, herbed quinoa, and romesco sauce.",
+      "cta": "Go green",
+      "productId": "prod-springbone-seasonal-veggie",
+      "triggers": {
+        "timeOfDay": [
+          "lunch",
+          "afternoon"
+        ],
+        "weather": [
+          "sunny"
+        ],
+        "audience": [
+          "shoppers",
+          "office-workers"
+        ]
+      },
+      "status": "live",
+      "metrics": {
+        "views": 1580,
+        "scans": 312,
+        "conversions": 234,
+        "dwellTime": 4.3,
+        "lastUpdated": "2025-11-06T12:00:00.000Z"
+      },
+      "priority": 8,
+      "createdAt": "2024-09-18T10:00:00.000Z",
+      "imageUrl": "/assets/springbone/seasonal-veggie.webp",
+      "imageDescription": "Product image",
+      "backgroundColor": "#2c1810",
+      "fontColor": "#ffffff"
+    },
+    {
+      "id": "variant-springbone-dessert-treat",
+      "restaurantId": "restaurant-springbone-1",
+      "headline": "Sweet Ending",
+      "bodyText": "Dark Chocolate Brownie \u2014 fudgy, rich, made with almond flour.",
+      "cta": "Treat yourself",
+      "productId": "prod-springbone-dark-chocolate-brownie",
+      "triggers": {
+        "timeOfDay": [
+          "afternoon",
+          "evening"
+        ],
+        "audience": [
+          "families",
+          "students"
+        ]
+      },
+      "status": "scheduled",
+      "metrics": {
+        "views": 0,
+        "scans": 0,
+        "conversions": 0,
+        "dwellTime": 0,
+        "lastUpdated": "2025-11-06T12:00:00.000Z"
+      },
+      "priority": 6,
+      "createdAt": "2024-09-19T10:00:00.000Z",
+      "scheduledFor": "2025-11-09T15:00:00.000Z",
+      "imageUrl": "/assets/springbone/dark-chocolate-brownie.webp",
+      "imageDescription": "Product image",
+      "backgroundColor": "#2c1810",
+      "fontColor": "#ffffff"
+    },
+    {
+      "id": "variant-springbone-commuter-broth",
+      "restaurantId": "restaurant-springbone-1",
+      "headline": "Commute with Immunity",
+      "bodyText": "Ginger-turmeric immunity broth in a to-go flask for chilly mornings.",
+      "cta": "Heat & sip",
+      "productId": "prod-springbone-immunity-broth",
+      "triggers": {
+        "timeOfDay": [
+          "morning"
+        ],
+        "audience": [
+          "commuters",
+          "office-workers"
+        ],
+        "weather": [
+          "drizzle",
+          "rainy",
+          "extreme-cold"
+        ],
+        "temperature": {
+          "unit": "fahrenheit",
+          "max": 45
+        }
+      },
+      "status": "draft",
+      "metrics": {
+        "views": 0,
+        "scans": 0,
+        "conversions": 0,
+        "dwellTime": 0,
+        "lastUpdated": "2025-11-08T12:05:00.000Z"
+      },
+      "priority": 8,
+      "createdAt": "2025-11-08T11:10:00.000Z",
+      "imageUrl": "/assets/springbone/immunity-broth.webp",
+      "imageDescription": "Steam rising from a reusable thermos filled with golden immunity broth, NYC subway backdrop",
+      "backgroundColor": "#2f3028",
+      "fontColor": "#f9f5e5",
+      "rationale": "Cold temperatures below 45\u00b0F combined with morning commuter traffic creates perfect demand for warming, health-forward broth options that comfort riders on chilly mornings."
+    },
+    {
+      "id": "variant-springbone-salad-ai",
+      "restaurantId": "restaurant-springbone-1",
+      "headline": "Citrus Crunch Lunch",
+      "bodyText": "Summer Salad with grapefruit, mint, and pickled shallots for warm afternoons.",
+      "cta": "Pre-order for pickup",
+      "productId": "prod-springbone-summer-salad",
+      "triggers": {
+        "timeOfDay": [
+          "lunch",
+          "afternoon"
+        ],
+        "audience": [
+          "office-workers",
+          "health-conscious"
+        ],
+        "weather": [
+          "sunny",
+          "windy"
+        ],
+        "temperature": {
+          "unit": "fahrenheit",
+          "min": 65
+        }
+      },
+      "status": "draft",
+      "metrics": {
+        "views": 0,
+        "scans": 0,
+        "conversions": 0,
+        "dwellTime": 0,
+        "lastUpdated": "2025-11-08T12:05:00.000Z"
+      },
+      "priority": 6,
+      "createdAt": "2025-11-08T11:20:00.000Z",
+      "imageUrl": "/assets/springbone/summer-salad.webp",
+      "imageDescription": "Vibrant citrus salad with mint, toasted seeds, and iced tea backdrop",
+      "backgroundColor": "#fef5d4",
+      "fontColor": "#1f2a20",
+      "rationale": "Warm, sunny afternoons naturally drive demand for lighter, refreshing options. Citrus and mint messaging resonates with health-conscious lunch crowds seeking cooling meals."
+    }
+  ],
+  "locationDeployments": [
+    {
+      "id": "deployment-springbone-brookfield-01",
+      "locationId": "location-springbone-nyc-01",
+      "adVariantId": "variant-springbone-immunity-boost",
+      "deployedAt": "2025-11-05T14:00:00.000Z",
+      "isActive": true,
+      "performanceMetrics": {
+        "views": 840,
+        "scans": 178,
+        "conversions": 132,
+        "lastUpdated": "2025-11-06T12:00:00.000Z"
+      }
+    },
+    {
+      "id": "deployment-springbone-nomad-01",
+      "locationId": "location-springbone-nyc-02",
+      "adVariantId": "variant-springbone-salmon-power",
+      "deployedAt": "2025-11-05T16:00:00.000Z",
+      "isActive": true,
+      "performanceMetrics": {
+        "views": 1100,
+        "scans": 246,
+        "conversions": 184,
+        "lastUpdated": "2025-11-06T12:00:00.000Z"
+      }
+    }
+  ],
+  "devices": [
+    {
+      "id": "device-springbone-brookfield-01",
+      "deviceId": "springbone-pi-brookfield-01",
+      "name": "Brookfield Place - Main Entrance",
+      "description": "Primary storefront display at Brookfield Place location, high foot traffic from WTC area",
+      "leaderSideName": "Vesey Street",
+      "followerSideName": "Interior Dining",
+      "locationId": "location-springbone-nyc-01",
+      "restaurantId": "restaurant-springbone-1",
+      "isActive": true,
+      "lastHeartbeat": "2025-11-06T12:35:00.000Z",
+      "config": {
+        "cameraIndex": 0,
+        "targetFps": 5,
+        "inputSize": 320
+      },
+      "createdAt": "2024-08-01T10:00:00.000Z"
+    },
+    {
+      "id": "device-springbone-nomad-01",
+      "deviceId": "springbone-pi-nomad-01",
+      "name": "NoMad - Window Display",
+      "description": "Street-facing window display at NoMad location, targeting Madison Square Park traffic",
+      "leaderSideName": "5th Avenue Side",
+      "followerSideName": "Counter Display",
+      "locationId": "location-springbone-nyc-02",
+      "restaurantId": "restaurant-springbone-1",
+      "isActive": true,
+      "lastHeartbeat": "2025-11-06T12:32:00.000Z",
+      "config": {
+        "cameraIndex": 0,
+        "targetFps": 5,
+        "inputSize": 320
+      },
+      "createdAt": "2024-08-01T10:30:00.000Z"
+    }
+  ],
+  "deviceAds": [
+    {
+      "id": "device-ad-springbone-brookfield-leader",
+      "deviceId": "device-springbone-brookfield-01",
+      "adVariantId": "variant-springbone-immunity-boost",
+      "face": "leader",
+      "deployedAt": "2025-11-05T14:00:00.000Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-springbone-brookfield-follower",
+      "deviceId": "device-springbone-brookfield-01",
+      "adVariantId": "variant-springbone-liquid-gold-wellness",
+      "face": "follower",
+      "deployedAt": "2025-11-05T14:00:00.000Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-springbone-nomad-leader",
+      "deviceId": "device-springbone-nomad-01",
+      "adVariantId": "variant-springbone-salmon-power",
+      "face": "leader",
+      "deployedAt": "2025-11-05T16:00:00.000Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-springbone-nomad-follower",
+      "deviceId": "device-springbone-nomad-01",
+      "adVariantId": "variant-springbone-veggie-fresh",
+      "face": "follower",
+      "deployedAt": "2025-11-05T16:00:00.000Z",
+      "isActive": true
+    }
+  ],
+  "deviceStats": [
+    {
+      "deviceId": "device-springbone-brookfield-01",
+      "currentViewers": 1,
+      "todayImpressions": 142,
+      "avgEngagementRate": 28.4,
+      "lastEventAt": "2025-11-08T12:40:00.000Z"
+    },
+    {
+      "deviceId": "device-springbone-nomad-01",
+      "currentViewers": 2,
+      "todayImpressions": 198,
+      "avgEngagementRate": 34.2,
+      "lastEventAt": "2025-11-08T12:38:00.000Z"
+    }
+  ],
+  "engagementEvents": [
+    {
+      "id": "event-springbone-001",
+      "deviceId": "device-springbone-brookfield-01",
+      "adVariantId": "variant-springbone-chicken-bone-broth",
+      "eventType": "impression_start",
+      "personCount": 1,
+      "lookingCount": 1,
+      "sessionId": "session-springbone-001",
+      "recordedAt": "2025-11-08T12:39:15.000Z"
+    },
+    {
+      "id": "event-springbone-002",
+      "deviceId": "device-springbone-brookfield-01",
+      "adVariantId": "variant-springbone-chicken-bone-broth",
+      "eventType": "gaze_event",
+      "personCount": 1,
+      "lookingCount": 1,
+      "sessionId": "session-springbone-001",
+      "recordedAt": "2025-11-08T12:39:17.000Z"
+    },
+    {
+      "id": "event-springbone-003",
+      "deviceId": "device-springbone-brookfield-01",
+      "adVariantId": "variant-springbone-chicken-bone-broth",
+      "eventType": "impression_end",
+      "personCount": 1,
+      "lookingCount": 1,
+      "durationMs": 3200,
+      "sessionId": "session-springbone-001",
+      "recordedAt": "2025-11-08T12:39:18.200Z"
+    },
+    {
+      "id": "event-springbone-004",
+      "deviceId": "device-springbone-nomad-01",
+      "adVariantId": "variant-springbone-salmon-power",
+      "eventType": "impression_start",
+      "personCount": 2,
+      "lookingCount": 2,
+      "sessionId": "session-springbone-002",
+      "recordedAt": "2025-11-08T12:37:30.000Z"
+    },
+    {
+      "id": "event-springbone-005",
+      "deviceId": "device-springbone-nomad-01",
+      "adVariantId": "variant-springbone-salmon-power",
+      "eventType": "gaze_event",
+      "personCount": 2,
+      "lookingCount": 2,
+      "sessionId": "session-springbone-002",
+      "recordedAt": "2025-11-08T12:37:32.000Z"
+    },
+    {
+      "id": "event-springbone-006",
+      "deviceId": "device-springbone-nomad-01",
+      "adVariantId": "variant-springbone-salmon-power",
+      "eventType": "gaze_event",
+      "personCount": 2,
+      "lookingCount": 1,
+      "sessionId": "session-springbone-002",
+      "recordedAt": "2025-11-08T12:37:34.000Z"
+    },
+    {
+      "id": "event-springbone-007",
+      "deviceId": "device-springbone-nomad-01",
+      "adVariantId": "variant-springbone-salmon-power",
+      "eventType": "impression_end",
+      "personCount": 2,
+      "lookingCount": 1,
+      "durationMs": 4800,
+      "sessionId": "session-springbone-002",
+      "recordedAt": "2025-11-08T12:37:35.000Z"
+    },
+    {
+      "id": "event-springbone-008",
+      "deviceId": "device-springbone-brookfield-01",
+      "eventType": "heartbeat",
+      "personCount": 0,
+      "lookingCount": 0,
+      "sessionId": "heartbeat-001",
+      "recordedAt": "2025-11-08T12:40:00.000Z"
+    },
+    {
+      "id": "event-springbone-009",
+      "deviceId": "device-springbone-nomad-01",
+      "eventType": "heartbeat",
+      "personCount": 0,
+      "lookingCount": 0,
+      "sessionId": "heartbeat-002",
+      "recordedAt": "2025-11-08T12:38:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,869 @@
+{
+  "brand": {
+    "id": "retail-allbirds-sf",
+    "name": "Allbirds",
+    "parentCompany": "Allbirds, Inc.",
+    "logoUrl": "/assets/allbirds/logo-seo-1eda1aca.jpg",
+    "primaryColor": "#101820",
+    "accentColor": "#83c5c6",
+    "description": "Bay Area-born footwear brand focused on low-carbon sneakers made from eucalyptus tree fiber, merino wool, and sugarcane-based foams."
+  },
+  "retrievedAt": "2025-11-10T17:05:00Z",
+  "sources": [
+    {
+      "type": "store-directory",
+      "url": "https://www.allbirds.com/pages/stores",
+      "retrievedAt": "2025-11-10T16:45:00Z"
+    },
+    {
+      "type": "store-detail",
+      "locationId": "allbirds-sf-hayes-valley",
+      "url": "https://www.allbirds.com/pages/stores/san-francisco-hayes-valley"
+    },
+    {
+      "type": "store-detail",
+      "locationId": "allbirds-sf-stanford",
+      "url": "https://www.allbirds.com/pages/stores/palo-alto-stanford"
+    },
+    {
+      "type": "store-detail",
+      "locationId": "allbirds-sf-broadway-plaza",
+      "url": "https://www.allbirds.com/pages/stores/walnut-creek-broadway-plaza"
+    },
+    {
+      "type": "store-detail",
+      "locationId": "allbirds-sf-premium-outlets",
+      "url": "https://www.allbirds.com/pages/stores/san-francisco-premium-outlets"
+    },
+    {
+      "type": "product",
+      "productId": "mens-tree-runner",
+      "url": "https://www.allbirds.com/products/mens-tree-runners"
+    },
+    {
+      "type": "product",
+      "productId": "mens-wool-runner",
+      "url": "https://www.allbirds.com/products/mens-wool-runners"
+    },
+    {
+      "type": "product",
+      "productId": "mens-tree-dasher-relay",
+      "url": "https://www.allbirds.com/products/mens-tree-dasher-relay"
+    },
+    {
+      "type": "product",
+      "productId": "mens-trail-runner",
+      "url": "https://www.allbirds.com/products/mens-trail-runners-swt"
+    },
+    {
+      "type": "product",
+      "productId": "mens-tree-lounger",
+      "url": "https://www.allbirds.com/products/mens-tree-loungers"
+    },
+    {
+      "type": "product",
+      "productId": "womens-tree-runner",
+      "url": "https://www.allbirds.com/products/womens-tree-runners"
+    },
+    {
+      "type": "product",
+      "productId": "womens-wool-runner-mizzle",
+      "url": "https://www.allbirds.com/products/womens-wool-runner-mizzles"
+    },
+    {
+      "type": "product",
+      "productId": "mens-tree-flyer",
+      "url": "https://www.allbirds.com/products/mens-tree-flyer"
+    },
+    {
+      "type": "product",
+      "productId": "womens-tree-dasher-2",
+      "url": "https://www.allbirds.com/products/womens-tree-dashers"
+    },
+    {
+      "type": "product",
+      "productId": "mens-r-r-hoodie",
+      "url": "https://www.allbirds.com/products/mens-r-r-hoodie"
+    },
+    {
+      "type": "product",
+      "productId": "womens-r-r-sweatshirt",
+      "url": "https://www.allbirds.com/products/womens-r-r-sweatshirt"
+    },
+    {
+      "type": "product",
+      "productId": "mens-natural-run-short",
+      "url": "https://www.allbirds.com/products/mens-natural-run-short"
+    },
+    {
+      "type": "product",
+      "productId": "trino-ankle-socks",
+      "url": "https://www.allbirds.com/products/trino-ankle-socks"
+    },
+    {
+      "type": "product",
+      "productId": "mens-wool-lounger",
+      "url": "https://www.allbirds.com/products/mens-wool-loungers"
+    },
+    {
+      "type": "product",
+      "productId": "womens-wool-lounger-fluff",
+      "url": "https://www.allbirds.com/products/womens-wool-lounger-fluffs"
+    }
+  ],
+  "locations": [
+    {
+      "id": "allbirds-sf-hayes-valley",
+      "displayId": "ALLB-SF-01",
+      "name": "San Francisco - Hayes Valley",
+      "storeType": "Flagship",
+      "address": {
+        "street": "425 Hayes St",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94102",
+        "country": "US"
+      },
+      "neighborhood": "Hayes Valley",
+      "phone": "(415) 802-2800",
+      "timezone": "America/Los_Angeles",
+      "hours": [
+        {
+          "days": "Mon-Sun",
+          "open": "11:00",
+          "close": "19:00",
+          "notes": "Mon\u2013Sun: 11 AM \u2013 7 PM local"
+        }
+      ],
+      "coordinates": {
+        "lat": 37.77659,
+        "lng": -122.423
+      },
+      "mapsUrl": "https://goo.gl/maps/xoybJxjfAJAfHadR9",
+      "imageUrl": "/assets/allbirds/Retail_Exterior_SFO-Hayes-Valley-d2e18622.png",
+      "services": [
+        "Full footwear and apparel assortment",
+        "On-foot fit consultations",
+        "Same-day pickup for online orders"
+      ],
+      "footTrafficDrivers": [
+        "Hayes Valley retail promenade",
+        "Civic Center arts district",
+        "Van Ness + Muni surface lines"
+      ],
+      "primaryAudiences": [
+        "tourists",
+        "locals",
+        "commuters"
+      ],
+      "inventoryFocus": [
+        "Limited Tree Runner color drops",
+        "Rain-ready merino staples",
+        "Giftable accessories"
+      ],
+      "notes": "Corner storefront one block from Patricia's Green. Sidewalk clearance supports dual A-frames without blocking queue lines."
+    },
+    {
+      "id": "allbirds-sf-stanford",
+      "displayId": "ALLB-SF-02",
+      "name": "San Francisco - Stanford",
+      "storeType": "Mall inline",
+      "address": {
+        "street": "660 Stanford Shopping Center",
+        "city": "Palo Alto",
+        "state": "CA",
+        "postalCode": "94304",
+        "country": "US"
+      },
+      "neighborhood": "Stanford Shopping Center",
+      "phone": "(650) 460-8040",
+      "timezone": "America/Los_Angeles",
+      "hours": [
+        {
+          "days": "Mon-Sat",
+          "open": "10:00",
+          "close": "19:00"
+        },
+        {
+          "days": "Sun",
+          "open": "11:00",
+          "close": "18:00"
+        }
+      ],
+      "coordinates": {
+        "lat": 37.44349,
+        "lng": -122.17
+      },
+      "mapsUrl": "https://goo.gl/maps/DnQnyAwEZ3b5Uznk6",
+      "imageUrl": "/assets/allbirds/palo-alto-stanford-store-image-4f2db442.jpg",
+      "services": [
+        "Try-on appointments for Tree Dasher Relay",
+        "Campus delivery coordination",
+        "Digital receipts + customer profiles"
+      ],
+      "footTrafficDrivers": [
+        "Stanford Shopping Center weekend surge",
+        "Caltrain + Marguerite shuttle riders",
+        "Nearby tech office employees"
+      ],
+      "primaryAudiences": [
+        "students",
+        "commuters",
+        "families"
+      ],
+      "inventoryFocus": [
+        "Performance footwear wall",
+        "Campus spirit colorways",
+        "Travel accessories"
+      ],
+      "notes": "Located on the outer ring near Bloomingdale's valet; sightlines from parking lot allow A-frame to catch ride-share drop-offs."
+    },
+    {
+      "id": "allbirds-sf-broadway-plaza",
+      "displayId": "ALLB-SF-03",
+      "name": "San Francisco - Broadway Plaza",
+      "storeType": "Mall inline",
+      "address": {
+        "street": "1259 Broadway Plaza",
+        "city": "Walnut Creek",
+        "state": "CA",
+        "postalCode": "94596",
+        "country": "US"
+      },
+      "neighborhood": "Broadway Plaza",
+      "phone": "(925) 204-3330",
+      "timezone": "America/Los_Angeles",
+      "hours": [
+        {
+          "days": "Mon-Sat",
+          "open": "10:00",
+          "close": "20:00"
+        },
+        {
+          "days": "Sun",
+          "open": "11:00",
+          "close": "18:00"
+        }
+      ],
+      "coordinates": {
+        "lat": 37.89581,
+        "lng": -122.058
+      },
+      "mapsUrl": "https://goo.gl/maps/BgUQdVpFBcmmibpL9",
+      "imageUrl": "/assets/allbirds/walnut-creek-broadway-plaza-store-image-cf95d1b8.jpg",
+      "services": [
+        "Family sizing support",
+        "Gift card kiosk",
+        "Community run club meetups"
+      ],
+      "footTrafficDrivers": [
+        "Broadway Plaza promenade",
+        "Local fitness studios",
+        "Farmers market pop-ups"
+      ],
+      "primaryAudiences": [
+        "families",
+        "shoppers",
+        "tourists"
+      ],
+      "inventoryFocus": [
+        "Best-selling neutrals",
+        "Kid sizes and accessories",
+        "Bundle promotions"
+      ],
+      "notes": "Store sits on a pedestrian-only corridor with seasonal holiday decor. Power + Wi-Fi available along planter line for permanent signage power drops."
+    },
+    {
+      "id": "allbirds-sf-premium-outlets",
+      "displayId": "ALLB-SF-04",
+      "name": "Livermore - SF Premium Outlets",
+      "storeType": "Outlet self-service",
+      "address": {
+        "street": "3228 Livermore Outlets Dr, Ste 675",
+        "city": "Livermore",
+        "state": "CA",
+        "postalCode": "94551",
+        "country": "US"
+      },
+      "neighborhood": "San Francisco Premium Outlets",
+      "phone": "(925) 800-3331",
+      "timezone": "America/Los_Angeles",
+      "hours": [
+        {
+          "days": "Mon-Sat",
+          "open": "10:00",
+          "close": "20:00"
+        },
+        {
+          "days": "Sun",
+          "open": "10:00",
+          "close": "19:00"
+        }
+      ],
+      "coordinates": {
+        "lat": 37.69848,
+        "lng": -121.844
+      },
+      "mapsUrl": "https://goo.gl/maps/dgfdR2xe1FWLwmzB6",
+      "imageUrl": "/assets/allbirds/san-francisco-premium-outlets-store-image-44205de1.jpg",
+      "services": [
+        "Self-service shelving with QR reorder",
+        "Outlet-exclusive markdown wall",
+        "Locker pickup for BOPIS"
+      ],
+      "footTrafficDrivers": [
+        "Premium outlet tour buses",
+        "Livermore wine country day trips",
+        "Nearby Tesla factory shift changes"
+      ],
+      "primaryAudiences": [
+        "tourists",
+        "deal-seekers",
+        "families"
+      ],
+      "inventoryFocus": [
+        "Prior-season colorways",
+        "Bundle pricing signage",
+        "Accessory overstock"
+      ],
+      "notes": "Store faces the main outlet promenade with long sightlines. Ideal for value messaging and QR-only checkout prompts."
+    }
+  ],
+  "products": [
+    {
+      "id": "mens-tree-runner",
+      "name": "Men's Tree Runner",
+      "category": "Everyday sneaker",
+      "collections": [
+        "Tree"
+      ],
+      "priceUSD": 100,
+      "status": "InStock",
+      "description": "Breathable and lightweight sneaker made from responsibly sourced eucalyptus tree fiber that stays cool against the skin.",
+      "materials": [
+        "FSC-certified eucalyptus knit upper",
+        "SweetFoam midsole made with sugarcane",
+        "Castor bean oil insole with merino topper"
+      ],
+      "useCases": [
+        "City walking and commuting",
+        "Warm-weather travel",
+        "Everyday casual wear"
+      ],
+      "care": "Machine wash cold, gentle cycle. Air dry flat.",
+      "heroColorway": "Jet Black / White Sole",
+      "imageUrl": "/assets/allbirds/mens-tree-runner.png",
+      "productUrl": "https://www.allbirds.com/products/mens-tree-runners",
+      "tags": [
+        "breathable",
+        "machine-washable",
+        "low-carbon"
+      ],
+      "keySellingPoints": [
+        "Knit upper naturally wicks moisture for long city days",
+        "SweetFoam sugarcane midsole absorbs impact for commuters",
+        "Carbon footprint labeled on sockliner for sustainability storytelling"
+      ]
+    },
+    {
+      "id": "mens-wool-runner",
+      "name": "Men's Wool Runner",
+      "category": "Heritage wool sneaker",
+      "collections": [
+        "Wool"
+      ],
+      "priceUSD": 100,
+      "status": "InStock",
+      "description": "Original merino wool sneaker that is flexible, soft, supportive, and machine washable for cool-weather comfort.",
+      "materials": [
+        "ZQ-certified merino wool upper",
+        "SweetFoam sugarcane midsole",
+        "Recycled polyester eyelets"
+      ],
+      "useCases": [
+        "Foggy San Francisco mornings",
+        "Sockless errand runs",
+        "Office casual dress codes"
+      ],
+      "care": "Wash on wool cycle in a laundry bag; remove insoles to air dry.",
+      "heroColorway": "Natural Grey / Light Grey Sole",
+      "imageUrl": "/assets/allbirds/mens-wool-runner.png",
+      "productUrl": "https://www.allbirds.com/products/mens-wool-runners",
+      "tags": [
+        "merino",
+        "sockless-friendly",
+        "machine-washable"
+      ],
+      "keySellingPoints": [
+        "Thermoregulating wool keeps feet cozy without overheating",
+        "Soft handfeel encourages in-store try-ons",
+        "Pairs well with rain shell upsell for wet days"
+      ]
+    },
+    {
+      "id": "mens-tree-dasher-relay",
+      "name": "Men's Tree Dasher Relay",
+      "category": "Laceless running shoe",
+      "collections": [
+        "Tree",
+        "Performance"
+      ],
+      "priceUSD": 91,
+      "status": "InStock",
+      "description": "Slip-on Tree Dasher built from leftover stock yarns so every pair features a unique knit while staying run-ready.",
+      "materials": [
+        "Upcycled FSC-certified yarn upper",
+        "SweetFoam midsole with natural rubber outsole",
+        "Bio-based heel counter"
+      ],
+      "useCases": [
+        "Quick shakeout runs",
+        "Airport security-friendly footwear",
+        "Studio classes that need easy on/off"
+      ],
+      "care": "Spot clean or gentle cold wash; remove insoles before drying.",
+      "heroColorway": "Natural Black / Blizzard",
+      "imageUrl": "/assets/allbirds/mens-tree-dasher-relay.png",
+      "productUrl": "https://www.allbirds.com/products/mens-tree-dasher-relay",
+      "tags": [
+        "laceless",
+        "upcycled",
+        "performance"
+      ],
+      "keySellingPoints": [
+        "Slip-on collar removes friction for try-before-you-run demos",
+        "Story-worthy use of leftover yarn appeals to sustainability-minded shoppers",
+        "Currently promoted at $91 MSRP\u2014easy outlet hero"
+      ]
+    },
+    {
+      "id": "mens-trail-runner",
+      "name": "Men's Trail Runner SWT",
+      "category": "Trail running",
+      "collections": [
+        "Trail",
+        "Performance"
+      ],
+      "priceUSD": 140,
+      "status": "InStock",
+      "description": "Rugged trail shoe with durable outsole, reinforced upper, and aggressive traction built for off-road miles.",
+      "materials": [
+        "Durable ripstop upper with wool heel lining",
+        "SweetFoam midsole",
+        "Natural rubber lugs with siping"
+      ],
+      "useCases": [
+        "Mt. Tamalpais trail runs",
+        "East Bay ridge hikes",
+        "All-weather weekend adventures"
+      ],
+      "care": "Brush off mud, hand wash upper, air dry away from heat.",
+      "heroColorway": "True Navy / Hazy Indigo / Natural Black",
+      "imageUrl": "/assets/allbirds/mens-trail-runner.jpg",
+      "productUrl": "https://www.allbirds.com/products/mens-trail-runners-swt",
+      "tags": [
+        "trail",
+        "outdoor",
+        "grippy"
+      ],
+      "keySellingPoints": [
+        "Sticky lugs highlight performance credibility for Bay Area trails",
+        "Weather-resistant finish great for rainy signage moments",
+        "Pairs with stories about Mt. Diablo, Marin Headlands, or Livermore hills"
+      ]
+    },
+    {
+      "id": "mens-tree-lounger",
+      "name": "Men's Tree Lounger",
+      "category": "Slip-on comfort",
+      "collections": [
+        "Tree"
+      ],
+      "priceUSD": 100,
+      "status": "InStock",
+      "description": "Lightweight, breathable slip-on made with eucalyptus tree fiber knit for easygoing comfort on warm days.",
+      "materials": [
+        "Eucalyptus knit upper",
+        "SweetFoam midsole",
+        "Wool-lined heel for soft lock-in"
+      ],
+      "useCases": [
+        "Airport lounge and travel days",
+        "Office casual",
+        "Post-run recovery shoe"
+      ],
+      "care": "Machine wash cold, stuff with paper to dry back to shape.",
+      "heroColorway": "Mist / White Sole",
+      "imageUrl": "/assets/allbirds/mens-tree-lounger.jpg",
+      "productUrl": "https://www.allbirds.com/products/mens-tree-loungers",
+      "tags": [
+        "slip-on",
+        "lightweight",
+        "machine-washable"
+      ],
+      "keySellingPoints": [
+        "Instant on-off experience is perfect for A-frame CTA demos",
+        "Pairs well with messaging about SFO and Oakland airport travelers",
+        "Breathable knit keeps feet cool during sunny Walnut Creek afternoons"
+      ]
+    },
+    {
+      "id": "womens-tree-runner",
+      "name": "Women's Tree Runner",
+      "category": "Everyday sneaker",
+      "collections": [
+        "Tree"
+      ],
+      "priceUSD": 100,
+      "status": "InStock",
+      "description": "Cooling eucalyptus knit sneaker designed for long city walks and all-day errands.",
+      "materials": [
+        "FSC-certified TENCEL Lyocell upper",
+        "SweetFoam sugarcane midsole",
+        "Castor bean oil insole"
+      ],
+      "useCases": [
+        "Weekend brunch in Hayes Valley",
+        "Carry-on friendly travel shoe",
+        "Walking the Embarcadero"
+      ],
+      "care": "Remove laces and insoles, machine wash cold on gentle cycle, air dry.",
+      "heroColorway": "Lux Beige / Natural White",
+      "imageUrl": "/assets/allbirds/womens-tree-runner.png",
+      "productUrl": "https://www.allbirds.com/products/womens-tree-runners",
+      "tags": [
+        "breathable",
+        "lightweight",
+        "machine-washable"
+      ],
+      "keySellingPoints": [
+        "Soft knit flexes with each step to reduce break-in time",
+        "Labelled carbon footprint supports sustainability storytelling",
+        "Pairs naturally with Tree Breezer and accessory upsells"
+      ]
+    },
+    {
+      "id": "womens-wool-runner-mizzle",
+      "name": "Women's Wool Runner Mizzle",
+      "category": "Weather-ready sneaker",
+      "collections": [
+        "Wool",
+        "Mizzle"
+      ],
+      "priceUSD": 135,
+      "status": "InStock",
+      "description": "Water-repellent merino sneaker with a grippy outsole for rainy SF commutes.",
+      "materials": [
+        "ZQ-certified merino wool upper",
+        "Bio-based shield treated with fluorine-free coating",
+        "Natural rubber outsole with added traction"
+      ],
+      "useCases": [
+        "Cable car rides on drizzly mornings",
+        "Weekend trips to Point Reyes",
+        "Matching sets with merino outerwear"
+      ],
+      "care": "Spot clean with gentle soap; refresh with wool cleaner between wears.",
+      "heroColorway": "Storm Grey / Blizzard Sole",
+      "imageUrl": "/assets/allbirds/womens-wool-runner-mizzle.png",
+      "productUrl": "https://www.allbirds.com/products/womens-wool-runner-mizzles",
+      "tags": [
+        "water-repellent",
+        "merino",
+        "winter"
+      ],
+      "keySellingPoints": [
+        "Keeps feet dry during Bay Area microclimates",
+        "Reflective heel pull perfect for early runs",
+        "Great attachment item with rain-ready accessories"
+      ]
+    },
+    {
+      "id": "mens-tree-flyer",
+      "name": "Men's Tree Flyer 2",
+      "category": "Max cushion running",
+      "collections": [
+        "Tree",
+        "Performance"
+      ],
+      "priceUSD": 160,
+      "status": "InStock",
+      "description": "High-cushion performance runner featuring dual-density SwiftFoam for long miles.",
+      "materials": [
+        "Tree knit upper with zoned ventilation",
+        "SwiftFoam midsole made with castor beans",
+        "Natural rubber outsole with articulated traction"
+      ],
+      "useCases": [
+        "Golden Gate Park long runs",
+        "Half marathon training plans",
+        "Showcasing innovation wall inside stores"
+      ],
+      "care": "Remove insoles, hand wash upper, stuff with paper to dry overnight.",
+      "heroColorway": "Blizzard / Blizzard",
+      "imageUrl": "/assets/allbirds/mens-tree-flyer.jpg",
+      "productUrl": "https://www.allbirds.com/products/mens-tree-flyer",
+      "tags": [
+        "max-cushion",
+        "performance",
+        "new"
+      ],
+      "keySellingPoints": [
+        "SwiftFoam midsole provides 30% rebound over Tree Dasher",
+        "Bold sculpted heel creates visual interest for signage",
+        "Pairs well with run club activations"
+      ]
+    },
+    {
+      "id": "womens-tree-dasher-2",
+      "name": "Women's Tree Dasher 2",
+      "category": "Daily trainer",
+      "collections": [
+        "Tree",
+        "Performance"
+      ],
+      "priceUSD": 135,
+      "status": "InStock",
+      "description": "Everyday running shoe with improved heel fit and low-carbon components.",
+      "materials": [
+        "Tree knit upper with embroidered midfoot support",
+        "EVA SweetFoam midsole",
+        "Natural rubber outsole with angled traction"
+      ],
+      "useCases": [
+        "Embodied miles on the Embarcadero",
+        "HIIT classes near Walnut Creek",
+        "Merchandising stories about low-carbon running"
+      ],
+      "care": "Machine wash cold inside laundry bag; air dry away from direct heat.",
+      "heroColorway": "Hazy Beige / Natural White",
+      "imageUrl": "/assets/allbirds/womens-tree-dasher-2.png",
+      "productUrl": "https://www.allbirds.com/products/womens-tree-dashers",
+      "tags": [
+        "low-carbon",
+        "running",
+        "women"
+      ],
+      "keySellingPoints": [
+        "Updated heel counter inspires repeat purchasers",
+        "Pairs with Allbirds Run Club signage kits",
+        "Low-carbon callout fits sustainability story"
+      ]
+    },
+    {
+      "id": "mens-r-r-hoodie",
+      "name": "Men's R&R Hoodie",
+      "category": "Apparel",
+      "collections": [
+        "R&R",
+        "Apparel"
+      ],
+      "priceUSD": 110,
+      "status": "InStock",
+      "description": "Relax-and-recover hoodie made from organic cotton, TENCEL Lyocell, and a touch of hemp.",
+      "materials": [
+        "Organic cotton",
+        "TENCEL Lyocell",
+        "Hemp for added durability"
+      ],
+      "useCases": [
+        "Layering with Wool Runners",
+        "Post-run coffee stops",
+        "Outlet mannequin storytelling"
+      ],
+      "care": "Cold wash and tumble dry low; wash inside out to maintain softness.",
+      "heroColorway": "Deep Navy",
+      "imageUrl": "/assets/allbirds/mens-r-r-hoodie.jpg",
+      "productUrl": "https://www.allbirds.com/products/mens-r-r-hoodie",
+      "tags": [
+        "apparel",
+        "organic",
+        "unisex"
+      ],
+      "keySellingPoints": [
+        "Pairs with footwear for full look merchandising",
+        "Displays Allbirds apparel sustainability story",
+        "High attachment rate for Stanford and Hayes shoppers"
+      ]
+    },
+    {
+      "id": "womens-r-r-sweatshirt",
+      "name": "Women's R&R Sweatshirt",
+      "category": "Apparel",
+      "collections": [
+        "R&R",
+        "Apparel"
+      ],
+      "priceUSD": 98,
+      "status": "InStock",
+      "description": "Relaxed crew made from natural materials that works year-round in Bay Area weather.",
+      "materials": [
+        "Organic cotton",
+        "TENCEL Lyocell",
+        "Recycled polyester"
+      ],
+      "useCases": [
+        "Layer over Tree Breezers at the ferry building",
+        "Mission Bay outdoor dining",
+        "Travel capsule wardrobes"
+      ],
+      "care": "Machine wash cold with like colors and dry flat.",
+      "heroColorway": "Salt",
+      "imageUrl": "/assets/allbirds/womens-r-r-sweatshirt.jpg",
+      "productUrl": "https://www.allbirds.com/products/womens-r-r-sweatshirt",
+      "tags": [
+        "apparel",
+        "layering",
+        "women"
+      ],
+      "keySellingPoints": [
+        "Soft brushed interior invites in-store touch",
+        "Completes head-to-toe merchandising moments",
+        "Great bundle opportunity with Tree Breezer"
+      ]
+    },
+    {
+      "id": "mens-natural-run-short",
+      "name": "Men's Natural Run Short 5\"",
+      "category": "Performance apparel",
+      "collections": [
+        "Natural Run",
+        "Apparel"
+      ],
+      "priceUSD": 78,
+      "status": "InStock",
+      "description": "Lightweight run short with Breezeway mesh liner and recycled zipper pocket.",
+      "materials": [
+        "Recycled polyester",
+        "Merino wool waistband",
+        "Breezeway mesh liner"
+      ],
+      "useCases": [
+        "Run club giveaways",
+        "Merchandising next to Tree Dasher",
+        "Warm-weather Walnut Creek demos"
+      ],
+      "care": "Machine wash cold, tumble dry low, do not bleach.",
+      "heroColorway": "Aurora",
+      "imageUrl": "/assets/allbirds/mens-natural-run-short.jpg",
+      "productUrl": "https://www.allbirds.com/products/mens-natural-run-short",
+      "tags": [
+        "running",
+        "apparel",
+        "recycled"
+      ],
+      "keySellingPoints": [
+        "Phone-ready side pocket for demos",
+        "Completes performance storytelling wall",
+        "Easy add-on for run kit bundles"
+      ]
+    },
+    {
+      "id": "trino-ankle-socks",
+      "name": "Trino Ankle Socks",
+      "category": "Accessories",
+      "collections": [
+        "Trino",
+        "Accessories"
+      ],
+      "priceUSD": 45,
+      "status": "InStock",
+      "description": "Temperature-regulating ankle socks spun from a blend of eucalyptus tree fiber and merino.",
+      "materials": [
+        "Eucalyptus tree fiber",
+        "Merino wool",
+        "Recycled nylon"
+      ],
+      "useCases": [
+        "Try-on hygiene solution",
+        "POS add-on for multi-pair discount",
+        "Outlet refill wall"
+      ],
+      "care": "Machine wash cold, tumble dry low.",
+      "heroColorway": "Multi",
+      "imageUrl": "/assets/allbirds/trino-ankle-socks.jpg",
+      "productUrl": "https://www.allbirds.com/products/trino-ankle-socks",
+      "tags": [
+        "accessories",
+        "sock",
+        "temperature-regulating"
+      ],
+      "keySellingPoints": [
+        "High margin add-on for any footwear purchase",
+        "Supports hygienic try-on experiences",
+        "Available in 3-pack packaging ready for shelving"
+      ]
+    },
+    {
+      "id": "mens-wool-lounger",
+      "name": "Men's Wool Lounger",
+      "category": "Slip-on comfort",
+      "collections": [
+        "Wool"
+      ],
+      "priceUSD": 105,
+      "status": "InStock",
+      "description": "Merino wool slip-on that feels like a house slipper but holds up for coffee runs and lazy city strolls.",
+      "materials": [
+        "ZQ-certified merino wool upper",
+        "SweetFoam sugarcane midsole",
+        "Castor bean oil insole with lined heel"
+      ],
+      "useCases": [
+        "Mission morning coffee walks",
+        "At-home lounging between calls",
+        "Quick errands around Hayes Valley"
+      ],
+      "care": "Remove insoles, cold wash on wool cycle, reshape and air dry.",
+      "heroColorway": "Charcoal / Natural Black",
+      "imageUrl": "/assets/allbirds/mens-wool-lounger.png",
+      "productUrl": "https://www.allbirds.com/products/mens-wool-loungers",
+      "tags": [
+        "slipper",
+        "merino",
+        "indoor-outdoor"
+      ],
+      "keySellingPoints": [
+        "Sockless comfort sells the merino story in-store",
+        "Easy slip-on makes it perfect for BOPIS try-ons",
+        "Pairs with Trino socks for high-margin add-ons"
+      ]
+    },
+    {
+      "id": "womens-wool-lounger-fluff",
+      "name": "Women's Wool Lounger Fluff",
+      "category": "Cozy slipper",
+      "collections": [
+        "Wool",
+        "Lounger"
+      ],
+      "priceUSD": 110,
+      "status": "InStock",
+      "description": "Plush merino slipper with a fluffy collar and cushioned midsole for cozy indoor-outdoor wear.",
+      "materials": [
+        "ZQ-certified merino wool upper",
+        "Recycled fluffy collar",
+        "SweetFoam midsole with natural rubber outsole"
+      ],
+      "useCases": [
+        "Evening wind-downs at home",
+        "Weekend farmers market strolls",
+        "Holiday gifting endcaps"
+      ],
+      "care": "Spot clean with gentle wool detergent; air dry away from direct heat.",
+      "heroColorway": "Natural White / Blizzard",
+      "imageUrl": "/assets/allbirds/womens-wool-lounger-fluff.png",
+      "productUrl": "https://www.allbirds.com/products/womens-wool-lounger-fluffs",
+      "tags": [
+        "slipper",
+        "cozy",
+        "gift"
+      ],
+      "keySellingPoints": [
+        "Fluffy collar photographs well for signage",
+        "Great gifting story for Walnut Creek and Livermore",
+        "Complements R&R apparel mannequins"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <!-- Brand colors: background graphite/charcoal, accent amber -->
+    <radialGradient id="bgGradient" cx="0.6" cy="0.4" r="0.9">
+      <stop offset="0%" stop-color="#1A1A1E"/>
+      <stop offset="70%" stop-color="#141416"/>
+      <stop offset="100%" stop-color="#111112"/>
+    </radialGradient>
+    <!-- Warm amber glow similar to the reference -->
+    <radialGradient id="goldGlow" cx="0.36" cy="0.28" r="0.6">
+      <stop offset="0%" stop-color="#FFB347" stop-opacity="0.65"/>
+      <stop offset="40%" stop-color="#FFAB2D" stop-opacity="0.45"/>
+      <stop offset="75%" stop-color="#FF9D15" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FF9D15" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Soft vignette to darken corners -->
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.85">
+      <stop offset="60%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.45"/>
+    </radialGradient>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="40" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1200" height="630" fill="url(#bgGradient)"/>
+
+  <!-- Amber glow -->
+  <ellipse cx="430" cy="220" rx="520" ry="360" fill="url(#goldGlow)" filter="url(#softGlow)" opacity="0.9"/>
+  <!-- Vignette overlay -->
+  <rect x="0" y="0" width="1200" height="630" fill="url(#vignette)"/>
+
+  <!-- Brand lockup -->
+  <g font-family="Montserrat, Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Arial" fill="#fff">
+    <!-- Company name -->
+    <text x="80" y="290" font-size="132" font-weight="800" letter-spacing="0.5">Milotic</text>
+    <!-- Tagline -->
+    <text x="80" y="360" font-size="40" font-weight="600" fill="#E5E7EB">Street-level intelligence for adaptive ads.</text>
+    <!-- Supporting copy -->
+    <text x="80" y="408" font-size="28" font-weight="500" fill="#E5E7EB" fill-opacity="0.9">
+      Respond to weather, events, and foot traffic-automatically.
+    </text>
+    <text x="80" y="444" font-size="28" font-weight="500" fill="#E5E7EB" fill-opacity="0.9">
+      Attract customers with relevant, on-brand storytelling.
+    </text>
+  </g>
+
+  <!-- Domain -->
+  <g font-family="Montserrat, Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Arial">
+    <rect x="80" y="460" rx="8" ry="8" width="360" height="64" fill="rgba(255,157,21,0.12)" />
+    <text x="108" y="504" font-size="34" font-weight="700" fill="#FF9D15">milotic.ai</text>
+  </g>
+
+  <!-- Quiet watermark corner detail -->
+  <g opacity="0.12">
+    <circle cx="1110" cy="90" r="34" fill="#FF9D15"/>
+    <circle cx="1160" cy="140" r="18" fill="#FFB347"/>
+  </g>
+</svg>
+
+

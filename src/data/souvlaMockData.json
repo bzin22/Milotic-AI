@@ -1,0 +1,1134 @@
+{
+  "user": {
+    "id": "user-owner-souvla-1",
+    "email": "owner@souvla.com",
+    "name": "Charles Bililies",
+    "role": "restaurant-owner",
+    "restaurantId": "restaurant-souvla-1",
+    "createdAt": "2024-09-01T09:00:00.000Z"
+  },
+  "restaurant": {
+    "id": "restaurant-souvla-1",
+    "name": "Souvla",
+    "brandName": "Souvla",
+    "logoUrl": "/assets/souvla/58416SouvlaLogo_2021_RGB-551f56bd.png",
+    "ownerId": "user-owner-souvla-1",
+    "isActive": true,
+    "createdAt": "2024-09-01T09:00:00.000Z",
+    "settings": {
+      "primaryColor": "#1A5A8C",
+      "timezone": "America/Los_Angeles",
+      "currency": "USD"
+    }
+  },
+  "locations": [
+    {
+      "id": "location-souvla-hayes",
+      "restaurantId": "restaurant-souvla-1",
+      "name": "Souvla Hayes Valley",
+      "address": "517 Hayes St, San Francisco, CA 94102",
+      "coordinates": {
+        "lat": 37.7765,
+        "lng": -122.42496
+      },
+      "displayId": "SV-SF-01",
+      "isActive": true,
+      "createdAt": "2024-09-15T12:00:00.000Z"
+    },
+    {
+      "id": "location-souvla-mission",
+      "restaurantId": "restaurant-souvla-1",
+      "name": "Souvla Mission",
+      "address": "758 Valencia St, San Francisco, CA 94110",
+      "coordinates": {
+        "lat": 37.76084,
+        "lng": -122.42167
+      },
+      "displayId": "SV-SF-02",
+      "isActive": true,
+      "createdAt": "2024-09-15T12:05:00.000Z"
+    },
+    {
+      "id": "location-souvla-nopa",
+      "restaurantId": "restaurant-souvla-1",
+      "name": "Souvla NoPa",
+      "address": "531 Divisadero St, San Francisco, CA 94117",
+      "coordinates": {
+        "lat": 37.77451,
+        "lng": -122.43787
+      },
+      "displayId": "SV-SF-03",
+      "isActive": true,
+      "createdAt": "2024-09-15T12:10:00.000Z"
+    },
+    {
+      "id": "location-souvla-dogpatch",
+      "restaurantId": "restaurant-souvla-1",
+      "name": "Souvla Dogpatch",
+      "address": "2505 3rd St, San Francisco, CA 94107",
+      "coordinates": {
+        "lat": 37.75771,
+        "lng": -122.38806
+      },
+      "displayId": "SV-SF-04",
+      "isActive": true,
+      "createdAt": "2024-09-15T12:15:00.000Z"
+    },
+    {
+      "id": "location-souvla-marina",
+      "restaurantId": "restaurant-souvla-1",
+      "name": "Souvla Marina",
+      "address": "2272 Chestnut St, San Francisco, CA 94123",
+      "coordinates": {
+        "lat": 37.80033,
+        "lng": -122.44074
+      },
+      "displayId": "SV-SF-05",
+      "isActive": true,
+      "createdAt": "2024-09-15T12:20:00.000Z"
+    }
+  ],
+  "nearbyEvents": [
+    {
+      "id": "event-hayes-night-market",
+      "name": "Hayes Valley Night Market",
+      "type": "market-day",
+      "date": "2025-11-15T18:00:00.000Z",
+      "venue": "Proxy SF",
+      "description": "Outdoor makers market bringing evening foot traffic to Hayes Valley.",
+      "distance": 0.1,
+      "coordinates": {
+        "lat": 37.7763,
+        "lng": -122.4238
+      }
+    },
+    {
+      "id": "event-dolores-concert",
+      "name": "Dolores Park Sunset Concert",
+      "type": "concert",
+      "date": "2025-11-16T23:00:00.000Z",
+      "venue": "Dolores Park",
+      "description": "Live DJ set drawing Mission crowds before dinner service.",
+      "distance": 0.7,
+      "coordinates": {
+        "lat": 37.7596,
+        "lng": -122.4269
+      }
+    },
+    {
+      "id": "event-chase-center-game",
+      "name": "Warriors vs. Lakers",
+      "type": "sports-game",
+      "date": "2025-11-18T03:00:00.000Z",
+      "venue": "Chase Center",
+      "description": "Evening game pushes pre-event dining demand in Dogpatch.",
+      "distance": 1.1,
+      "coordinates": {
+        "lat": 37.768,
+        "lng": -122.3877
+      }
+    },
+    {
+      "id": "event-fort-mason-off-the-grid",
+      "name": "Off the Grid: Fort Mason",
+      "type": "festival",
+      "date": "2025-11-14T02:00:00.000Z",
+      "venue": "Fort Mason Center",
+      "description": "Night market attracting Marina visitors craving late snacks.",
+      "distance": 0.9,
+      "coordinates": {
+        "lat": 37.8063,
+        "lng": -122.431
+      }
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-souvla-vande-rose-sandwich",
+      "restaurantId": "restaurant-souvla-1",
+      "name": "Vande Rose Farms Sandwich",
+      "description": "Minted Greek Yogurt, Cherry Tomato, Pickled Red Onion, Cucumber, Feta Cheese",
+      "price": 15.75,
+      "category": "Sandwiches",
+      "tags": [
+        "pork",
+        "sandwich"
+      ],
+      "inStock": true,
+      "createdAt": "2025-02-01T11:00:00Z",
+      "images": [
+        {
+          "id": "prod-souvla-vande-rose-sandwich-img-1",
+          "url": "/assets/souvla/c3e1e47e-3ac8-4ae0-ba98-644734c98a09-retina-large-eb3efe89.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-souvla-vande-rose-salad",
+      "restaurantId": "restaurant-souvla-1",
+      "name": "Vande Rose Farms Salad",
+      "description": "Minted Greek Yogurt, Cherry Tomato, Pickled Red Onion, Cucumber, Feta Cheese",
+      "price": 17.95,
+      "category": "Salads",
+      "tags": [
+        "pork",
+        "salad"
+      ],
+      "inStock": true,
+      "createdAt": "2025-02-02T11:00:00Z",
+      "images": [
+        {
+          "id": "prod-souvla-vande-rose-salad-img-1",
+          "url": "/assets/souvla/18877373-93c3-402a-b481-b7470ab0a257-retina-large-f5659d57.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-souvla-freebird-chicken-sandwich",
+      "restaurantId": "restaurant-souvla-1",
+      "name": "Freebird All-Natural Chicken Sandwich",
+      "description": "Granch Dressing, Fennel, Navel Orange, Pickled Red Onion, Pea Shoots, Mizithra Cheese",
+      "price": 15.5,
+      "category": "Sandwiches",
+      "tags": [
+        "chicken",
+        "sandwich"
+      ],
+      "inStock": true,
+      "createdAt": "2025-02-03T11:00:00Z",
+      "images": [
+        {
+          "id": "prod-souvla-freebird-chicken-sandwich-img-1",
+          "url": "/assets/souvla/cb7ef8b7-24be-4e09-badb-61a521e8235c-retina-large-8aefb2d1.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-souvla-freebird-chicken-salad",
+      "restaurantId": "restaurant-souvla-1",
+      "name": "Freebird All-Natural Chicken Salad",
+      "description": "Granch Dressing, Fennel, Navel Orange, Pickled Red Onion, Pea Shoots, Mizithra Cheese",
+      "price": 17.75,
+      "category": "Salads",
+      "tags": [
+        "chicken",
+        "salad"
+      ],
+      "inStock": true,
+      "createdAt": "2025-02-04T11:00:00Z",
+      "images": [
+        {
+          "id": "prod-souvla-freebird-chicken-salad-img-1",
+          "url": "/assets/souvla/18f0c136-aad2-407b-9bd5-abfb59612959-retina-large-fb147813.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-souvla-thomas-farms-lamb-sandwich",
+      "restaurantId": "restaurant-souvla-1",
+      "name": "Thomas Farms Lamb Leg Sandwich",
+      "description": "Harissa-Spiked Yogurt, Cucumber, Radish, Pickled Red Onion, Feta Cheese",
+      "price": 16.25,
+      "category": "Sandwiches",
+      "tags": [
+        "lamb",
+        "sandwich"
+      ],
+      "inStock": true,
+      "createdAt": "2025-02-05T11:00:00Z",
+      "images": [
+        {
+          "id": "prod-souvla-thomas-farms-lamb-sandwich-img-1",
+          "url": "/assets/souvla/475947245_18480509791033105_7783122021587485092_n-1408c0ac.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-souvla-thomas-farms-lamb-salad",
+      "restaurantId": "restaurant-souvla-1",
+      "name": "Thomas Farms Lamb Leg Salad",
+      "description": "Harissa-Spiked Yogurt, Cucumber, Radish, Pickled Red Onion, Feta Cheese",
+      "price": 18.25,
+      "category": "Salads",
+      "tags": [
+        "lamb",
+        "salad"
+      ],
+      "inStock": true,
+      "createdAt": "2025-02-06T11:00:00Z",
+      "images": [
+        {
+          "id": "prod-souvla-thomas-farms-lamb-salad-img-1",
+          "url": "/assets/souvla/501edeb5-1193-4992-95a5-531d0759811a-retina-large-c929b755.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-souvla-sweet-potato-sandwich",
+      "restaurantId": "restaurant-souvla-1",
+      "name": "Roasted White Sweet Potato Sandwich",
+      "description": "Garlic Yogurt, Chopped Kalamata Olive, Toasted Walnut, Pickled Red Onion, Pea Shoots, Mizithra Cheese",
+      "price": 14.25,
+      "category": "Sandwiches",
+      "tags": [
+        "vegetarian",
+        "sandwich"
+      ],
+      "inStock": true,
+      "createdAt": "2025-02-07T11:00:00Z",
+      "images": [
+        {
+          "id": "prod-souvla-sweet-potato-sandwich-img-1",
+          "url": "/assets/souvla/d07851dd-573e-44fb-b76c-c2734f09a240-retina-large-469db7c3.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-souvla-sweet-potato-salad",
+      "restaurantId": "restaurant-souvla-1",
+      "name": "Roasted White Sweet Potato Salad",
+      "description": "Garlic Yogurt, Chopped Kalamata Olive, Toasted Walnut, Pickled Red Onion, Pea Shoots, Mizithra Cheese",
+      "price": 16.0,
+      "category": "Salads",
+      "tags": [
+        "vegetarian",
+        "salad"
+      ],
+      "inStock": true,
+      "createdAt": "2025-02-08T11:00:00Z",
+      "images": [
+        {
+          "id": "prod-souvla-sweet-potato-salad-img-1",
+          "url": "/assets/souvla/508316448_18506488636033105_6467994956727197677_n-9aa18200.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-souvla-greek-fries",
+      "restaurantId": "restaurant-souvla-1",
+      "name": "Greek Fries",
+      "description": "Olive Oil, Lemon Juice, Parsley, Mizithra Cheese (add Harissa-Spiked, Minted, Garlic or 'Granch' Greek Yogurt +1)",
+      "price": 6.5,
+      "category": "Sides",
+      "tags": [
+        "fries",
+        "shareable"
+      ],
+      "inStock": true,
+      "createdAt": "2025-02-09T11:00:00Z",
+      "images": [
+        {
+          "id": "prod-souvla-greek-fries-img-1",
+          "url": "/assets/souvla/09445f53-8bf6-473a-af48-4671e53881f2-retina-large-1e4faf36.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-souvla-juicy-potatoes",
+      "restaurantId": "restaurant-souvla-1",
+      "name": "Juicy Potatoes",
+      "description": "Fresh Oregano & All The Rotisserie Drippings",
+      "price": 6.25,
+      "category": "Sides",
+      "tags": [
+        "potatoes",
+        "shareable"
+      ],
+      "inStock": true,
+      "createdAt": "2025-02-10T11:00:00Z",
+      "images": [
+        {
+          "id": "prod-souvla-juicy-potatoes-img-1",
+          "url": "/assets/souvla/524064184_18513703270033105_6270475068110363989_n-75ee9848.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-souvla-side-green-salad",
+      "restaurantId": "restaurant-souvla-1",
+      "name": "Souvla Side Green Salad",
+      "description": "Tomato, Cucumber, Kalamata Olive, Red Onion, Feta",
+      "price": 8.75,
+      "category": "Sides",
+      "tags": [
+        "salad",
+        "side"
+      ],
+      "inStock": true,
+      "createdAt": "2025-02-11T11:00:00Z",
+      "images": [
+        {
+          "id": "prod-souvla-side-green-salad-img-1",
+          "url": "/assets/souvla/78787ebf-4f13-4bda-b100-72bc7aa8ce43-retina-large-a408ea61.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-souvla-avgolemono-soup",
+      "restaurantId": "restaurant-souvla-1",
+      "name": "Avgolemono Soup",
+      "description": "Traditional Egg-Lemon Soup with Chicken & Rice",
+      "price": 7.25,
+      "category": "Soups & Broths",
+      "tags": [
+        "soup",
+        "comfort"
+      ],
+      "inStock": true,
+      "createdAt": "2025-02-12T11:00:00Z",
+      "images": [
+        {
+          "id": "prod-souvla-avgolemono-soup-img-1",
+          "url": "/assets/souvla/bf186c4a-9c93-43d3-86c7-d93094d5c9f9-retina-large-e6386665.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-souvla-pita-bread",
+      "restaurantId": "restaurant-souvla-1",
+      "name": "Pita Bread",
+      "description": "Hot, Fresh & Sliced",
+      "price": 3.75,
+      "category": "Sides",
+      "tags": [
+        "bread"
+      ],
+      "inStock": true,
+      "createdAt": "2025-02-13T11:00:00Z",
+      "images": [
+        {
+          "id": "prod-souvla-pita-bread-img-1",
+          "url": "/assets/souvla/b34bf693-5b66-408f-8803-cfe8fff39158-retina-large-f3d0788b.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-souvla-froyo-sour-cherry",
+      "restaurantId": "restaurant-souvla-1",
+      "name": "Frozen Greek Yogurt \u2014 Greek Sour Cherry Syrup (Vissino)",
+      "description": "(Vissino) frozen Greek yogurt with sour cherry syrup",
+      "price": 6.95,
+      "category": "Desserts",
+      "tags": [
+        "dessert",
+        "froyo"
+      ],
+      "inStock": true,
+      "createdAt": "2025-02-14T11:00:00Z",
+      "images": [
+        {
+          "id": "prod-souvla-froyo-sour-cherry-img-1",
+          "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTM-ZNHWXc16Fh4WCxo0aQS58xhlmzKq161jg&s",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-souvla-froyo-olive-oil",
+      "restaurantId": "restaurant-souvla-1",
+      "name": "Frozen Greek Yogurt \u2014 Greek Olive Oil & Flaky Sea Salt",
+      "description": "Frozen Greek yogurt topped with Greek olive oil and flaky sea salt",
+      "price": 6.95,
+      "category": "Desserts",
+      "tags": [
+        "dessert",
+        "froyo"
+      ],
+      "inStock": true,
+      "createdAt": "2025-02-15T11:00:00Z",
+      "images": [
+        {
+          "id": "prod-souvla-froyo-olive-oil-img-1",
+          "url": "/assets/souvla/503530830_18504312421033105_6997680751568968206_n-6c0baff5.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-souvla-froyo-baklava",
+      "restaurantId": "restaurant-souvla-1",
+      "name": "Frozen Greek Yogurt \u2014 Baklava Crumbles & Honey Syrup",
+      "description": "Frozen Greek yogurt with baklava crumbles and honey syrup",
+      "price": 6.95,
+      "category": "Desserts",
+      "tags": [
+        "dessert",
+        "froyo"
+      ],
+      "inStock": true,
+      "createdAt": "2025-02-16T11:00:00Z",
+      "images": [
+        {
+          "id": "prod-souvla-froyo-baklava-img-1",
+          "url": "/assets/souvla/528625341_18515309839033105_6676038680480081220_n-de6c9cf1.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-souvla-froyo-wildflower-honey",
+      "restaurantId": "restaurant-souvla-1",
+      "name": "Frozen Greek Yogurt \u2014 Cretan Wildflower Honey",
+      "description": "Frozen Greek yogurt with Cretan wildflower honey",
+      "price": 6.95,
+      "category": "Desserts",
+      "tags": [
+        "dessert",
+        "froyo"
+      ],
+      "inStock": true,
+      "createdAt": "2025-02-17T11:00:00Z",
+      "images": [
+        {
+          "id": "prod-souvla-froyo-wildflower-honey-img-1",
+          "url": "/assets/souvla/2921344d-e1a9-44cc-8ebd-d190fe532f5c-retina-large-873bb01d.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-souvla-froyo-plain",
+      "restaurantId": "restaurant-souvla-1",
+      "name": "Frozen Greek Yogurt \u2014 Plain",
+      "description": "Plain frozen Greek yogurt",
+      "price": 5.95,
+      "category": "Desserts",
+      "tags": [
+        "dessert",
+        "froyo"
+      ],
+      "inStock": true,
+      "createdAt": "2025-02-18T11:00:00Z",
+      "images": [
+        {
+          "id": "prod-souvla-froyo-plain-img-1",
+          "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQm5CkAeNkgyzRpVGipwdF5tAUYGCz809Te8g&s",
+          "isPrimary": true
+        }
+      ]
+    }
+  ],
+  "adVariants": [
+    {
+      "id": "variant-souvla-avgolemono-rain",
+      "restaurantId": "restaurant-souvla-1",
+      "headline": "Rainy Day Avgolemono",
+      "bodyText": "Bright lemony broth with warm rotisserie drippings hits different on foggy afternoons.",
+      "cta": "Order for pickup",
+      "productId": "prod-souvla-avgolemono-soup",
+      "imageUrl": "/assets/souvla/568796765_24598772196485575_1185002903906528082_n-a1767a2a.jpg",
+      "imageDescription": "Avgolemono soup with lemon wedges and herbs",
+      "backgroundColor": "#f4e7d5",
+      "fontColor": "#3b2d1f",
+      "triggers": {
+        "weather": [
+          "drizzle",
+          "rainy"
+        ],
+        "timeOfDay": [
+          "lunch",
+          "afternoon"
+        ],
+        "audience": [
+          "office-workers",
+          "commuters"
+        ]
+      },
+      "status": "live",
+      "metrics": {
+        "views": 982,
+        "scans": 211,
+        "conversions": 146,
+        "dwellTime": 5.4,
+        "lastUpdated": "2025-11-08T12:00:00.000Z"
+      },
+      "priority": 10,
+      "createdAt": "2025-11-05T10:00:00.000Z",
+      "rationale": "Comfort-driven unit for foggy microclimates; pairs with upsell for lamb add-ons."
+    },
+    {
+      "id": "variant-souvla-lamb-wine",
+      "restaurantId": "restaurant-souvla-1",
+      "headline": "Lamb + Xinomavro = Date Night",
+      "bodyText": "Slow-roasted Thomas Farms lamb with harissa yogurt and chilled Greek reds.",
+      "cta": "Book a table",
+      "productId": "prod-souvla-thomas-farms-lamb-sandwich",
+      "imageUrl": "/assets/souvla/475947245_18480509791033105_7783122021587485092_n-1408c0ac.jpg",
+      "imageDescription": "Close-up of lamb sandwich with wine pour",
+      "backgroundColor": "#1c365c",
+      "fontColor": "#ffffff",
+      "triggers": {
+        "timeOfDay": [
+          "evening",
+          "night"
+        ],
+        "audience": [
+          "locals",
+          "tourists"
+        ],
+        "eventType": [
+          "concert",
+          "sports-game"
+        ]
+      },
+      "status": "published",
+      "metrics": {
+        "views": 1241,
+        "scans": 263,
+        "conversions": 172,
+        "dwellTime": 6.8,
+        "lastUpdated": "2025-11-08T12:00:00.000Z"
+      },
+      "priority": 9,
+      "createdAt": "2025-11-04T17:30:00.000Z",
+      "rationale": "Targets pre-show traffic headed to Hayes Valley and Civic Center venues."
+    },
+    {
+      "id": "variant-souvla-fries-late-night",
+      "restaurantId": "restaurant-souvla-1",
+      "headline": "Stack the Greek Fries",
+      "bodyText": "Load up on dips, double the fries, keep the party going past midnight.",
+      "cta": "Add dips now",
+      "productId": "prod-souvla-greek-fries",
+      "imageUrl": "/assets/souvla/534314719_18518086873033105_6138975463472795864_n-89a9a0bb.jpg",
+      "imageDescription": "Basket of Greek fries surrounded by dips",
+      "backgroundColor": "#f9f4ec",
+      "fontColor": "#3a2f11",
+      "triggers": {
+        "timeOfDay": [
+          "night"
+        ],
+        "audience": [
+          "locals"
+        ],
+        "footTraffic": [
+          "high"
+        ]
+      },
+      "status": "live",
+      "metrics": {
+        "views": 1450,
+        "scans": 312,
+        "conversions": 201,
+        "dwellTime": 4.1,
+        "lastUpdated": "2025-11-08T12:00:00.000Z"
+      },
+      "priority": 8,
+      "createdAt": "2025-11-03T22:00:00.000Z"
+    },
+    {
+      "id": "variant-souvla-veg-power-lunch",
+      "restaurantId": "restaurant-souvla-1",
+      "headline": "Veg Power Lunch",
+      "bodyText": "Roasted sweet potato, pea shoots, and toasted walnut crunch. Add chicken for extra protein.",
+      "cta": "Build your bowl",
+      "productId": "prod-souvla-sweet-potato-salad",
+      "imageUrl": "/assets/souvla/508316448_18506488636033105_6467994956727197677_n-9aa18200.jpg",
+      "imageDescription": "Vegetarian salad with sweet potato cubes and green dressing",
+      "backgroundColor": "#e8f3ef",
+      "fontColor": "#1d4633",
+      "triggers": {
+        "timeOfDay": [
+          "lunch"
+        ],
+        "audience": [
+          "office-workers",
+          "health-conscious"
+        ],
+        "weather": [
+          "sunny",
+          "cloudy"
+        ]
+      },
+      "status": "live",
+      "metrics": {
+        "views": 1098,
+        "scans": 198,
+        "conversions": 132,
+        "dwellTime": 3.6,
+        "lastUpdated": "2025-11-08T12:00:00.000Z"
+      },
+      "priority": 7,
+      "createdAt": "2025-11-05T11:45:00.000Z"
+    },
+    {
+      "id": "variant-souvla-froyo-flight",
+      "restaurantId": "restaurant-souvla-1",
+      "headline": "Pick Your Froyo Flight",
+      "bodyText": "Baklava crumbles, wildflower honey, sour cherry syrup\u2014take home a four-pack.",
+      "cta": "Pre-order pints",
+      "productId": "prod-souvla-froyo-baklava",
+      "imageUrl": "/assets/souvla/528625341_18515309839033105_6676038680480081220_n-de6c9cf1.jpg",
+      "imageDescription": "Four frozen yogurt cups with toppings",
+      "backgroundColor": "#faf5ff",
+      "fontColor": "#422443",
+      "triggers": {
+        "timeOfDay": [
+          "afternoon",
+          "evening"
+        ],
+        "audience": [
+          "families",
+          "tourists"
+        ],
+        "weather": [
+          "sunny"
+        ]
+      },
+      "status": "scheduled",
+      "metrics": {
+        "views": 0,
+        "scans": 0,
+        "conversions": 0,
+        "dwellTime": 0,
+        "lastUpdated": "2025-11-08T12:00:00.000Z"
+      },
+      "priority": 6,
+      "createdAt": "2025-11-06T09:00:00.000Z",
+      "rationale": "Builds awareness for take-home pints heading into holiday gifting.",
+      "scheduledFor": "2025-11-12T15:00:00.000Z"
+    },
+    {
+      "id": "variant-souvla-chicken-rush",
+      "restaurantId": "restaurant-souvla-1",
+      "headline": "Chicken Sandwich Rush",
+      "bodyText": "Freebird rotisserie chicken with citrus fennel and extra Granch for commuters.",
+      "cta": "Skip the line",
+      "productId": "prod-souvla-freebird-chicken-sandwich",
+      "imageUrl": "/assets/souvla/cb7ef8b7-24be-4e09-badb-61a521e8235c-retina-large-8aefb2d1.jpg",
+      "imageDescription": "Chicken sandwich with fries and orange slices",
+      "backgroundColor": "#fff4e1",
+      "fontColor": "#5a3115",
+      "triggers": {
+        "timeOfDay": [
+          "lunch",
+          "afternoon"
+        ],
+        "audience": [
+          "commuters",
+          "office-workers"
+        ],
+        "weather": [
+          "sunny",
+          "cloudy"
+        ]
+      },
+      "status": "live",
+      "metrics": {
+        "views": 1580,
+        "scans": 344,
+        "conversions": 219,
+        "dwellTime": 4.9,
+        "lastUpdated": "2025-11-08T12:00:00.000Z"
+      },
+      "priority": 9,
+      "createdAt": "2025-11-05T10:30:00.000Z"
+    },
+    {
+      "id": "variant-souvla-suggested-meze-happy-hour",
+      "restaurantId": "restaurant-souvla-1",
+      "headline": "Suggested: Mez\u00e9 Happy Hour",
+      "bodyText": "Warm pita, Greek fries, and dips ready for post-work parklet hangs.",
+      "cta": "Add Mez\u00e9 combo",
+      "productId": "prod-souvla-pita-bread",
+      "imageUrl": "/assets/souvla/b34bf693-5b66-408f-8803-cfe8fff39158-retina-large-f3d0788b.jpg",
+      "imageDescription": "Warm pita wedges stacked next to mez\u00e9 dips",
+      "backgroundColor": "#fef3d7",
+      "fontColor": "#5c3b14",
+      "triggers": {
+        "timeOfDay": [
+          "afternoon",
+          "evening"
+        ],
+        "audience": [
+          "locals",
+          "office-workers"
+        ],
+        "eventType": [
+          "community"
+        ],
+        "weather": [
+          "sunny",
+          "cloudy"
+        ]
+      },
+      "status": "draft",
+      "metrics": {
+        "views": 0,
+        "scans": 0,
+        "conversions": 0,
+        "dwellTime": 0,
+        "lastUpdated": "2025-11-08T12:00:00.000Z"
+      },
+      "priority": 5,
+      "createdAt": "2025-11-08T13:00:00.000Z",
+      "rationale": "Suggested concept for workers lingering in Hayes Valley during golden hour."
+    },
+    {
+      "id": "variant-souvla-suggested-froyo-nightcap",
+      "restaurantId": "restaurant-souvla-1",
+      "headline": "Suggested: Froyo Nightcap Flight",
+      "bodyText": "Split baklava, wildflower honey, and sour cherry toppings after late shows.",
+      "cta": "Reserve a nightcap flight",
+      "productId": "prod-souvla-froyo-baklava",
+      "imageUrl": "/assets/souvla/528625341_18515309839033105_6676038680480081220_n-de6c9cf1.jpg",
+      "imageDescription": "Frozen Greek yogurt cups with baklava crumble and honey syrup",
+      "backgroundColor": "#f9f5ff",
+      "fontColor": "#3f1f40",
+      "triggers": {
+        "timeOfDay": [
+          "evening",
+          "night"
+        ],
+        "audience": [
+          "tourists",
+          "families"
+        ],
+        "eventType": [
+          "concert",
+          "festival"
+        ],
+        "weather": [
+          "sunny",
+          "cloudy"
+        ]
+      },
+      "status": "draft",
+      "metrics": {
+        "views": 0,
+        "scans": 0,
+        "conversions": 0,
+        "dwellTime": 0,
+        "lastUpdated": "2025-11-08T12:00:00.000Z"
+      },
+      "priority": 4,
+      "createdAt": "2025-11-08T13:05:00.000Z",
+      "rationale": "Suggested upsell for families leaving Marina theaters and Mission concert venues."
+    },
+    {
+      "id": "variant-souvla-froyo-summer-sweet",
+      "restaurantId": "restaurant-souvla-1",
+      "headline": "Sweet Refreshment for Hot Days!",
+      "bodyText": "Try our $6.95 Frozen Greek Yogurt with Vissino syrup today!",
+      "cta": "Order froyo",
+      "productId": "prod-souvla-froyo-sour-cherry",
+      "imageUrl": "/assets/souvla-froyo-vissino.png",
+      "imageDescription": "Cup of frozen Greek yogurt topped with bright red sour cherry syrup",
+      "backgroundColor": "#FAD2CB",
+      "fontColor": "#8E1A1E",
+      "triggers": {
+        "weather": [
+          "sunny"
+        ],
+        "temperature": {
+          "min": 72
+        },
+        "timeOfDay": [
+          "afternoon"
+        ],
+        "audience": [
+          "tourists",
+          "students"
+        ]
+      },
+      "status": "draft",
+      "metrics": {
+        "views": 0,
+        "scans": 0,
+        "conversions": 0,
+        "dwellTime": 0,
+        "lastUpdated": "2025-11-08T13:10:00.000Z"
+      },
+      "priority": 6,
+      "createdAt": "2025-11-08T13:10:00.000Z",
+      "rationale": "Suggested seasonal creative for heat-wave afternoons when cold desserts outperform savory items."
+    }
+  ],
+  "locationDeployments": [
+    {
+      "id": "deployment-souvla-hayes-avgolemono",
+      "locationId": "location-souvla-hayes",
+      "adVariantId": "variant-souvla-avgolemono-rain",
+      "deployedAt": "2025-11-05T11:00:00.000Z",
+      "isActive": true,
+      "performanceMetrics": {
+        "views": 520,
+        "scans": 110,
+        "conversions": 78,
+        "dwellTime": 5.1,
+        "lastUpdated": "2025-11-08T12:00:00.000Z"
+      }
+    },
+    {
+      "id": "deployment-souvla-mission-chicken",
+      "locationId": "location-souvla-mission",
+      "adVariantId": "variant-souvla-chicken-rush",
+      "deployedAt": "2025-11-05T10:30:00.000Z",
+      "isActive": true,
+      "performanceMetrics": {
+        "views": 610,
+        "scans": 138,
+        "conversions": 96,
+        "dwellTime": 4.2,
+        "lastUpdated": "2025-11-08T12:00:00.000Z"
+      }
+    },
+    {
+      "id": "deployment-souvla-nopa-lamb",
+      "locationId": "location-souvla-nopa",
+      "adVariantId": "variant-souvla-lamb-wine",
+      "deployedAt": "2025-11-04T17:30:00.000Z",
+      "isActive": true,
+      "performanceMetrics": {
+        "views": 455,
+        "scans": 120,
+        "conversions": 88,
+        "dwellTime": 6.1,
+        "lastUpdated": "2025-11-08T12:00:00.000Z"
+      }
+    },
+    {
+      "id": "deployment-souvla-dogpatch-fries",
+      "locationId": "location-souvla-dogpatch",
+      "adVariantId": "variant-souvla-fries-late-night",
+      "deployedAt": "2025-11-05T21:00:00.000Z",
+      "isActive": true,
+      "performanceMetrics": {
+        "views": 702,
+        "scans": 160,
+        "conversions": 112,
+        "dwellTime": 3.9,
+        "lastUpdated": "2025-11-08T12:00:00.000Z"
+      }
+    },
+    {
+      "id": "deployment-souvla-marina-froyo",
+      "locationId": "location-souvla-marina",
+      "adVariantId": "variant-souvla-froyo-flight",
+      "deployedAt": "2025-11-06T09:00:00.000Z",
+      "isActive": false,
+      "performanceMetrics": {
+        "views": 0,
+        "scans": 0,
+        "conversions": 0,
+        "dwellTime": 0,
+        "lastUpdated": "2025-11-08T12:00:00.000Z"
+      }
+    }
+  ],
+  "devices": [
+    {
+      "id": "device-souvla-hayes-entrance",
+      "deviceId": "sv-pi-hayes-01",
+      "name": "Hayes Valley Window",
+      "description": "Street-facing LED poster in Hayes Valley storefront.",
+      "leaderSideName": "Hayes St",
+      "followerSideName": "Counter",
+      "locationId": "location-souvla-hayes",
+      "restaurantId": "restaurant-souvla-1",
+      "isActive": true,
+      "lastHeartbeat": "2025-11-08T12:25:00.000Z",
+      "config": {
+        "cameraIndex": 0,
+        "targetFps": 5,
+        "inputSize": 320,
+        "primaryAdSlot": "leader"
+      },
+      "createdAt": "2024-10-01T09:00:00.000Z"
+    },
+    {
+      "id": "device-souvla-mission-parklet",
+      "deviceId": "sv-pi-mission-01",
+      "name": "Mission Parklet Display",
+      "description": "Dual-sided display anchored to Valencia parklet.",
+      "leaderSideName": "Valencia St",
+      "followerSideName": "Dining Room",
+      "locationId": "location-souvla-mission",
+      "restaurantId": "restaurant-souvla-1",
+      "isActive": true,
+      "lastHeartbeat": "2025-11-08T12:24:00.000Z",
+      "config": {
+        "cameraIndex": 1,
+        "targetFps": 5,
+        "inputSize": 320
+      },
+      "createdAt": "2024-10-02T09:00:00.000Z"
+    },
+    {
+      "id": "device-souvla-dogpatch-winebar",
+      "deviceId": "sv-pi-dogpatch-01",
+      "name": "Dogpatch Wine Bar",
+      "description": "Indoor bar display rotating mez\u00e9 and mezcal pairings.",
+      "leaderSideName": "Wine Bar",
+      "followerSideName": "Kitchen Pass",
+      "locationId": "location-souvla-dogpatch",
+      "restaurantId": "restaurant-souvla-1",
+      "isActive": true,
+      "lastHeartbeat": "2025-11-08T12:22:00.000Z",
+      "config": {
+        "cameraIndex": 0,
+        "targetFps": 6,
+        "inputSize": 320
+      },
+      "createdAt": "2024-10-03T09:00:00.000Z"
+    },
+    {
+      "id": "device-souvla-marina-bay",
+      "deviceId": "sv-pi-marina-01",
+      "name": "Marina Bay Window",
+      "description": "North-facing window display pulling in Chestnut St shoppers.",
+      "leaderSideName": "Chestnut St",
+      "followerSideName": "Dessert Bar",
+      "locationId": "location-souvla-marina",
+      "restaurantId": "restaurant-souvla-1",
+      "isActive": true,
+      "lastHeartbeat": "2025-11-08T12:20:00.000Z",
+      "config": {
+        "cameraIndex": 0,
+        "targetFps": 5,
+        "inputSize": 320
+      },
+      "createdAt": "2024-10-04T09:00:00.000Z"
+    }
+  ],
+  "deviceAds": [
+    {
+      "id": "device-ad-souvla-hayes-leader",
+      "deviceId": "device-souvla-hayes-entrance",
+      "adVariantId": "variant-souvla-avgolemono-rain",
+      "face": "leader",
+      "deployedAt": "2025-11-05T11:00:00.000Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-souvla-hayes-follower",
+      "deviceId": "device-souvla-hayes-entrance",
+      "adVariantId": "variant-souvla-veg-power-lunch",
+      "face": "follower",
+      "deployedAt": "2025-11-05T11:10:00.000Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-souvla-mission-leader",
+      "deviceId": "device-souvla-mission-parklet",
+      "adVariantId": "variant-souvla-chicken-rush",
+      "face": "leader",
+      "deployedAt": "2025-11-05T10:30:00.000Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-souvla-dogpatch-leader",
+      "deviceId": "device-souvla-dogpatch-winebar",
+      "adVariantId": "variant-souvla-fries-late-night",
+      "face": "leader",
+      "deployedAt": "2025-11-05T21:00:00.000Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-souvla-marina-leader",
+      "deviceId": "device-souvla-marina-bay",
+      "adVariantId": "variant-souvla-froyo-flight",
+      "face": "leader",
+      "deployedAt": "2025-11-06T09:00:00.000Z",
+      "isActive": false
+    }
+  ],
+  "deviceStats": [
+    {
+      "deviceId": "device-souvla-hayes-entrance",
+      "deviceCode": "SV-HAY-01",
+      "deviceName": "Hayes Valley Window",
+      "currentViewers": 2,
+      "todayImpressions": 184,
+      "avgEngagementRate": 32.5,
+      "lastEventAt": "2025-11-08T12:25:00.000Z",
+      "lastHeartbeat": "2025-11-08T12:25:00.000Z"
+    },
+    {
+      "deviceId": "device-souvla-mission-parklet",
+      "deviceCode": "SV-MIS-01",
+      "deviceName": "Mission Parklet Display",
+      "currentViewers": 3,
+      "todayImpressions": 236,
+      "avgEngagementRate": 35.7,
+      "lastEventAt": "2025-11-08T12:24:00.000Z",
+      "lastHeartbeat": "2025-11-08T12:24:00.000Z"
+    },
+    {
+      "deviceId": "device-souvla-dogpatch-winebar",
+      "deviceCode": "SV-DOG-01",
+      "deviceName": "Dogpatch Wine Bar",
+      "currentViewers": 1,
+      "todayImpressions": 142,
+      "avgEngagementRate": 28.1,
+      "lastEventAt": "2025-11-08T12:22:00.000Z",
+      "lastHeartbeat": "2025-11-08T12:22:00.000Z"
+    }
+  ],
+  "engagementEvents": [
+    {
+      "id": "engage-souvla-001",
+      "deviceId": "device-souvla-hayes-entrance",
+      "adVariantId": "variant-souvla-avgolemono-rain",
+      "eventType": "impression_start",
+      "personCount": 2,
+      "lookingCount": 2,
+      "sessionId": "session-souvla-001",
+      "recordedAt": "2025-11-08T12:24:10.000Z"
+    },
+    {
+      "id": "engage-souvla-002",
+      "deviceId": "device-souvla-hayes-entrance",
+      "adVariantId": "variant-souvla-avgolemono-rain",
+      "eventType": "gaze_event",
+      "personCount": 2,
+      "lookingCount": 1,
+      "sessionId": "session-souvla-001",
+      "recordedAt": "2025-11-08T12:24:12.000Z"
+    },
+    {
+      "id": "engage-souvla-003",
+      "deviceId": "device-souvla-hayes-entrance",
+      "adVariantId": "variant-souvla-avgolemono-rain",
+      "eventType": "impression_end",
+      "personCount": 2,
+      "lookingCount": 0,
+      "durationMs": 3600,
+      "sessionId": "session-souvla-001",
+      "recordedAt": "2025-11-08T12:24:14.000Z"
+    },
+    {
+      "id": "engage-souvla-004",
+      "deviceId": "device-souvla-mission-parklet",
+      "adVariantId": "variant-souvla-chicken-rush",
+      "eventType": "impression_start",
+      "personCount": 3,
+      "lookingCount": 2,
+      "sessionId": "session-souvla-002",
+      "recordedAt": "2025-11-08T12:23:40.000Z"
+    },
+    {
+      "id": "engage-souvla-005",
+      "deviceId": "device-souvla-dogpatch-winebar",
+      "adVariantId": "variant-souvla-fries-late-night",
+      "eventType": "heartbeat",
+      "personCount": 0,
+      "lookingCount": 0,
+      "sessionId": "heartbeat-souvla-001",
+      "recordedAt": "2025-11-08T12:22:20.000Z"
+    }
+  ]
+}

@@ -1,0 +1,723 @@
+{
+  "user": {
+    "id": "user-owner-naya-1",
+    "email": "owner@naya.com",
+    "name": "Aisha Khan",
+    "role": "restaurant-owner",
+    "restaurantId": "restaurant-naya-1",
+    "createdAt": "2025-01-10T09:00:00.000Z"
+  },
+  "restaurant": {
+    "id": "restaurant-naya-1",
+    "name": "Naya Delights",
+    "brandName": "Naya Delights",
+    "logoUrl": "/assets/naya/logo-naya.svg",
+    "ownerId": "user-owner-naya-1",
+    "isActive": true,
+    "createdAt": "2025-01-10T09:00:00.000Z",
+    "settings": {
+      "primaryColor": "#E91E63",
+      "timezone": "America/Los_Angeles",
+      "currency": "USD"
+    }
+  },
+  "locations": [
+    {
+      "id": "location-naya-sf-01",
+      "restaurantId": "restaurant-naya-1",
+      "name": "Naya Delights HQ",
+      "address": "2565 3rd St, San Francisco, CA 94107",
+      "coordinates": {
+        "lat": 37.7577,
+        "lng": -122.3888
+      },
+      "displayId": "NAYA-SF-01",
+      "isActive": true,
+      "createdAt": "2025-02-01T12:00:00.000Z"
+    },
+    {
+      "id": "location-naya-sf-02",
+      "restaurantId": "restaurant-naya-1",
+      "name": "Naya Delights @ North Beach FM",
+      "address": "725 Greenwich St, San Francisco, CA 94133",
+      "coordinates": {
+        "lat": 37.8002,
+        "lng": -122.4125
+      },
+      "displayId": "NAYA-SF-02",
+      "isActive": true,
+      "createdAt": "2025-02-01T12:00:00.000Z"
+    },
+    {
+      "id": "location-naya-sf-03",
+      "restaurantId": "restaurant-naya-1",
+      "name": "Naya Delights @ HOTC Farmer's Market",
+      "address": "147 Fulton St, San Francisco, CA 94102",
+      "coordinates": {
+        "lat": 37.7803,
+        "lng": -122.4207
+      },
+      "displayId": "NAYA-SF-03",
+      "isActive": true,
+      "createdAt": "2025-02-01T12:00:00.000Z"
+    },
+    {
+      "id": "location-naya-sf-04",
+      "restaurantId": "restaurant-naya-1",
+      "name": "Naya Delights @ Noe Valley Farmer's Market",
+      "address": "3861 24th St, San Francisco, CA 94114",
+      "coordinates": {
+        "lat": 37.7514,
+        "lng": -122.4285
+      },
+      "displayId": "NAYA-SF-04",
+      "isActive": true,
+      "createdAt": "2025-02-01T12:00:00.000Z"
+    }
+  ],
+  "nearbyEvents": [
+    {
+      "id": "event-ferry-plaza-market",
+      "name": "Ferry Plaza Farmers Market",
+      "type": "market-day",
+      "date": "2025-11-12T14:00:00.000Z",
+      "venue": "Ferry Building",
+      "description": "Iconic Saturday farmers market drawing locals and tourists for artisan goods.",
+      "distance": 0.8,
+      "coordinates": {
+        "lat": 37.7955,
+        "lng": -122.3937
+      }
+    },
+    {
+      "id": "event-north-beach-festival",
+      "name": "North Beach Festival",
+      "type": "festival",
+      "date": "2025-11-08T22:00:00.000Z",
+      "venue": "North Beach",
+      "description": "Annual street festival celebrating Italian heritage with food, music, and arts.",
+      "distance": 0.2,
+      "coordinates": {
+        "lat": 37.8015,
+        "lng": -122.4104
+      }
+    },
+    {
+      "id": "event-outside-lands",
+      "name": "Outside Lands Music Festival",
+      "type": "concert",
+      "date": "2025-11-15T18:00:00.000Z",
+      "venue": "Golden Gate Park",
+      "description": "Major music festival bringing huge crowds to the park.",
+      "distance": 1.2,
+      "coordinates": {
+        "lat": 37.7694,
+        "lng": -122.4862
+      }
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-naya-rose-chai",
+      "restaurantId": "restaurant-naya-1",
+      "name": "Rose Chai",
+      "description": "Chai with oat milk and our signature 3-rose elixir. Spicy, creamy, rosy.",
+      "price": 5.95,
+      "inStock": true,
+      "createdAt": "2025-03-01T09:00:00.000Z",
+      "images": [
+        {
+          "id": "prod-naya-rose-chai-img-1",
+          "url": "/assets/naya/rose-chai.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-naya-rose-lemonade",
+      "restaurantId": "restaurant-naya-1",
+      "name": "Rose Lemonade",
+      "description": "Bright lemon with floral rose \u2014 the lemonade upgrade you can\u2019t undo.",
+      "price": 4.45,
+      "inStock": true,
+      "createdAt": "2025-03-02T09:00:00.000Z",
+      "images": [
+        {
+          "id": "prod-naya-rose-lemonade-img-1",
+          "url": "/assets/naya/rose-lemonade.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-naya-rose-milk",
+      "restaurantId": "restaurant-naya-1",
+      "name": "Rose Milk",
+      "description": "Soft oat milk base with our 3-rose elixir \u2014 floral and clean.",
+      "price": 4.25,
+      "inStock": true,
+      "createdAt": "2025-03-03T09:00:00.000Z",
+      "images": [
+        {
+          "id": "prod-naya-rose-milk-img-1",
+          "url": "/assets/naya/rose-milk.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-naya-rose-cranz",
+      "restaurantId": "restaurant-naya-1",
+      "name": "Rose Cranz",
+      "description": "Cranberry, pomegranate, lime, and rose \u2014 tart, sweet, and refreshing.",
+      "price": 4.75,
+      "inStock": true,
+      "createdAt": "2025-03-04T09:00:00.000Z",
+      "images": [
+        {
+          "id": "prod-naya-rose-cranz-img-1",
+          "url": "/assets/naya/rose-cranz.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-naya-rose-hot-choc",
+      "restaurantId": "restaurant-naya-1",
+      "name": "Rose Hot Chocolate",
+      "description": "Rich hot chocolate with aromatic rose for a cozy floral twist.",
+      "price": 4.95,
+      "inStock": true,
+      "createdAt": "2025-03-06T09:00:00.000Z",
+      "images": [
+        {
+          "id": "prod-naya-rose-hot-choc-img-1",
+          "url": "/assets/naya/rose-hot-chocolate.png",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-naya-rose-protein",
+      "restaurantId": "restaurant-naya-1",
+      "name": "Rose Protein",
+      "description": "22g pea protein with oat milk and rose \u2014 fruity, floral, satisfying.",
+      "price": 7.95,
+      "inStock": true,
+      "createdAt": "2025-03-07T09:00:00.000Z",
+      "images": [
+        {
+          "id": "prod-naya-rose-protein-img-1",
+          "url": "/assets/naya/rose-protein.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-naya-rose-sugar-cubes",
+      "restaurantId": "restaurant-naya-1",
+      "name": "Rose Sugar Cubes",
+      "description": "Sanding sugar imbued with our signature rose flavor.",
+      "price": 8.95,
+      "inStock": true,
+      "createdAt": "2025-03-08T09:00:00.000Z",
+      "images": [
+        {
+          "id": "prod-naya-rose-sugar-cubes-img-1",
+          "url": "/assets/naya/rose-sugar-cubes.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-naya-rose-petal-garnish",
+      "restaurantId": "restaurant-naya-1",
+      "name": "Rose Petal Garnish",
+      "description": "Sustainably sourced rose petals, sorted for a bright, popping garnish.",
+      "price": 5.95,
+      "inStock": true,
+      "createdAt": "2025-03-09T09:00:00.000Z",
+      "images": [
+        {
+          "id": "prod-naya-rose-petal-garnish-img-1",
+          "url": "/assets/naya/rose-petal-garnish.webp",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-naya-rose-elixir",
+      "restaurantId": "restaurant-naya-1",
+      "name": "Rose Elixir",
+      "description": "Our signature rose syrup for drinks and baking \u2014 a floral boost.",
+      "price": 12.95,
+      "inStock": true,
+      "createdAt": "2025-03-10T09:00:00.000Z",
+      "images": [
+        {
+          "id": "prod-naya-rose-elixir-img-1",
+          "url": "/assets/naya/rose-elixir.webp",
+          "isPrimary": true
+        }
+      ]
+    }
+  ],
+  "adVariants": [
+    {
+      "id": "variant-naya-rose-lemonade-sunny",
+      "restaurantId": "restaurant-naya-1",
+      "headline": "Brighten Your Day \u2600\ufe0f",
+      "bodyText": "Rose Lemonade \u2014 sour lemon meets bright rose. A sunny classic.",
+      "cta": "Sip now",
+      "productId": "prod-naya-rose-lemonade",
+      "triggers": {
+        "weather": [
+          "sunny",
+          "cloudy"
+        ],
+        "timeOfDay": [
+          "afternoon"
+        ],
+        "audience": [
+          "shoppers",
+          "tourists"
+        ]
+      },
+      "status": "live",
+      "metrics": {
+        "views": 980,
+        "scans": 210,
+        "conversions": 150,
+        "dwellTime": 3.2,
+        "lastUpdated": "2025-11-06T12:00:00.000Z"
+      },
+      "priority": 8,
+      "createdAt": "2025-03-12T10:00:00.000Z",
+      "imageUrl": "/assets/naya/rose-lemonade.webp",
+      "imageDescription": "Product image",
+      "backgroundColor": "#2c1810",
+      "fontColor": "#ffffff"
+    },
+    {
+      "id": "variant-naya-rose-chai-evening",
+      "restaurantId": "restaurant-naya-1",
+      "headline": "Cozy Floral Comfort",
+      "bodyText": "Rose Chai \u2014 spicy, creamy, rosy. Settle in with a cup.",
+      "cta": "Warm up",
+      "productId": "prod-naya-rose-chai",
+      "triggers": {
+        "weather": [
+          "rainy",
+          "snowy",
+          "cloudy"
+        ],
+        "timeOfDay": [
+          "evening",
+          "night"
+        ],
+        "audience": [
+          "commuters",
+          "office-workers"
+        ]
+      },
+      "status": "live",
+      "metrics": {
+        "views": 1240,
+        "scans": 265,
+        "conversions": 189,
+        "dwellTime": 4.6,
+        "lastUpdated": "2025-11-06T12:00:00.000Z"
+      },
+      "priority": 9,
+      "createdAt": "2025-03-12T11:00:00.000Z",
+      "imageUrl": "/assets/naya/rose-chai.webp",
+      "imageDescription": "Product image",
+      "backgroundColor": "#2c1810",
+      "fontColor": "#ffffff"
+    },
+    {
+      "id": "variant-naya-elixir-upsell",
+      "restaurantId": "restaurant-naya-1",
+      "headline": "Make Anything Rosy",
+      "bodyText": "Add our signature Rose Elixir to your drink or dessert.",
+      "cta": "Add elixir",
+      "productId": "prod-naya-rose-elixir",
+      "triggers": {
+        "timeOfDay": [
+          "lunch",
+          "afternoon"
+        ],
+        "audience": [
+          "office-workers",
+          "families"
+        ]
+      },
+      "status": "scheduled",
+      "metrics": {
+        "views": 0,
+        "scans": 0,
+        "conversions": 0,
+        "dwellTime": 0,
+        "lastUpdated": "2025-11-06T12:00:00.000Z"
+      },
+      "priority": 6,
+      "createdAt": "2025-03-12T13:00:00.000Z",
+      "scheduledFor": "2025-11-09T12:30:00.000Z",
+      "imageUrl": "/assets/naya/rose-elixir.webp",
+      "imageDescription": "Product image",
+      "backgroundColor": "#2c1810",
+      "fontColor": "#ffffff"
+    },
+    {
+      "id": "variant-naya-rose-mist-midday",
+      "restaurantId": "restaurant-naya-1",
+      "headline": "Mist the Midtown Rush",
+      "bodyText": "Rose Lemonade with sparkling water keeps you bright-eyed between meetings.",
+      "cta": "Add sparkle to lunch hour",
+      "productId": "prod-naya-rose-lemonade",
+      "triggers": {
+        "timeOfDay": [
+          "lunch",
+          "afternoon"
+        ],
+        "audience": [
+          "office-workers",
+          "commuters"
+        ],
+        "weather": [
+          "sunny",
+          "cloudy"
+        ],
+        "footTraffic": [
+          "high"
+        ]
+      },
+      "status": "draft",
+      "metrics": {
+        "views": 0,
+        "scans": 0,
+        "conversions": 0,
+        "dwellTime": 0,
+        "lastUpdated": "2025-11-08T12:00:00.000Z"
+      },
+      "priority": 6,
+      "createdAt": "2025-11-08T11:00:00.000Z",
+      "imageUrl": "/assets/naya/rose-lemonade.webp",
+      "imageDescription": "Sparkling rose lemonade in a tall flute with citrus and floating rose petals",
+      "backgroundColor": "#ffd1dc",
+      "fontColor": "#4a1749",
+      "rationale": "Midtown lunch crowds crave a sparkling reset between meetings. The bright floral visuals grab attention on screens and communicate premium refreshment that's quick to enjoy."
+    },
+    {
+      "id": "variant-naya-cardamom-ai-evening",
+      "restaurantId": "restaurant-naya-1",
+      "headline": "Cardamom Cloud for Sunset Crowds",
+      "bodyText": "Rose Chai with oat milk and cardamom\u2014perfect pre-show ritual.",
+      "cta": "Reserve a cup before curtain",
+      "productId": "prod-naya-rose-chai",
+      "triggers": {
+        "timeOfDay": [
+          "evening"
+        ],
+        "audience": [
+          "tourists",
+          "locals"
+        ],
+        "eventType": [
+          "concert",
+          "festival"
+        ],
+        "weather": [
+          "drizzle",
+          "cloudy"
+        ]
+      },
+      "status": "draft",
+      "metrics": {
+        "views": 0,
+        "scans": 0,
+        "conversions": 0,
+        "dwellTime": 0,
+        "lastUpdated": "2025-11-08T12:00:00.000Z"
+      },
+      "priority": 7,
+      "createdAt": "2025-11-08T11:30:00.000Z",
+      "imageUrl": "/assets/naya/rose-chai.webp",
+      "imageDescription": "Steaming ceramic cup of rose chai with cardamom pods and oat milk foam",
+      "backgroundColor": "#1f1b2e",
+      "fontColor": "#ffecce",
+      "rationale": "Evening theater crowds seek cozy pre-show rituals. Drizzle and cloudy weather triggers surface this warm, aromatic option exactly when indoor comfort is most appealing."
+    }
+  ],
+  "locationDeployments": [
+    {
+      "id": "deployment-naya-sf-01",
+      "locationId": "location-naya-sf-01",
+      "adVariantId": "variant-naya-rose-lemonade-sunny",
+      "deployedAt": "2025-11-05T15:00:00.000Z",
+      "isActive": true,
+      "performanceMetrics": {
+        "views": 520,
+        "scans": 112,
+        "conversions": 84,
+        "lastUpdated": "2025-11-06T12:00:00.000Z"
+      }
+    },
+    {
+      "id": "deployment-naya-sf-02",
+      "locationId": "location-naya-sf-02",
+      "adVariantId": "variant-naya-rose-chai-evening",
+      "deployedAt": "2025-11-05T18:00:00.000Z",
+      "isActive": true,
+      "performanceMetrics": {
+        "views": 610,
+        "scans": 128,
+        "conversions": 95,
+        "lastUpdated": "2025-11-06T12:00:00.000Z"
+      }
+    }
+  ],
+  "devices": [
+    {
+      "id": "device-naya-hq-01",
+      "deviceId": "naya-pi-hq-01",
+      "name": "HQ Window Sign",
+      "description": "Large dual-faced display in HQ storefront window, visible from 3rd Street",
+      "leaderSideName": "Street-facing",
+      "followerSideName": "Interior",
+      "locationId": "location-naya-sf-01",
+      "restaurantId": "restaurant-naya-1",
+      "isActive": true,
+      "lastHeartbeat": "2025-11-06T12:30:00.000Z",
+      "config": {
+        "cameraIndex": 0,
+        "targetFps": 5,
+        "inputSize": 320
+      },
+      "createdAt": "2025-02-15T10:00:00.000Z"
+    },
+    {
+      "id": "device-naya-northbeach-01",
+      "deviceId": "naya-pi-northbeach-01",
+      "name": "North Beach FM - Main",
+      "description": "Primary market sign at North Beach Farmers Market location",
+      "leaderSideName": "Greenwich St Side",
+      "followerSideName": "Market Side",
+      "locationId": "location-naya-sf-02",
+      "restaurantId": "restaurant-naya-1",
+      "isActive": true,
+      "lastHeartbeat": "2025-11-06T12:28:00.000Z",
+      "config": {
+        "cameraIndex": 0,
+        "targetFps": 5,
+        "inputSize": 320
+      },
+      "createdAt": "2025-02-15T10:30:00.000Z"
+    },
+    {
+      "id": "device-naya-hotc-01",
+      "deviceId": "naya-pi-hotc-01",
+      "name": "HOTC FM - Counter",
+      "description": "Counter-level sign at Heart of the City Farmers Market for point-of-purchase display",
+      "leaderSideName": "Customer-facing",
+      "followerSideName": "Staff-facing",
+      "locationId": "location-naya-sf-03",
+      "restaurantId": "restaurant-naya-1",
+      "isActive": true,
+      "lastHeartbeat": "2025-11-06T12:25:00.000Z",
+      "config": {
+        "cameraIndex": 0,
+        "targetFps": 5,
+        "inputSize": 320
+      },
+      "createdAt": "2025-02-15T11:00:00.000Z"
+    }
+  ],
+  "deviceAds": [
+    {
+      "id": "device-ad-naya-hq-01-leader",
+      "deviceId": "device-naya-hq-01",
+      "adVariantId": "variant-naya-rose-lemonade-sunny",
+      "face": "leader",
+      "deployedAt": "2025-11-05T15:00:00.000Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-naya-hq-01-follower",
+      "deviceId": "device-naya-hq-01",
+      "adVariantId": "variant-naya-elixir-upsell",
+      "face": "follower",
+      "deployedAt": "2025-11-05T15:00:00.000Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-naya-northbeach-01-leader",
+      "deviceId": "device-naya-northbeach-01",
+      "adVariantId": "variant-naya-rose-chai-evening",
+      "face": "leader",
+      "deployedAt": "2025-11-05T18:00:00.000Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-naya-northbeach-01-follower",
+      "deviceId": "device-naya-northbeach-01",
+      "adVariantId": "variant-naya-rose-lemonade-sunny",
+      "face": "follower",
+      "deployedAt": "2025-11-05T18:00:00.000Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-naya-hotc-01-leader",
+      "deviceId": "device-naya-hotc-01",
+      "adVariantId": "variant-naya-elixir-upsell",
+      "face": "leader",
+      "deployedAt": "2025-11-05T16:00:00.000Z",
+      "isActive": true
+    }
+  ],
+  "deviceStats": [
+    {
+      "deviceId": "device-naya-hq-01",
+      "currentViewers": 1,
+      "todayImpressions": 167,
+      "avgEngagementRate": 31.2,
+      "lastEventAt": "2025-11-08T12:42:00.000Z"
+    },
+    {
+      "deviceId": "device-naya-northbeach-01",
+      "currentViewers": 2,
+      "todayImpressions": 215,
+      "avgEngagementRate": 36.8,
+      "lastEventAt": "2025-11-08T12:44:00.000Z"
+    },
+    {
+      "deviceId": "device-naya-hotc-01",
+      "currentViewers": 0,
+      "todayImpressions": 134,
+      "avgEngagementRate": 24.5,
+      "lastEventAt": "2025-11-08T12:39:00.000Z"
+    }
+  ],
+  "engagementEvents": [
+    {
+      "id": "event-naya-001",
+      "deviceId": "device-naya-hq-01",
+      "adVariantId": "variant-naya-rose-lemonade-sunny",
+      "eventType": "impression_start",
+      "personCount": 1,
+      "lookingCount": 1,
+      "sessionId": "session-naya-001",
+      "recordedAt": "2025-11-08T12:41:20.000Z"
+    },
+    {
+      "id": "event-naya-002",
+      "deviceId": "device-naya-hq-01",
+      "adVariantId": "variant-naya-rose-lemonade-sunny",
+      "eventType": "gaze_event",
+      "personCount": 1,
+      "lookingCount": 1,
+      "sessionId": "session-naya-001",
+      "recordedAt": "2025-11-08T12:41:22.000Z"
+    },
+    {
+      "id": "event-naya-003",
+      "deviceId": "device-naya-hq-01",
+      "adVariantId": "variant-naya-rose-lemonade-sunny",
+      "eventType": "impression_end",
+      "personCount": 1,
+      "lookingCount": 0,
+      "durationMs": 3500,
+      "sessionId": "session-naya-001",
+      "recordedAt": "2025-11-08T12:41:23.500Z"
+    },
+    {
+      "id": "event-naya-004",
+      "deviceId": "device-naya-northbeach-01",
+      "adVariantId": "variant-naya-rose-chai-evening",
+      "eventType": "impression_start",
+      "personCount": 2,
+      "lookingCount": 2,
+      "sessionId": "session-naya-002",
+      "recordedAt": "2025-11-08T12:43:10.000Z"
+    },
+    {
+      "id": "event-naya-005",
+      "deviceId": "device-naya-northbeach-01",
+      "adVariantId": "variant-naya-rose-chai-evening",
+      "eventType": "gaze_event",
+      "personCount": 2,
+      "lookingCount": 2,
+      "sessionId": "session-naya-002",
+      "recordedAt": "2025-11-08T12:43:12.000Z"
+    },
+    {
+      "id": "event-naya-006",
+      "deviceId": "device-naya-northbeach-01",
+      "adVariantId": "variant-naya-rose-chai-evening",
+      "eventType": "gaze_event",
+      "personCount": 2,
+      "lookingCount": 1,
+      "sessionId": "session-naya-002",
+      "recordedAt": "2025-11-08T12:43:14.000Z"
+    },
+    {
+      "id": "event-naya-007",
+      "deviceId": "device-naya-northbeach-01",
+      "adVariantId": "variant-naya-rose-chai-evening",
+      "eventType": "impression_end",
+      "personCount": 2,
+      "lookingCount": 1,
+      "durationMs": 5200,
+      "sessionId": "session-naya-002",
+      "recordedAt": "2025-11-08T12:43:15.200Z"
+    },
+    {
+      "id": "event-naya-008",
+      "deviceId": "device-naya-hotc-01",
+      "adVariantId": "variant-naya-elixir-upsell",
+      "eventType": "impression_start",
+      "personCount": 1,
+      "lookingCount": 0,
+      "sessionId": "session-naya-003",
+      "recordedAt": "2025-11-08T12:38:45.000Z"
+    },
+    {
+      "id": "event-naya-009",
+      "deviceId": "device-naya-hotc-01",
+      "adVariantId": "variant-naya-elixir-upsell",
+      "eventType": "impression_end",
+      "personCount": 1,
+      "lookingCount": 0,
+      "durationMs": 1800,
+      "sessionId": "session-naya-003",
+      "recordedAt": "2025-11-08T12:38:46.800Z"
+    },
+    {
+      "id": "event-naya-010",
+      "deviceId": "device-naya-hq-01",
+      "eventType": "heartbeat",
+      "personCount": 0,
+      "lookingCount": 0,
+      "sessionId": "heartbeat-001",
+      "recordedAt": "2025-11-08T12:42:00.000Z"
+    },
+    {
+      "id": "event-naya-011",
+      "deviceId": "device-naya-northbeach-01",
+      "eventType": "heartbeat",
+      "personCount": 0,
+      "lookingCount": 0,
+      "sessionId": "heartbeat-002",
+      "recordedAt": "2025-11-08T12:44:00.000Z"
+    },
+    {
+      "id": "event-naya-012",
+      "deviceId": "device-naya-hotc-01",
+      "eventType": "heartbeat",
+      "personCount": 0,
+      "lookingCount": 0,
+      "sessionId": "heartbeat-003",
+      "recordedAt": "2025-11-08T12:39:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,1927 @@
+{
+  "user": {
+    "id": "user-owner-cava-1",
+    "email": "owner@cava.com",
+    "name": "Maria Rodriguez",
+    "role": "restaurant-owner",
+    "restaurantId": "restaurant-cava-1",
+    "createdAt": "2024-01-15T09:00:00Z"
+  },
+  "restaurant": {
+    "id": "restaurant-cava-1",
+    "name": "CAVA",
+    "brandName": "CAVA",
+    "logoUrl": "/assets/cava/logo-bc12fe43.jpg",
+    "ownerId": "user-owner-cava-1",
+    "isActive": true,
+    "createdAt": "2024-01-15T09:00:00Z",
+    "settings": {
+      "primaryColor": "#C7552A",
+      "timezone": "America/New_York",
+      "currency": "USD"
+    }
+  },
+  "locations": [
+    {
+      "id": "location-cava-nyc-01",
+      "restaurantId": "restaurant-cava-1",
+      "name": "678 6th Avenue",
+      "address": "678 6th Avenue New York, NY 10010",
+      "coordinates": {
+        "lat": 40.7416972,
+        "lng": -73.9934425
+      },
+      "displayId": "CAVA-NYC-01",
+      "isActive": true,
+      "createdAt": "2024-02-01T12:00:00.000Z"
+    },
+    {
+      "id": "location-cava-nyc-02",
+      "restaurantId": "restaurant-cava-1",
+      "name": "307 7th Avenue",
+      "address": "307 7th Avenue New York, NY 10001",
+      "coordinates": {
+        "lat": 40.7468496,
+        "lng": -73.9933954
+      },
+      "displayId": "CAVA-NYC-02",
+      "isActive": true,
+      "createdAt": "2024-02-01T12:00:00.000Z"
+    },
+    {
+      "id": "location-cava-nyc-03",
+      "restaurantId": "restaurant-cava-1",
+      "name": "350 Hudson St",
+      "address": "350 Hudson St New York, NY 10014",
+      "coordinates": {
+        "lat": 40.727644,
+        "lng": -74.0068323
+      },
+      "displayId": "CAVA-NYC-03",
+      "isActive": true,
+      "createdAt": "2024-02-01T12:00:00.000Z"
+    },
+    {
+      "id": "location-cava-nyc-04",
+      "restaurantId": "restaurant-cava-1",
+      "name": "1385 Broadway",
+      "address": "1385 Broadway New York, NY 10018",
+      "coordinates": {
+        "lat": 40.7527533,
+        "lng": -73.9875518
+      },
+      "displayId": "CAVA-NYC-04",
+      "isActive": true,
+      "createdAt": "2024-02-01T12:00:00.000Z"
+    },
+    {
+      "id": "location-cava-nyc-05",
+      "restaurantId": "restaurant-cava-1",
+      "name": "1000 8th Avenue",
+      "address": "1000 8th Avenue New York, NY 10019",
+      "coordinates": {
+        "lat": 40.665095,
+        "lng": -73.979898
+      },
+      "displayId": "CAVA-NYC-05",
+      "isActive": true,
+      "createdAt": "2024-02-01T12:00:00.000Z"
+    },
+    {
+      "id": "location-cava-nyc-06",
+      "restaurantId": "restaurant-cava-1",
+      "name": "280 Madison Ave",
+      "address": "280 Madison Ave New York, NY 10016",
+      "coordinates": {
+        "lat": 40.7514413,
+        "lng": -73.9804578
+      },
+      "displayId": "CAVA-NYC-06",
+      "isActive": true,
+      "createdAt": "2024-02-01T12:00:00.000Z"
+    },
+    {
+      "id": "location-cava-nyc-07",
+      "restaurantId": "restaurant-cava-1",
+      "name": "708 3rd Ave",
+      "address": "708 3rd Ave New York, NY 10017",
+      "coordinates": {
+        "lat": 40.7523935,
+        "lng": -73.9735028
+      },
+      "displayId": "CAVA-NYC-07",
+      "isActive": true,
+      "createdAt": "2024-02-01T12:00:00.000Z"
+    },
+    {
+      "id": "location-cava-nyc-08",
+      "restaurantId": "restaurant-cava-1",
+      "name": "11 W 42nd Street",
+      "address": "11 W 42nd Street New York, NY 10036",
+      "coordinates": {
+        "lat": 40.75428,
+        "lng": -73.9818564
+      },
+      "displayId": "CAVA-NYC-08",
+      "isActive": true,
+      "createdAt": "2024-02-01T12:00:00.000Z"
+    },
+    {
+      "id": "location-cava-nyc-09",
+      "restaurantId": "restaurant-cava-1",
+      "name": "345 Adams Street",
+      "address": "345 Adams Street Brooklyn, NY 11201",
+      "coordinates": {
+        "lat": 40.6924317,
+        "lng": -73.9885461
+      },
+      "displayId": "CAVA-NYC-09",
+      "isActive": true,
+      "createdAt": "2024-02-01T12:00:00.000Z"
+    },
+    {
+      "id": "location-cava-nyc-10",
+      "restaurantId": "restaurant-cava-1",
+      "name": "50 Spring Street",
+      "address": "50 Spring Street New York, NY 10012",
+      "coordinates": {
+        "lat": 40.7219105,
+        "lng": -73.9965171
+      },
+      "displayId": "CAVA-NYC-10",
+      "isActive": true,
+      "createdAt": "2024-02-01T12:00:00.000Z"
+    },
+    {
+      "id": "location-cava-nyc-11",
+      "restaurantId": "restaurant-cava-1",
+      "name": "325 Park Avenue South",
+      "address": "325 Park Avenue South New York, NY 10010",
+      "coordinates": {
+        "lat": 40.7408481,
+        "lng": -73.9855027
+      },
+      "displayId": "CAVA-NYC-11",
+      "isActive": true,
+      "createdAt": "2024-02-01T12:00:00.000Z"
+    },
+    {
+      "id": "location-cava-nyc-12",
+      "restaurantId": "restaurant-cava-1",
+      "name": "143 4th Avenue",
+      "address": "143 4th Avenue New York, NY 10003",
+      "coordinates": {
+        "lat": 40.7337972,
+        "lng": -73.989668
+      },
+      "displayId": "CAVA-NYC-12",
+      "isActive": true,
+      "createdAt": "2024-02-01T12:00:00.000Z"
+    },
+    {
+      "id": "location-cava-nyc-13",
+      "restaurantId": "restaurant-cava-1",
+      "name": "1535 3rd Avenue",
+      "address": "1535 3rd Avenue New York, NY 10028",
+      "coordinates": {
+        "lat": 40.7792964,
+        "lng": -73.9533764
+      },
+      "displayId": "CAVA-NYC-13",
+      "isActive": true,
+      "createdAt": "2024-02-01T12:00:00.000Z"
+    },
+    {
+      "id": "location-cava-nyc-14",
+      "restaurantId": "restaurant-cava-1",
+      "name": "63 Wall Street",
+      "address": "63 Wall Street New York, NY 10005",
+      "coordinates": {
+        "lat": 40.705647,
+        "lng": -74.0087563
+      },
+      "displayId": "CAVA-NYC-14",
+      "isActive": true,
+      "createdAt": "2024-02-01T12:00:00.000Z"
+    },
+    {
+      "id": "location-cava-nyc-15",
+      "restaurantId": "restaurant-cava-1",
+      "name": "174 N 4th Street",
+      "address": "174 N 4th Street Brooklyn, NY 11211",
+      "coordinates": {
+        "lat": 40.7155855,
+        "lng": -73.9588148
+      },
+      "displayId": "CAVA-NYC-15",
+      "isActive": true,
+      "createdAt": "2024-02-01T12:00:00.000Z"
+    }
+  ],
+  "nearbyEvents": [
+    {
+      "id": "event-msg-knicks",
+      "name": "Knicks vs Heat",
+      "type": "sports-game",
+      "date": "2025-11-05T23:30:00.000Z",
+      "venue": "Madison Square Garden",
+      "description": "NBA regular season matchup bringing heavy foot traffic to Midtown.",
+      "distance": 0.2,
+      "coordinates": {
+        "lat": 40.7505045,
+        "lng": -73.9934387
+      }
+    },
+    {
+      "id": "event-bryant-winter",
+      "name": "Bryant Park Winter Village",
+      "type": "festival",
+      "date": "2025-11-15T18:00:00.000Z",
+      "venue": "Bryant Park",
+      "description": "Seasonal market and ice rink drawing families and tourists.",
+      "distance": 0.3,
+      "coordinates": {
+        "lat": 40.7535965,
+        "lng": -73.9832326
+      }
+    },
+    {
+      "id": "event-union-greenmarket",
+      "name": "Union Square Greenmarket",
+      "type": "market-day",
+      "date": "2025-11-05T14:00:00.000Z",
+      "venue": "Union Square",
+      "description": "Local farmers and artisans attracting shoppers during lunchtime.",
+      "distance": 0.1,
+      "coordinates": {
+        "lat": 40.7358633,
+        "lng": -73.9910839
+      }
+    },
+    {
+      "id": "event-brooklyn-concert",
+      "name": "Indie Night at Brooklyn Steel",
+      "type": "concert",
+      "date": "2025-11-07T01:00:00.000Z",
+      "venue": "Brooklyn Steel",
+      "description": "Sold-out show boosting evening crowds in Williamsburg.",
+      "distance": 0.4,
+      "coordinates": {
+        "lat": 40.7191137,
+        "lng": -73.9388665
+      }
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-cava-clix-chicken-shawarma-bowl",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Clix Chicken Shawarma",
+      "description": "Chicken Shawarma, tzatziki, hummus, fire-roasted corn, fiery broccoli, avocado, rice, greens, yogurt dill, and garlic dressing.",
+      "price": 12.45,
+      "inStock": true,
+      "createdAt": "2024-10-01T09:00:00.000Z",
+      "category": "Bowls",
+      "calories": "810 Cal",
+      "images": [
+        {
+          "id": "prod-cava-clix-chicken-shawarma-bowl-img-1",
+          "url": "/assets/cava/clix-chicken-shawarma-bowl_20250926_web-d5c685eb.png",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-garlicky-chicken-shawarma-bowl",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Garlicky Chicken Shawarma",
+      "description": "Chicken shawarma, red pepper hummus, Crazy Feta\u00ae, corn, onions, broccoli, rice, skhug, garlic dressing, more.",
+      "price": 12.45,
+      "inStock": true,
+      "createdAt": "2024-10-02T09:00:00.000Z",
+      "category": "Bowls",
+      "calories": "600 Cal",
+      "images": [
+        {
+          "id": "prod-cava-garlicky-chicken-shawarma-bowl-img-1",
+          "url": "/assets/cava/garlicky-chicken-shawarma_250326_web-e5e17a6c.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-spicy-lamb-avocado-bowl",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Spicy Lamb + Avocado",
+      "description": "Spicy lamb meatballs, avocado, Crazy Feta\u00ae, red pepper hummus, pickled onions, lentils, lemon herb tahini, more",
+      "price": 12.45,
+      "inStock": true,
+      "createdAt": "2024-10-03T09:00:00.000Z",
+      "category": "Bowls",
+      "calories": "795 Cal",
+      "images": [
+        {
+          "id": "prod-cava-spicy-lamb-avocado-bowl-img-1",
+          "url": "/assets/cava/spicy-lamb-avocado_241125_web-b12f56a8.png",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-falafel-crunch-bowl",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Falafel Crunch",
+      "description": "Falafel, roasted veggies, hummus, Crazy Feta\u00ae, pickled onions, pita crisps, lentils, rice, greens, skhug, more",
+      "price": 12.45,
+      "inStock": true,
+      "createdAt": "2024-10-04T09:00:00.000Z",
+      "category": "Bowls",
+      "calories": "860 Cal",
+      "images": [
+        {
+          "id": "prod-cava-falafel-crunch-bowl-img-1",
+          "url": "/assets/cava/falafel-crunch_241125_web-81b054c8.png",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-steak-harissa-bowl",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Steak + Harissa",
+      "description": "Steak, Crazy Feta\u00ae, red pepper hummus, tomato + onion, cucumber, feta, slaw, brown rice, greens, harissa vinaigrette",
+      "price": 12.45,
+      "inStock": true,
+      "createdAt": "2024-10-05T09:00:00.000Z",
+      "category": "Bowls",
+      "calories": "615 Cal",
+      "images": [
+        {
+          "id": "prod-cava-steak-harissa-bowl-img-1",
+          "url": "/assets/cava/steak-harissa-bowl_08072024_web-f5ba8f9e.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-chicken-rice-bowl",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Chicken + Rice",
+      "description": "Grilled chicken, brown rice, tzatziki, hummus, feta, pickled onion, tomato, arugula, Greek vinaigrette, and more.",
+      "price": 12.45,
+      "inStock": true,
+      "createdAt": "2024-10-06T09:00:00.000Z",
+      "category": "Bowls",
+      "calories": "710 Cal",
+      "images": [
+        {
+          "id": "prod-cava-chicken-rice-bowl-img-1",
+          "url": "/assets/cava/chicken-and-rice_070124_web-45bc9e47.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-harissa-avocado-bowl",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Harissa Avocado",
+      "description": "Harissa honey chicken, Crazy Feta\u00ae, hummus, fire-roasted corn, avocado, rice, SuperGreens, harissa vinaigrette, more",
+      "price": 12.45,
+      "inStock": true,
+      "createdAt": "2024-10-07T09:00:00.000Z",
+      "category": "Bowls",
+      "calories": "840 Cal",
+      "images": [
+        {
+          "id": "prod-cava-harissa-avocado-bowl-img-1",
+          "url": "/assets/cava/harissa-avocado-bowl_20231120_web-4abfe80f.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-greek-salad-bowl",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Greek Salad",
+      "description": "Grilled chicken, tzatziki, hummus, feta, cucumber, tomato + onion, Kalamata olives, romaine, arugula, Greek vinaigrette",
+      "price": 12.45,
+      "inStock": true,
+      "createdAt": "2024-10-08T09:00:00.000Z",
+      "category": "Bowls",
+      "calories": "585 Cal",
+      "images": [
+        {
+          "id": "prod-cava-greek-salad-bowl-img-1",
+          "url": "/assets/cava/greek-salad-bowl_20231120_web-94d1fb5a.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-byo-greens-grains-bowl",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Greens + Grains Bowl",
+      "description": "Mix and match your favorite greens and grains to build a bowl just the way you like it.",
+      "price": 12.45,
+      "inStock": true,
+      "createdAt": "2024-10-09T09:00:00.000Z",
+      "category": "Bowls",
+      "calories": "360-1495 Cal",
+      "images": [
+        {
+          "id": "prod-cava-byo-greens-grains-bowl-img-1",
+          "url": "/assets/cava/start-your-order_order-fulfillment-modal_summer-fa-2857be31.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-byo-salad-bowl",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Salad Bowl",
+      "description": "Choose your greens: arugula, SuperGreens, baby spinach, romaine, or SplendidGreens\u00ae.",
+      "price": 12.45,
+      "inStock": true,
+      "createdAt": "2024-10-10T09:00:00.000Z",
+      "category": "Bowls",
+      "calories": "240-1330 Cal",
+      "images": [
+        {
+          "id": "prod-cava-byo-salad-bowl-img-1",
+          "url": "/assets/cava/start-your-order_order-fulfillment-modal_summer-fa-2857be31.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-grains-bowl",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Grains Bowl",
+      "description": "Choose your grain bowl base: saffron basmati rice, brown basmati rice, or black lentils.",
+      "price": 12.45,
+      "inStock": true,
+      "createdAt": "2024-10-11T09:00:00.000Z",
+      "category": "Bowls",
+      "calories": "480-1660 Cal",
+      "images": [
+        {
+          "id": "prod-cava-grains-bowl-img-1",
+          "url": "/assets/cava/start-your-order_order-fulfillment-modal_summer-fa-2857be31.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-chicken-shawarma-pita",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Chicken Shawarma",
+      "description": "Chicken shawarma with hummus, romaine, pickles, garlic dressing, tahini, and more. Feeling spicy? Add harissa.",
+      "price": 10.95,
+      "inStock": true,
+      "createdAt": "2024-10-12T09:00:00.000Z",
+      "category": "Pitas",
+      "calories": "640 Cal",
+      "images": [
+        {
+          "id": "prod-cava-chicken-shawarma-pita-img-1",
+          "url": "/assets/cava/chicken-shawarma_250326_web-41849412.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-steak-feta-pita",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Steak + Feta",
+      "description": "Steak, Crazy Feta\u00ae, red pepper hummus, feta, pickles, romaine, garlic dressing, Greek vinaigrette.",
+      "price": 10.95,
+      "inStock": true,
+      "createdAt": "2024-10-13T09:00:00.000Z",
+      "category": "Pitas",
+      "calories": "805 Cal",
+      "images": [
+        {
+          "id": "prod-cava-steak-feta-pita-img-1",
+          "url": "/assets/cava/steak-feta_231116_web-584c6693.png",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-spicy-chicken-avocado-pita",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Spicy Chicken + Avocado",
+      "description": "Harissa honey chicken, Crazy Feta\u00ae, hummus, avocado, pickles, feta, corn, pickled onions, hot harissa vinaigrette.",
+      "price": 10.95,
+      "inStock": true,
+      "createdAt": "2024-10-14T09:00:00.000Z",
+      "category": "Pitas",
+      "calories": "970 Cal",
+      "images": [
+        {
+          "id": "prod-cava-spicy-chicken-avocado-pita-img-1",
+          "url": "/assets/cava/spicy-chicken-avocado-pita_20231120_web-5f4e1891.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-greek-chicken-pita",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Greek Chicken",
+      "description": "Grilled chicken, hummus, tzatziki, pickles, tomato + onion, olives, feta, romaine, Greek vinaigrette.",
+      "price": 10.95,
+      "inStock": true,
+      "createdAt": "2024-10-15T09:00:00.000Z",
+      "category": "Pitas",
+      "calories": "870 Cal",
+      "images": [
+        {
+          "id": "prod-cava-greek-chicken-pita-img-1",
+          "url": "/assets/cava/greek-chicken-pita_20231120_web-c2a353eb.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-byo-pita",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Pita",
+      "description": "Fill our fluffy and perfectly chewy pita with your unique combo of ingredients. Made with sprouted grains.",
+      "price": 10.95,
+      "inStock": true,
+      "createdAt": "2024-10-16T09:00:00.000Z",
+      "category": "Pitas",
+      "calories": "540-1610 Cal",
+      "images": [
+        {
+          "id": "prod-cava-byo-pita-img-1",
+          "url": "/assets/cava/start-your-order_order-fulfillment-modal_summer-fa-2857be31.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-kids-pita",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Kids Pita",
+      "description": "A mini version of our build-your-own pita with a side of pita chips or carrots sticks. Choose milk or juice.",
+      "price": 7.95,
+      "inStock": true,
+      "createdAt": "2024-10-17T09:00:00.000Z",
+      "category": "Kids Meal",
+      "calories": "505-1210 Cal",
+      "images": [
+        {
+          "id": "prod-cava-kids-pita-img-1",
+          "url": "/assets/cava/start-your-order_order-fulfillment-modal_summer-fa-83056259.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-pineapple-apple-mint",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Pineapple Apple Mint",
+      "description": "This super refreshing juice is made in-house with pineapple, apple cider, fresh mint, and lime juice.",
+      "price": 3.45,
+      "inStock": true,
+      "createdAt": "2024-10-18T09:00:00.000Z",
+      "category": "Drinks",
+      "calories": "160 Cal",
+      "images": [
+        {
+          "id": "prod-cava-pineapple-apple-mint-img-1",
+          "url": "/assets/cava/pineapple-apple-mint_20231120_web-7fc28fb7.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-cucumber-mint-lime",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Cucumber Mint Lime",
+      "description": "A cure to any midday slump. Sweet and refreshing, balanced out with fresh lime juice. Made in-house.",
+      "price": 3.45,
+      "inStock": true,
+      "createdAt": "2024-10-19T09:00:00.000Z",
+      "category": "Drinks",
+      "calories": "240 Cal",
+      "images": [
+        {
+          "id": "prod-cava-cucumber-mint-lime-img-1",
+          "url": "/assets/cava/cucumber-mint-lime_20231120_web-dc4bf495.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-classic-lemonade",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Classic Lemonade",
+      "description": "A sweet lemonade that's never cloying thanks to the clear fresh lemon taste. Made in-house.",
+      "price": 3.45,
+      "inStock": true,
+      "createdAt": "2024-10-20T09:00:00.000Z",
+      "category": "Drinks",
+      "calories": "360 Cal",
+      "images": [
+        {
+          "id": "prod-cava-classic-lemonade-img-1",
+          "url": "/assets/cava/classic-lemonade_20231120_web-873c98b8.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-jasmine-tea",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Jasmine Green Tea",
+      "description": "This iced green tea offers just a hint of pleasant floral notes. Made in-house.",
+      "price": 3.45,
+      "inStock": true,
+      "createdAt": "2024-10-21T09:00:00.000Z",
+      "category": "Drinks",
+      "calories": "0 Cal",
+      "images": [
+        {
+          "id": "prod-cava-jasmine-tea-img-1",
+          "url": "/assets/cava/jasmine-tea_20231120_web-09a4bcf8.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-unsweet-tea",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Unsweet Tea",
+      "description": "A refreshing pick-me-up of iced black tea. Brewed in-house and unsweetened for a balanced, smooth taste.",
+      "price": 3.45,
+      "inStock": true,
+      "createdAt": "2024-10-22T09:00:00.000Z",
+      "category": "Drinks",
+      "calories": "0 Cal",
+      "images": [
+        {
+          "id": "prod-cava-unsweet-tea-img-1",
+          "url": "/assets/cava/sweet-tea_20231120_web__1_-7fcebbed.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-fountain-soda",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Fountain Soda",
+      "description": "Choose from a selection of Maine Root fountain sodas.",
+      "price": 3.45,
+      "inStock": true,
+      "createdAt": "2024-10-23T09:00:00.000Z",
+      "category": "Drinks",
+      "calories": "270 Cal",
+      "images": [
+        {
+          "id": "prod-cava-fountain-soda-img-1",
+          "url": "/assets/cava/mexicane-cola_20231120_web-f7000e46.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-spindrift-lemon",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Spindrift Lemon",
+      "description": "Sparkling lemon water that tastes like the real thing\u2014because it is! There's real lemon juice in each can.",
+      "price": 3.45,
+      "inStock": true,
+      "createdAt": "2024-10-24T09:00:00.000Z",
+      "category": "Drinks",
+      "calories": "3 Cal",
+      "images": [
+        {
+          "id": "prod-cava-spindrift-lemon-img-1",
+          "url": "/assets/cava/spindrift-lemon_20231120_web-477c8d9b.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-still-water",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Open Water Still",
+      "description": "Open Water still water is made in aluminum cans, the most recycled packaging in the world.",
+      "price": 3.45,
+      "inStock": false,
+      "createdAt": "2024-10-25T09:00:00.000Z",
+      "category": "Drinks",
+      "calories": "0 Cal",
+      "images": [
+        {
+          "id": "prod-cava-still-water-img-1",
+          "url": "/assets/cava/still-water_20250806_web-e4786f37.png",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-sparkling-water",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Open Water Sparkling",
+      "description": "Open Water sparkling water is made in aluminum cans, the most recycled packaging in the world.",
+      "price": 3.45,
+      "inStock": true,
+      "createdAt": "2024-10-26T09:00:00.000Z",
+      "category": "Drinks",
+      "calories": "0 Cal",
+      "images": [
+        {
+          "id": "prod-cava-sparkling-water-img-1",
+          "url": "/assets/cava/sparkling-water_20250806_web-614894bc.png",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-cinnamon-sugar-pita-chips",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Cinnamon Sugar Pita Chips",
+      "description": "Our classic pita chips sprinkled with cinnamon, sugar, and a hint of cardamom. Served with honey for dipping.",
+      "price": 3.75,
+      "inStock": true,
+      "createdAt": "2024-10-27T09:00:00.000Z",
+      "category": "Sides",
+      "calories": "310 Cal",
+      "images": [
+        {
+          "id": "prod-cava-cinnamon-sugar-pita-chips-img-1",
+          "url": "/assets/cava/cinnamon-sugar-pita-chips_20250924_web-9c9fc3f9.png",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-pita-chips",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Classic Pita Chips",
+      "description": "Made in-house in small batches, our pita chips are meant for big dipping. Crispy outside, soft inside.",
+      "price": 3.75,
+      "inStock": true,
+      "createdAt": "2024-10-28T09:00:00.000Z",
+      "category": "Sides",
+      "calories": "270 Cal",
+      "images": [
+        {
+          "id": "prod-cava-pita-chips-img-1",
+          "url": "/assets/cava/pita-chips_20231120_web-1f962cc8.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-side-pita",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Side Pita",
+      "description": "Our warm, fluffy, and perfectly chewy pita is made exclusively for CAVA by Brooklyn-based Damascus bakery.",
+      "price": 3.75,
+      "inStock": true,
+      "createdAt": "2024-10-29T09:00:00.000Z",
+      "category": "Sides",
+      "calories": "320 Cal",
+      "images": [
+        {
+          "id": "prod-cava-side-pita-img-1",
+          "url": "/assets/cava/side-pita_20231120_web-dd02d8d5.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-crazy-feta-side",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Side Crazy Feta\u00ae",
+      "description": "Feta whipped with jalape\u00f1o, onion, and olive oil for just that right level of spicy. A CAVA signature.",
+      "price": 3.75,
+      "inStock": true,
+      "createdAt": "2024-10-30T09:00:00.000Z",
+      "category": "Sides",
+      "calories": "210 Cal",
+      "images": [
+        {
+          "id": "prod-cava-crazy-feta-side-img-1",
+          "url": "/assets/cava/crazy-feta_20240118-a2ae7232.png",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-hummus-side",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Side Hummus",
+      "description": "Chickpeas pur\u00e9ed with tahini, lemon juice, fresh garlic, salt. No oil here! A guest favorite and CAVA classic.",
+      "price": 3.75,
+      "inStock": true,
+      "createdAt": "2024-10-31T09:00:00.000Z",
+      "category": "Sides",
+      "calories": "135 Cal",
+      "images": [
+        {
+          "id": "prod-cava-hummus-side-img-1",
+          "url": "/assets/cava/hummus_20240118-6df4c493.png",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-harissa-side",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Side Harissa",
+      "description": "A Greek spin on a traditional North African spicy chili pepper paste with a vibrant tomato flavor.",
+      "price": 3.75,
+      "inStock": true,
+      "createdAt": "2024-11-01T09:00:00.000Z",
+      "category": "Sides",
+      "calories": "210 Cal",
+      "images": [
+        {
+          "id": "prod-cava-harissa-side-img-1",
+          "url": "/assets/cava/harissa_20240118-c70a8477.png",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-tzatziki-side",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Side Tzatziki",
+      "description": "Made with the best Greek yogurt, fresh shredded cucumber, and dill. Thick, creamy, and brightens everything.",
+      "price": 3.75,
+      "inStock": true,
+      "createdAt": "2024-11-02T09:00:00.000Z",
+      "category": "Sides",
+      "calories": "105 Cal",
+      "images": [
+        {
+          "id": "prod-cava-tzatziki-side-img-1",
+          "url": "/assets/cava/tzatziki_20240118-96f53a7e.png",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-red-pepper-hummus-side",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Side Red Pepper Hummus",
+      "description": "Something magical happens when fresh roasted red peppers are pur\u00e9ed with chickpeas, tahini, and garlic.",
+      "price": 3.75,
+      "inStock": true,
+      "createdAt": "2024-11-03T10:00:00.000Z",
+      "category": "Sides",
+      "calories": "120 Cal",
+      "images": [
+        {
+          "id": "prod-cava-red-pepper-hummus-side-img-1",
+          "url": "/assets/cava/red-pepper-hummus_20240118-1c76805b.png",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-roasted-eggplant-side",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Side Roasted Eggplant",
+      "description": "Roasted eggplant blended with lemon juice, parsley, onions, and garlic. Sleeper hit!",
+      "price": 3.75,
+      "inStock": true,
+      "createdAt": "2024-11-04T10:00:00.000Z",
+      "category": "Sides",
+      "calories": "150 Cal",
+      "images": [
+        {
+          "id": "prod-cava-roasted-eggplant-side-img-1",
+          "url": "/assets/cava/roasted-eggplant-dip_20240118-3e1386a6.png",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-salted-chocolate-oat-cookie",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Salted Chocolate Oat Cookie",
+      "description": "If an oatmeal cookie and a salted chocolate chip cookie had a baby. Made in partnership with Whisked.",
+      "price": 3.95,
+      "inStock": true,
+      "createdAt": "2024-11-05T10:00:00.000Z",
+      "category": "Desserts",
+      "calories": "290 Cal",
+      "images": [
+        {
+          "id": "prod-cava-salted-chocolate-oat-cookie-img-1",
+          "url": "/assets/cava/chocolate-chip-oat-cookie_20231120_web-7a1206a1.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-greyston-blondie",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Greyston Blondie",
+      "description": "A blondie with a super soft, almost-gooey inside. Handcrafted by Greyston Bakery for CAVA.",
+      "price": 3.95,
+      "inStock": true,
+      "createdAt": "2024-11-06T10:00:00.000Z",
+      "category": "Desserts",
+      "calories": "140 Cal",
+      "images": [
+        {
+          "id": "prod-cava-greyston-blondie-img-1",
+          "url": "/assets/cava/blondie_20231120_web-d22849ea.jpg",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-cava-greyston-brownie",
+      "restaurantId": "restaurant-cava-1",
+      "name": "Greyston Brownie",
+      "description": "Intensely chocolatey brownie, with a fudgy, almost-gooey inside. Handcrafted by Greyston Bakery for CAVA.",
+      "price": 3.95,
+      "inStock": true,
+      "createdAt": "2024-11-07T10:00:00.000Z",
+      "category": "Desserts",
+      "calories": "150 Cal",
+      "images": [
+        {
+          "id": "prod-cava-greyston-brownie-img-1",
+          "url": "/assets/cava/brownie_20231120_web-3a2c1bf3.jpg",
+          "isPrimary": true
+        }
+      ]
+    }
+  ],
+  "adVariants": [
+    {
+      "id": "variant-cava-power-lunch",
+      "restaurantId": "restaurant-cava-1",
+      "headline": "Power Through Your Day",
+      "bodyText": "Harissa Honey Chicken Bowl \u2014 protein-packed with hummus, pickled onions, and SuperGreens.",
+      "cta": "Order for quick pickup",
+      "productId": "prod-cava-harissa-avocado-bowl",
+      "triggers": {
+        "timeOfDay": [
+          "lunch",
+          "afternoon"
+        ],
+        "audience": [
+          "office-workers",
+          "commuters"
+        ],
+        "weather": [
+          "sunny",
+          "cloudy"
+        ]
+      },
+      "status": "live",
+      "metrics": {
+        "views": 2156,
+        "scans": 478,
+        "conversions": 342,
+        "dwellTime": 4.8,
+        "lastUpdated": "2025-11-08T00:00:00.000Z"
+      },
+      "priority": 10,
+      "createdAt": "2024-11-04T11:00:00Z",
+      "imageUrl": "/assets/cava/harissa-avocado-bowl_20231120_web-4abfe80f.jpg",
+      "imageDescription": "Harissa Honey Chicken bowl with SuperGreens and hummus",
+      "backgroundColor": "#c94424",
+      "fontColor": "#ffffff",
+      "rationale": "Perfect timing during lunch and afternoon when office workers need energy. The protein-packed messaging appeals to health-conscious professionals seeking quick, nutritious meals during busy workdays."
+    },
+    {
+      "id": "variant-cava-clix-game-night",
+      "restaurantId": "restaurant-cava-1",
+      "headline": "Knicks Night Fuel \ud83c\udfc0",
+      "bodyText": "Clix Chicken Shawarma \u2014 stacked with tzatziki, hummus, and fire-roasted corn.",
+      "cta": "Order before tip-off",
+      "productId": "prod-cava-clix-chicken-shawarma-bowl",
+      "triggers": {
+        "timeOfDay": [
+          "evening"
+        ],
+        "eventType": [
+          "sports-game"
+        ],
+        "audience": [
+          "commuters",
+          "tourists",
+          "office-workers"
+        ],
+        "weather": [
+          "cloudy",
+          "drizzle"
+        ]
+      },
+      "status": "scheduled",
+      "metrics": {
+        "views": 0,
+        "scans": 0,
+        "conversions": 0,
+        "dwellTime": 0,
+        "lastUpdated": "2025-11-08T00:00:00.000Z"
+      },
+      "priority": 10,
+      "createdAt": "2024-11-01T15:30:00Z",
+      "scheduledFor": "2025-11-09T18:30:00.000Z",
+      "imageUrl": "/assets/cava/clix-chicken-shawarma-bowl_20250926_web-d5c685eb.png",
+      "imageDescription": "Clix Chicken Shawarma bowl with tzatziki, hummus, and fire-roasted corn",
+      "backgroundColor": "#8b4513",
+      "fontColor": "#ffffff",
+      "rationale": "Timed for evening sports games when fans seek convenient food options. The Knicks game event trigger creates urgency and relevance, while cloudy/drizzle weather makes warm, hearty food especially appealing."
+    },
+    {
+      "id": "variant-cava-garlicky-noon",
+      "restaurantId": "restaurant-cava-1",
+      "headline": "Lunch in 5 Minutes",
+      "bodyText": "Garlicky Chicken Shawarma with Crazy Feta and roasted corn \u2014 made for Midtown sprints.",
+      "cta": "Skip the line",
+      "productId": "prod-cava-garlicky-chicken-shawarma-bowl",
+      "triggers": {
+        "timeOfDay": [
+          "lunch"
+        ],
+        "audience": [
+          "office-workers",
+          "students"
+        ]
+      },
+      "status": "published",
+      "metrics": {
+        "views": 2398,
+        "scans": 504,
+        "conversions": 372,
+        "dwellTime": 4.3,
+        "lastUpdated": "2025-11-05T01:50:27.227Z"
+      },
+      "priority": 9,
+      "createdAt": "2024-11-02T16:00:00Z",
+      "imageUrl": "/assets/cava/garlicky-chicken-shawarma_250326_web-e5e17a6c.jpg",
+      "imageDescription": "Product image",
+      "backgroundColor": "#2c1810",
+      "fontColor": "#ffffff",
+      "rationale": "Peak lunch rush demands speed when time is critical. The 5-minute promise directly addresses office workers' and students' need for quick service during their short lunch breaks in busy Midtown."
+    },
+    {
+      "id": "variant-cava-spicy-weather",
+      "restaurantId": "restaurant-cava-1",
+      "headline": "Heat Meets Comfort \ud83c\udf36\ufe0f",
+      "bodyText": "Spicy Lamb + Avocado bowl keeps you warm when the weather turns.",
+      "cta": "Order while it\u2019s hot",
+      "productId": "prod-cava-spicy-lamb-avocado-bowl",
+      "triggers": {
+        "weather": [
+          "rainy",
+          "snowy",
+          "cloudy"
+        ],
+        "temperatureMin": 30,
+        "temperatureMax": 55,
+        "timeOfDay": [
+          "lunch",
+          "evening"
+        ]
+      },
+      "status": "published",
+      "metrics": {
+        "views": 1755,
+        "scans": 318,
+        "conversions": 229,
+        "dwellTime": 4.9,
+        "lastUpdated": "2025-11-05T01:50:27.227Z"
+      },
+      "priority": 9,
+      "createdAt": "2024-11-03T13:00:00Z",
+      "imageUrl": "/assets/cava/spicy-lamb-avocado_241125_web-b12f56a8.png",
+      "imageDescription": "Product image",
+      "backgroundColor": "#2c1810",
+      "fontColor": "#ffffff",
+      "rationale": "Weather-responsive messaging that resonates when it's cold and rainy. The temperature range (30-55\u00b0F) ensures this comfort food shows exactly when customers crave warming spicy dishes."
+    },
+    {
+      "id": "variant-cava-greek-fresh",
+      "restaurantId": "restaurant-cava-1",
+      "headline": "Market-Fresh Greens",
+      "bodyText": "Greek Salad with Kalamata olives, feta, and house-made tzatziki.",
+      "cta": "Order for pickup",
+      "productId": "prod-cava-greek-salad-bowl",
+      "triggers": {
+        "timeOfDay": [
+          "afternoon"
+        ],
+        "weather": [
+          "sunny"
+        ],
+        "audience": [
+          "shoppers",
+          "office-workers"
+        ],
+        "eventType": [
+          "market-day"
+        ]
+      },
+      "status": "published",
+      "metrics": {
+        "views": 1421,
+        "scans": 276,
+        "conversions": 196,
+        "dwellTime": 4.1,
+        "lastUpdated": "2025-11-05T01:50:27.227Z"
+      },
+      "priority": 8,
+      "createdAt": "2024-11-04T11:00:00Z",
+      "imageUrl": "/assets/cava/greek-salad-bowl_20231120_web-94d1fb5a.jpg",
+      "imageDescription": "Product image",
+      "backgroundColor": "#2c1810",
+      "fontColor": "#ffffff",
+      "rationale": "Capitalizes on sunny afternoons and market-day events when shoppers and office workers seek fresh, light meals. The timing and weather triggers align perfectly with outdoor activities and health-conscious choices."
+    },
+    {
+      "id": "variant-cava-pita-crunch",
+      "restaurantId": "restaurant-cava-1",
+      "headline": "Sweet Crunch Break",
+      "bodyText": "Cinnamon Sugar Pita Chips with honey dip \u2014 limited reward pricing today.",
+      "cta": "Redeem 300 points",
+      "productId": "prod-cava-cinnamon-sugar-pita-chips",
+      "triggers": {
+        "timeOfDay": [
+          "afternoon",
+          "evening"
+        ],
+        "audience": [
+          "students",
+          "families"
+        ]
+      },
+      "status": "published",
+      "metrics": {
+        "views": 980,
+        "scans": 214,
+        "conversions": 165,
+        "dwellTime": 3.2,
+        "lastUpdated": "2025-11-05T01:50:27.227Z"
+      },
+      "priority": 7,
+      "createdAt": "2024-11-05T18:00:00Z",
+      "imageUrl": "/assets/cava/cinnamon-sugar-pita-chips_20250924_web-9c9fc3f9.png",
+      "imageDescription": "Product image",
+      "backgroundColor": "#2c1810",
+      "fontColor": "#ffffff",
+      "rationale": "After-school hours drive snack demand from students and families. The loyalty points redemption creates value perception and incentivizes program engagement during peak snack time."
+    },
+    {
+      "id": "variant-cava-pineapple-refresh",
+      "restaurantId": "restaurant-cava-1",
+      "headline": "Sip Pineapple Apple Mint",
+      "bodyText": "House-made juice with fresh mint \u2014 brighten the mid-day slump.",
+      "cta": "Add a drink",
+      "productId": "prod-cava-pineapple-apple-mint",
+      "triggers": {
+        "timeOfDay": [
+          "afternoon"
+        ],
+        "weather": [
+          "sunny",
+          "cloudy"
+        ],
+        "audience": [
+          "office-workers",
+          "tourists"
+        ]
+      },
+      "status": "published",
+      "metrics": {
+        "views": 1230,
+        "scans": 198,
+        "conversions": 142,
+        "dwellTime": 3.1,
+        "lastUpdated": "2025-11-05T01:50:27.227Z"
+      },
+      "priority": 6,
+      "createdAt": "2024-11-06T14:30:00Z",
+      "imageUrl": "/assets/cava/pineapple-apple-mint_20231120_web-7fc28fb7.jpg",
+      "imageDescription": "Product image",
+      "backgroundColor": "#2c1810",
+      "fontColor": "#ffffff",
+      "rationale": "Perfect mid-afternoon refreshment when office workers and tourists need an energy boost. The fresh, bright messaging appeals during the natural afternoon slump period."
+    },
+    {
+      "id": "variant-cava-harissa-evening",
+      "restaurantId": "restaurant-cava-1",
+      "headline": "Harissa Honey Heat",
+      "bodyText": "Harissa Avocado bowl \u2014 sweet heat with creamy feta and corn.",
+      "cta": "Try tonight",
+      "productId": "prod-cava-harissa-avocado-bowl",
+      "triggers": {
+        "timeOfDay": [
+          "evening"
+        ],
+        "audience": [
+          "students",
+          "office-workers"
+        ]
+      },
+      "status": "scheduled",
+      "metrics": {
+        "views": 0,
+        "scans": 0,
+        "conversions": 0,
+        "dwellTime": 0,
+        "lastUpdated": "2025-11-05T01:50:27.227Z"
+      },
+      "priority": 7,
+      "createdAt": "2024-11-06T20:00:00Z",
+      "scheduledFor": "2025-11-08T19:00:00.000Z",
+      "imageUrl": "/assets/cava/harissa-avocado-bowl_20231120_web-4abfe80f.jpg",
+      "imageDescription": "Product image",
+      "backgroundColor": "#2c1810",
+      "fontColor": "#ffffff",
+      "rationale": "Evening dinner timing captures students and office workers looking for flavorful post-work meals. The sweet-spicy combination offers adventurous eaters an appealing dinner option."
+    },
+    {
+      "id": "variant-cava-kids-family",
+      "restaurantId": "restaurant-cava-1",
+      "headline": "Family Night, Sorted",
+      "bodyText": "Kids Pita with sides \u2014 little handhelds, big smiles.",
+      "cta": "Bundle with bowls",
+      "productId": "prod-cava-kids-pita",
+      "triggers": {
+        "timeOfDay": [
+          "evening"
+        ],
+        "audience": [
+          "families"
+        ]
+      },
+      "status": "draft",
+      "metrics": {
+        "views": 0,
+        "scans": 0,
+        "conversions": 0,
+        "dwellTime": 0,
+        "lastUpdated": "2025-11-05T01:50:27.227Z"
+      },
+      "priority": 5,
+      "createdAt": "2024-11-07T17:00:00Z",
+      "imageUrl": "/assets/cava/start-your-order_order-fulfillment-modal_summer-fa-83056259.jpg",
+      "imageDescription": "Product image",
+      "backgroundColor": "#2c1810",
+      "fontColor": "#ffffff",
+      "rationale": "Evening family dinner timing captures parents seeking kid-friendly options. The bundle messaging drives higher average orders by suggesting complementary items for the whole family."
+    }
+  ],
+  "locationDeployments": [
+    {
+      "id": "deployment-cava-nyc-01",
+      "locationId": "location-cava-nyc-01",
+      "adVariantId": "variant-cava-power-lunch",
+      "deployedAt": "2025-11-08T12:00:00.000Z",
+      "isActive": true,
+      "performanceMetrics": {
+        "views": 2156,
+        "scans": 478,
+        "conversions": 342,
+        "lastUpdated": "2025-11-08T00:00:00.000Z"
+      }
+    },
+    {
+      "id": "deployment-cava-nyc-02",
+      "locationId": "location-cava-nyc-05",
+      "adVariantId": "variant-cava-garlicky-noon",
+      "deployedAt": "2025-11-04T20:50:27.227Z",
+      "isActive": true,
+      "performanceMetrics": {
+        "views": 984,
+        "scans": 198,
+        "conversions": 144,
+        "lastUpdated": "2025-11-05T01:50:27.227Z"
+      }
+    },
+    {
+      "id": "deployment-cava-nyc-03",
+      "locationId": "location-cava-nyc-10",
+      "adVariantId": "variant-cava-greek-fresh",
+      "deployedAt": "2025-11-04T21:50:27.227Z",
+      "isActive": true,
+      "performanceMetrics": {
+        "views": 712,
+        "scans": 146,
+        "conversions": 108,
+        "lastUpdated": "2025-11-05T01:50:27.227Z"
+      }
+    },
+    {
+      "id": "deployment-cava-nyc-04",
+      "locationId": "location-cava-nyc-14",
+      "adVariantId": "variant-cava-spicy-weather",
+      "deployedAt": "2025-11-04T18:50:27.227Z",
+      "isActive": true,
+      "performanceMetrics": {
+        "views": 864,
+        "scans": 173,
+        "conversions": 129,
+        "lastUpdated": "2025-11-05T01:50:27.227Z"
+      }
+    },
+    {
+      "id": "deployment-cava-nyc-05",
+      "locationId": "location-cava-nyc-09",
+      "adVariantId": "variant-cava-pita-crunch",
+      "deployedAt": "2025-11-04T19:50:27.227Z",
+      "isActive": true,
+      "performanceMetrics": {
+        "views": 655,
+        "scans": 132,
+        "conversions": 102,
+        "lastUpdated": "2025-11-05T01:50:27.227Z"
+      }
+    }
+  ],
+  "devices": [
+    {
+      "id": "device-cava-01",
+      "deviceId": "cava-pi-6th-ave-01",
+      "name": "678 6th Avenue - Entrance",
+      "description": "Main entrance sign for 678 6th Avenue location",
+      "leaderSideName": "Street-facing",
+      "followerSideName": "Entry Corridor",
+      "locationId": "location-cava-nyc-01",
+      "restaurantId": "restaurant-cava-1",
+      "isActive": true,
+      "lastHeartbeat": "2025-11-06T12:45:00.000Z",
+      "config": {
+        "cameraIndex": 0,
+        "targetFps": 5,
+        "inputSize": 320
+      },
+      "createdAt": "2025-02-01T14:00:00.000Z"
+    },
+    {
+      "id": "device-cava-02",
+      "deviceId": "cava-pi-7th-ave-01",
+      "name": "307 7th Avenue - Window",
+      "description": "Large window-facing display for maximum street visibility",
+      "leaderSideName": "7th Avenue Side",
+      "followerSideName": "Interior Wall",
+      "locationId": "location-cava-nyc-02",
+      "restaurantId": "restaurant-cava-1",
+      "isActive": true,
+      "lastHeartbeat": "2025-11-06T12:42:00.000Z",
+      "config": {
+        "cameraIndex": 0,
+        "targetFps": 5,
+        "inputSize": 320
+      },
+      "createdAt": "2025-02-01T14:30:00.000Z"
+    },
+    {
+      "id": "device-cava-03",
+      "deviceId": "cava-pi-7th-ave-02",
+      "name": "307 7th Avenue - Counter",
+      "description": "Point-of-purchase display at ordering counter",
+      "leaderSideName": "Customer View",
+      "followerSideName": "Kitchen View",
+      "locationId": "location-cava-nyc-02",
+      "restaurantId": "restaurant-cava-1",
+      "isActive": true,
+      "lastHeartbeat": "2025-11-06T12:40:00.000Z",
+      "config": {
+        "cameraIndex": 0,
+        "targetFps": 5,
+        "inputSize": 320
+      },
+      "createdAt": "2025-02-01T15:00:00.000Z"
+    },
+    {
+      "id": "device-cava-04",
+      "deviceId": "cava-pi-hudson-01",
+      "name": "350 Hudson St - Main",
+      "description": "Hudson Street storefront primary display",
+      "leaderSideName": "Hudson Street",
+      "followerSideName": "Dining Area",
+      "locationId": "location-cava-nyc-03",
+      "restaurantId": "restaurant-cava-1",
+      "isActive": true,
+      "lastHeartbeat": "2025-11-06T12:38:00.000Z",
+      "config": {
+        "cameraIndex": 0,
+        "targetFps": 5,
+        "inputSize": 320
+      },
+      "createdAt": "2025-02-01T15:30:00.000Z"
+    },
+    {
+      "id": "device-cava-05",
+      "deviceId": "cava-pi-broadway-01",
+      "name": "1385 Broadway - Times Square",
+      "description": "High-traffic Times Square location - main entrance",
+      "leaderSideName": "Broadway Sidewalk",
+      "followerSideName": "Interior Queue",
+      "locationId": "location-cava-nyc-04",
+      "restaurantId": "restaurant-cava-1",
+      "isActive": true,
+      "lastHeartbeat": "2025-11-06T12:44:00.000Z",
+      "config": {
+        "cameraIndex": 0,
+        "targetFps": 5,
+        "inputSize": 320
+      },
+      "createdAt": "2025-02-01T16:00:00.000Z"
+    },
+    {
+      "id": "device-cava-06",
+      "deviceId": "cava-pi-spring-st-01",
+      "name": "50 Spring Street - SoHo",
+      "description": "SoHo location storefront display",
+      "leaderSideName": "Spring Street",
+      "followerSideName": "Back Wall",
+      "locationId": "location-cava-nyc-10",
+      "restaurantId": "restaurant-cava-1",
+      "isActive": true,
+      "lastHeartbeat": "2025-11-06T12:35:00.000Z",
+      "config": {
+        "cameraIndex": 0,
+        "targetFps": 5,
+        "inputSize": 320
+      },
+      "createdAt": "2025-02-01T16:30:00.000Z"
+    },
+    {
+      "id": "device-cava-07",
+      "deviceId": "cava-pi-wall-st-01",
+      "name": "63 Wall Street - Financial District",
+      "description": "Wall Street location - targeting lunch rush",
+      "leaderSideName": "Street Level",
+      "followerSideName": "Seating Area",
+      "locationId": "location-cava-nyc-14",
+      "restaurantId": "restaurant-cava-1",
+      "isActive": true,
+      "lastHeartbeat": "2025-11-06T12:43:00.000Z",
+      "config": {
+        "cameraIndex": 0,
+        "targetFps": 5,
+        "inputSize": 320
+      },
+      "createdAt": "2025-02-01T17:00:00.000Z"
+    },
+    {
+      "id": "device-cava-08",
+      "deviceId": "cava-pi-brooklyn-01",
+      "name": "345 Adams Street - Brooklyn",
+      "description": "Brooklyn Tech Triangle location main sign",
+      "leaderSideName": "Adams Street",
+      "followerSideName": "Interior Menu",
+      "locationId": "location-cava-nyc-09",
+      "restaurantId": "restaurant-cava-1",
+      "isActive": true,
+      "lastHeartbeat": "2025-11-06T12:41:00.000Z",
+      "config": {
+        "cameraIndex": 0,
+        "targetFps": 5,
+        "inputSize": 320
+      },
+      "createdAt": "2025-02-01T17:30:00.000Z"
+    }
+  ],
+  "deviceAds": [
+    {
+      "id": "device-ad-cava-01-leader",
+      "deviceId": "device-cava-01",
+      "adVariantId": "variant-cava-clix-game-night",
+      "face": "leader",
+      "deployedAt": "2025-11-04T22:50:27.227Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-cava-01-follower",
+      "deviceId": "device-cava-01",
+      "adVariantId": "variant-cava-garlicky-noon",
+      "face": "follower",
+      "deployedAt": "2025-11-04T22:50:27.227Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-cava-02-leader",
+      "deviceId": "device-cava-02",
+      "adVariantId": "variant-cava-garlicky-noon",
+      "face": "leader",
+      "deployedAt": "2025-11-04T20:50:27.227Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-cava-02-follower",
+      "deviceId": "device-cava-02",
+      "adVariantId": "variant-cava-pita-crunch",
+      "face": "follower",
+      "deployedAt": "2025-11-04T20:50:27.227Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-cava-03-leader",
+      "deviceId": "device-cava-03",
+      "adVariantId": "variant-cava-greek-fresh",
+      "face": "leader",
+      "deployedAt": "2025-11-04T20:50:27.227Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-cava-04-leader",
+      "deviceId": "device-cava-04",
+      "adVariantId": "variant-cava-spicy-weather",
+      "face": "leader",
+      "deployedAt": "2025-11-04T21:50:27.227Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-cava-04-follower",
+      "deviceId": "device-cava-04",
+      "adVariantId": "variant-cava-pineapple-refresh",
+      "face": "follower",
+      "deployedAt": "2025-11-04T21:50:27.227Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-cava-05-leader",
+      "deviceId": "device-cava-05",
+      "adVariantId": "variant-cava-clix-game-night",
+      "face": "leader",
+      "deployedAt": "2025-11-04T22:50:27.227Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-cava-05-follower",
+      "deviceId": "device-cava-05",
+      "adVariantId": "variant-cava-harissa-evening",
+      "face": "follower",
+      "deployedAt": "2025-11-04T22:50:27.227Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-cava-06-leader",
+      "deviceId": "device-cava-06",
+      "adVariantId": "variant-cava-greek-fresh",
+      "face": "leader",
+      "deployedAt": "2025-11-04T21:50:27.227Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-cava-06-follower",
+      "deviceId": "device-cava-06",
+      "adVariantId": "variant-cava-garlicky-noon",
+      "face": "follower",
+      "deployedAt": "2025-11-04T21:50:27.227Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-cava-07-leader",
+      "deviceId": "device-cava-07",
+      "adVariantId": "variant-cava-spicy-weather",
+      "face": "leader",
+      "deployedAt": "2025-11-04T18:50:27.227Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-cava-07-follower",
+      "deviceId": "device-cava-07",
+      "adVariantId": "variant-cava-pineapple-refresh",
+      "face": "follower",
+      "deployedAt": "2025-11-04T18:50:27.227Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-cava-08-leader",
+      "deviceId": "device-cava-08",
+      "adVariantId": "variant-cava-pita-crunch",
+      "face": "leader",
+      "deployedAt": "2025-11-04T19:50:27.227Z",
+      "isActive": true
+    },
+    {
+      "id": "device-ad-cava-08-follower",
+      "deviceId": "device-cava-08",
+      "adVariantId": "variant-cava-spicy-weather",
+      "face": "follower",
+      "deployedAt": "2025-11-04T19:50:27.227Z",
+      "isActive": true
+    }
+  ],
+  "deviceStats": [
+    {
+      "deviceId": "device-cava-01",
+      "currentViewers": 2,
+      "todayImpressions": 247,
+      "avgEngagementRate": 32.5,
+      "lastEventAt": "2025-11-08T12:45:00.000Z"
+    },
+    {
+      "deviceId": "device-cava-02",
+      "currentViewers": 1,
+      "todayImpressions": 189,
+      "avgEngagementRate": 28.3,
+      "lastEventAt": "2025-11-08T12:42:00.000Z"
+    },
+    {
+      "deviceId": "device-cava-03",
+      "currentViewers": 0,
+      "todayImpressions": 156,
+      "avgEngagementRate": 25.1,
+      "lastEventAt": "2025-11-08T12:40:00.000Z"
+    },
+    {
+      "deviceId": "device-cava-04",
+      "currentViewers": 3,
+      "todayImpressions": 312,
+      "avgEngagementRate": 41.2,
+      "lastEventAt": "2025-11-08T12:38:00.000Z"
+    },
+    {
+      "deviceId": "device-cava-05",
+      "currentViewers": 2,
+      "todayImpressions": 278,
+      "avgEngagementRate": 35.7,
+      "lastEventAt": "2025-11-08T12:44:00.000Z"
+    },
+    {
+      "deviceId": "device-cava-06",
+      "currentViewers": 1,
+      "todayImpressions": 201,
+      "avgEngagementRate": 29.8,
+      "lastEventAt": "2025-11-08T12:35:00.000Z"
+    },
+    {
+      "deviceId": "device-cava-07",
+      "currentViewers": 2,
+      "todayImpressions": 265,
+      "avgEngagementRate": 37.4,
+      "lastEventAt": "2025-11-08T12:43:00.000Z"
+    },
+    {
+      "deviceId": "device-cava-08",
+      "currentViewers": 1,
+      "todayImpressions": 183,
+      "avgEngagementRate": 26.9,
+      "lastEventAt": "2025-11-08T12:41:00.000Z"
+    }
+  ],
+  "engagementEvents": [
+    {
+      "id": "event-cava-001",
+      "deviceId": "device-cava-01",
+      "adVariantId": "variant-cava-clix-game-night",
+      "eventType": "impression_start",
+      "personCount": 2,
+      "lookingCount": 2,
+      "sessionId": "session-cava-001",
+      "recordedAt": "2025-11-08T12:44:30.000Z"
+    },
+    {
+      "id": "event-cava-002",
+      "deviceId": "device-cava-01",
+      "adVariantId": "variant-cava-clix-game-night",
+      "eventType": "gaze_event",
+      "personCount": 2,
+      "lookingCount": 2,
+      "sessionId": "session-cava-001",
+      "recordedAt": "2025-11-08T12:44:32.000Z"
+    },
+    {
+      "id": "event-cava-003",
+      "deviceId": "device-cava-01",
+      "adVariantId": "variant-cava-clix-game-night",
+      "eventType": "impression_end",
+      "personCount": 2,
+      "lookingCount": 1,
+      "durationMs": 4200,
+      "sessionId": "session-cava-001",
+      "recordedAt": "2025-11-08T12:44:34.200Z"
+    },
+    {
+      "id": "event-cava-004",
+      "deviceId": "device-cava-02",
+      "adVariantId": "variant-cava-garlicky-noon",
+      "eventType": "impression_start",
+      "personCount": 1,
+      "lookingCount": 1,
+      "sessionId": "session-cava-002",
+      "recordedAt": "2025-11-08T12:41:15.000Z"
+    },
+    {
+      "id": "event-cava-005",
+      "deviceId": "device-cava-02",
+      "adVariantId": "variant-cava-garlicky-noon",
+      "eventType": "gaze_event",
+      "personCount": 1,
+      "lookingCount": 1,
+      "sessionId": "session-cava-002",
+      "recordedAt": "2025-11-08T12:41:17.000Z"
+    },
+    {
+      "id": "event-cava-006",
+      "deviceId": "device-cava-02",
+      "adVariantId": "variant-cava-garlicky-noon",
+      "eventType": "impression_end",
+      "personCount": 1,
+      "lookingCount": 0,
+      "durationMs": 3800,
+      "sessionId": "session-cava-002",
+      "recordedAt": "2025-11-08T12:41:18.800Z"
+    },
+    {
+      "id": "event-cava-007",
+      "deviceId": "device-cava-04",
+      "adVariantId": "variant-cava-spicy-weather",
+      "eventType": "impression_start",
+      "personCount": 3,
+      "lookingCount": 2,
+      "sessionId": "session-cava-003",
+      "recordedAt": "2025-11-08T12:37:45.000Z"
+    },
+    {
+      "id": "event-cava-008",
+      "deviceId": "device-cava-04",
+      "adVariantId": "variant-cava-spicy-weather",
+      "eventType": "gaze_event",
+      "personCount": 3,
+      "lookingCount": 3,
+      "sessionId": "session-cava-003",
+      "recordedAt": "2025-11-08T12:37:47.000Z"
+    },
+    {
+      "id": "event-cava-009",
+      "deviceId": "device-cava-04",
+      "adVariantId": "variant-cava-spicy-weather",
+      "eventType": "gaze_event",
+      "personCount": 3,
+      "lookingCount": 2,
+      "sessionId": "session-cava-003",
+      "recordedAt": "2025-11-08T12:37:49.000Z"
+    },
+    {
+      "id": "event-cava-010",
+      "deviceId": "device-cava-04",
+      "adVariantId": "variant-cava-spicy-weather",
+      "eventType": "impression_end",
+      "personCount": 3,
+      "lookingCount": 1,
+      "durationMs": 5600,
+      "sessionId": "session-cava-003",
+      "recordedAt": "2025-11-08T12:37:50.600Z"
+    },
+    {
+      "id": "event-cava-011",
+      "deviceId": "device-cava-05",
+      "adVariantId": "variant-cava-clix-game-night",
+      "eventType": "impression_start",
+      "personCount": 2,
+      "lookingCount": 1,
+      "sessionId": "session-cava-004",
+      "recordedAt": "2025-11-08T12:43:20.000Z"
+    },
+    {
+      "id": "event-cava-012",
+      "deviceId": "device-cava-05",
+      "adVariantId": "variant-cava-clix-game-night",
+      "eventType": "impression_end",
+      "personCount": 2,
+      "lookingCount": 0,
+      "durationMs": 2100,
+      "sessionId": "session-cava-004",
+      "recordedAt": "2025-11-08T12:43:22.100Z"
+    },
+    {
+      "id": "event-cava-013",
+      "deviceId": "device-cava-06",
+      "adVariantId": "variant-cava-greek-fresh",
+      "eventType": "impression_start",
+      "personCount": 1,
+      "lookingCount": 1,
+      "sessionId": "session-cava-005",
+      "recordedAt": "2025-11-08T12:34:50.000Z"
+    },
+    {
+      "id": "event-cava-014",
+      "deviceId": "device-cava-06",
+      "adVariantId": "variant-cava-greek-fresh",
+      "eventType": "gaze_event",
+      "personCount": 1,
+      "lookingCount": 1,
+      "sessionId": "session-cava-005",
+      "recordedAt": "2025-11-08T12:34:53.000Z"
+    },
+    {
+      "id": "event-cava-015",
+      "deviceId": "device-cava-06",
+      "adVariantId": "variant-cava-greek-fresh",
+      "eventType": "impression_end",
+      "personCount": 1,
+      "lookingCount": 1,
+      "durationMs": 4500,
+      "sessionId": "session-cava-005",
+      "recordedAt": "2025-11-08T12:34:54.500Z"
+    },
+    {
+      "id": "event-cava-016",
+      "deviceId": "device-cava-07",
+      "adVariantId": "variant-cava-spicy-weather",
+      "eventType": "impression_start",
+      "personCount": 2,
+      "lookingCount": 2,
+      "sessionId": "session-cava-006",
+      "recordedAt": "2025-11-08T12:42:10.000Z"
+    },
+    {
+      "id": "event-cava-017",
+      "deviceId": "device-cava-07",
+      "adVariantId": "variant-cava-spicy-weather",
+      "eventType": "gaze_event",
+      "personCount": 2,
+      "lookingCount": 1,
+      "sessionId": "session-cava-006",
+      "recordedAt": "2025-11-08T12:42:12.000Z"
+    },
+    {
+      "id": "event-cava-018",
+      "deviceId": "device-cava-07",
+      "adVariantId": "variant-cava-spicy-weather",
+      "eventType": "impression_end",
+      "personCount": 2,
+      "lookingCount": 1,
+      "durationMs": 3200,
+      "sessionId": "session-cava-006",
+      "recordedAt": "2025-11-08T12:42:13.200Z"
+    },
+    {
+      "id": "event-cava-019",
+      "deviceId": "device-cava-08",
+      "adVariantId": "variant-cava-pita-crunch",
+      "eventType": "impression_start",
+      "personCount": 1,
+      "lookingCount": 0,
+      "sessionId": "session-cava-007",
+      "recordedAt": "2025-11-08T12:40:30.000Z"
+    },
+    {
+      "id": "event-cava-020",
+      "deviceId": "device-cava-08",
+      "adVariantId": "variant-cava-pita-crunch",
+      "eventType": "impression_end",
+      "personCount": 1,
+      "lookingCount": 0,
+      "durationMs": 1500,
+      "sessionId": "session-cava-007",
+      "recordedAt": "2025-11-08T12:40:31.500Z"
+    },
+    {
+      "id": "event-cava-021",
+      "deviceId": "device-cava-01",
+      "eventType": "heartbeat",
+      "personCount": 0,
+      "lookingCount": 0,
+      "sessionId": "heartbeat-001",
+      "recordedAt": "2025-11-08T12:45:00.000Z"
+    },
+    {
+      "id": "event-cava-022",
+      "deviceId": "device-cava-02",
+      "eventType": "heartbeat",
+      "personCount": 0,
+      "lookingCount": 0,
+      "sessionId": "heartbeat-002",
+      "recordedAt": "2025-11-08T12:42:00.000Z"
+    },
+    {
+      "id": "event-cava-023",
+      "deviceId": "device-cava-04",
+      "eventType": "heartbeat",
+      "personCount": 0,
+      "lookingCount": 0,
+      "sessionId": "heartbeat-003",
+      "recordedAt": "2025-11-08T12:38:00.000Z"
+    },
+    {
+      "id": "event-cava-024",
+      "deviceId": "device-cava-05",
+      "eventType": "heartbeat",
+      "personCount": 0,
+      "lookingCount": 0,
+      "sessionId": "heartbeat-004",
+      "recordedAt": "2025-11-08T12:44:00.000Z"
+    },
+    {
+      "id": "event-cava-025",
+      "deviceId": "device-cava-07",
+      "eventType": "heartbeat",
+      "personCount": 0,
+      "lookingCount": 0,
+      "sessionId": "heartbeat-005",
+      "recordedAt": "2025-11-08T12:43:00.000Z"
+    }
+  ]
+}

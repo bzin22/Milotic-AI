@@ -1,0 +1,32 @@
+device:
+  id: "pi5-001"
+  name: "Union Square - Main Display"
+  location_id: "location-uuid"
+  face: "leader"  # Which face this Pi controls: 'leader' or 'follower'
+
+supabase:
+  url: "${SUPABASE_URL}"
+  key: "${SUPABASE_DEVICE_KEY}"
+
+detection:
+  camera_index: 0
+  input_size: 320
+  target_fps: 5
+  gaze_threshold: 10  # Stricter threshold (10 degrees instead of 15)
+  skip_frames: 1
+
+display:
+  kiosk_mode: true
+  resolution: "1920x1080"
+  fullscreen: true
+  # React app URL for fullscreen ad display
+  # Include face parameter to display the correct ad for this face
+  # Dev: http://localhost:5173/display/pi5-001?face=leader
+  # Prod: https://your-domain.com/display/pi5-001?face=leader
+  react_display_url: "http://localhost:5173/display/pi5-001?face=leader"
+
+cache:
+  max_events: 10000
+  media_retention_days: 7
+  sync_interval_sec: 60
+
