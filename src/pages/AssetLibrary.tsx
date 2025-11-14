@@ -4,7 +4,6 @@ import { Search, Upload } from 'lucide-react'
 import { DashboardLayout } from '../components/DashboardLayout'
 import { ProductCard } from '../components/ProductCard'
 import { ProductEditModal } from '../components/ProductEditModal'
-import { useInitializeMockData } from '../hooks/useInitializeMockData'
 import { useInitializeLocationData } from '../hooks/useInitializeLocationData'
 import { productSearchAtom, productsAtom } from '../store/atoms'
 import { filteredProductsAtom, currentRestaurantIdAtom } from '../store/selectors'
@@ -13,7 +12,6 @@ import { createProductAsset } from '../utils/productHelpers'
 import { toast } from 'sonner'
 
 export function AssetLibrary() {
-  useInitializeMockData()
   useInitializeLocationData()
   
   const [search, setSearch] = useAtom(productSearchAtom)

@@ -6,7 +6,7 @@ import { AdVariantCard } from '../components/AdVariantCard'
 import { AdVariantPreviewModal } from '../components/AdVariantPreviewModal'
 import { ProductSelectorModal } from '../components/ProductSelectorModal'
 import { VariantOptionsModal } from '../components/VariantOptionsModal'
-import { useInitializeMockData } from '../hooks/useInitializeMockData'
+import { useInitializeLocationData } from '../hooks/useInitializeLocationData'
 import { variantFilterAtom, adVariantsAtom } from '../store/atoms'
 import { filteredAdVariantsAtom } from '../store/selectors'
 import type { AdVariant, AdVariantStatus, Product } from '../types/dashboard'
@@ -15,7 +15,7 @@ import { isGeminiConfigured } from '../services/geminiService'
 import { generateVariantOptions, isOpenAIConfigured, type VariantOption } from '../services/openaiService'
 
 export function VariantManager() {
-  useInitializeMockData()
+  useInitializeLocationData()
   
   const [filters, setFilters] = useAtom(variantFilterAtom)
   const variants = useAtomValue(filteredAdVariantsAtom)

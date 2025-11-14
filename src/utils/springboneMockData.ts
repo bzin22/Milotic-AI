@@ -12,7 +12,7 @@ import type {
   EventType,
 } from '../types/dashboard';
 
-// Internal types for mock data (will be normalized by dataThemeManager)
+// Internal types for mock data (will be normalized by mockDataNormalizer)
 interface ProductImage {
   id: string;
   url: string;
