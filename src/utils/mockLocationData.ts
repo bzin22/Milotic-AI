@@ -180,7 +180,7 @@ export const mockUser: User = {
   id: OWNER_ID,
   email: 'sf-ops@bluebottlecoffee.com',
   name: 'Blue Bottle SF Ops',
-  role: 'restaurant-owner',
+  role: 'restaurant-admin',
   restaurantId: RESTAURANT_ID,
   createdAt: BASE_DATE,
 };

@@ -151,7 +151,7 @@ const defaultUser: User = {
   id: OWNER_ID,
   email: 'sf-store-ops@allbirds.com',
   name: 'Allbirds Store Ops',
-  role: 'restaurant-owner',
+  role: 'restaurant-admin',
   restaurantId: RESTAURANT_ID,
   createdAt: BASE_DATE,
 };

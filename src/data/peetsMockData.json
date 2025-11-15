@@ -3,7 +3,7 @@
     "id": "user-owner-peets-1",
     "email": "maya.chen@peets.com",
     "name": "Maya Chen",
-    "role": "restaurant-owner",
+    "role": "restaurant-admin",
     "restaurantId": "restaurant-peets-1",
     "createdAt": "2024-12-01T09:00:00.000Z"
   },

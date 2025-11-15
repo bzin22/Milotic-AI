@@ -37,6 +37,12 @@ ON CONFLICT (id) DO UPDATE SET
 -- STORAGE POLICIES - device-media bucket
 -- ============================================================================
 
+-- Drop existing policies if they exist
+DROP POLICY IF EXISTS "Device media readable by authenticated users" ON storage.objects;
+DROP POLICY IF EXISTS "Device media uploadable by authenticated users" ON storage.objects;
+DROP POLICY IF EXISTS "Device media updatable by authenticated users" ON storage.objects;
+DROP POLICY IF EXISTS "Device media deletable by authenticated users" ON storage.objects;
+
 -- Device media readable by authenticated users
 CREATE POLICY "Device media readable by authenticated users"
   ON storage.objects FOR SELECT
@@ -72,6 +78,12 @@ CREATE POLICY "Device media deletable by authenticated users"
 -- ============================================================================
 -- STORAGE POLICIES - restaurant-assets bucket
 -- ============================================================================
+
+-- Drop existing policies if they exist
+DROP POLICY IF EXISTS "Restaurant assets publicly readable" ON storage.objects;
+DROP POLICY IF EXISTS "Restaurant assets uploadable by authenticated users" ON storage.objects;
+DROP POLICY IF EXISTS "Restaurant assets updatable by authenticated users" ON storage.objects;
+DROP POLICY IF EXISTS "Restaurant assets deletable by authenticated users" ON storage.objects;
 
 -- Restaurant assets readable by public (for displaying ads)
 CREATE POLICY "Restaurant assets publicly readable"

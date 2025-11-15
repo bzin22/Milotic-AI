@@ -28,23 +28,50 @@ export function RestaurantOnboarding() {
     setIsLoading(true)
 
     try {
+      // DEBUG: Log current auth state
+      console.log('🔍 DEBUG: Starting restaurant creation')
+      console.log('🔍 Auth user:', { id: user.id, email: user.email })
+      
+      // DEBUG: Check user profile in database
+      const { data: userProfile, error: profileError } = await supabase
+        .from('users')
+        .select('*')
+        .eq('id', user.id)
+        .single()
+      
+      console.log('🔍 User profile from DB:', userProfile)
+      if (profileError) console.error('🔍 Profile fetch error:', profileError)
+      
+      // DEBUG: Test get_user_role() function
+      const { data: roleTest, error: roleError } = await supabase
+        .rpc('get_user_role')
+      
+      console.log('🔍 get_user_role() result:', roleTest)
+      if (roleError) console.error('🔍 get_user_role() error:', roleError)
+
       const contactDetails = {
         ...(address ? { address } : {}),
         ...(phone ? { phone } : {}),
         ...(website ? { website } : {}),
       }
 
+      const restaurantData = {
+        name,
+        brand_name: name,
+        owner_id: user.id,
+        settings: Object.keys(contactDetails).length > 0 ? { contact: contactDetails } : null,
+      }
+
+      console.log('🔍 Attempting to insert restaurant:', restaurantData)
+
       // Create the restaurant with required fields
       const { data: restaurant, error: restaurantError } = await supabase
         .from('restaurants')
-        .insert({
-          name,
-          brand_name: name,
-          owner_id: user.id,
-          settings: Object.keys(contactDetails).length > 0 ? { contact: contactDetails } : null,
-        })
+        .insert(restaurantData)
         .select()
         .single()
+
+      console.log('🔍 Insert result:', { data: restaurant, error: restaurantError })
 
       if (restaurantError) throw restaurantError
 
@@ -89,8 +116,22 @@ export function RestaurantOnboarding() {
       toast.success('Restaurant created successfully!')
       navigate('/admin')
     } catch (error) {
-      console.error('Error creating restaurant:', error)
-      toast.error('Failed to create restaurant. Please try again.')
+      console.error('❌ Error creating restaurant:', error)
+      console.error('❌ Error details:', JSON.stringify(error, null, 2))
+      
+      // More detailed error message
+      if (error && typeof error === 'object' && 'code' in error) {
+        const err = error as { code: string; message: string }
+        if (err.code === '42501') {
+          console.error('❌ RLS POLICY VIOLATION - Check:')
+          console.error('   1. User role in database')
+          console.error('   2. get_user_role() function is working')
+          console.error('   3. Restaurant INSERT policy allows your role')
+        }
+        toast.error(`Error: ${err.message}`)
+      } else {
+        toast.error('Failed to create restaurant. Please try again.')
+      }
     } finally {
       setIsLoading(false)
     }

@@ -66,9 +66,7 @@ CREATE POLICY "Restaurant admins can create restaurants"
   FOR INSERT
   WITH CHECK (
     auth.uid() IS NOT NULL
-    AND (
-      (SELECT role FROM users WHERE id = auth.uid()) IN ('restaurant-admin', 'super-admin')
-    )
+    AND get_user_role() IN ('restaurant-admin', 'super-admin')
   );
 
 -- Policy: Super admins can delete restaurants

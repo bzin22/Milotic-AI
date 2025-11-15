@@ -77,6 +77,22 @@ function updateImageUrl(url: string): string {
 async function clearDatabase(): Promise<void> {
   console.log('\n🗑️  Clearing existing data...');
   
+  // First, clear auth users (this will cascade to public.users due to ON DELETE CASCADE)
+  console.log('  → Clearing auth users...');
+  const { data: authUsers, error: listError } = await supabase.auth.admin.listUsers();
+  if (listError) {
+    console.error('❌ Error listing auth users:', listError);
+  } else if (authUsers.users.length > 0) {
+    for (const user of authUsers.users) {
+      const { error: deleteError } = await supabase.auth.admin.deleteUser(user.id);
+      if (deleteError) {
+        console.error(`❌ Error deleting auth user ${user.email}:`, deleteError);
+      }
+    }
+    console.log(`✅ Cleared ${authUsers.users.length} auth users`);
+  }
+  
+  // Then clear the rest of the tables (most will already be cleared due to CASCADE)
   const tables = [
     'location_deployments',
     'ad_variants',
@@ -85,7 +101,6 @@ async function clearDatabase(): Promise<void> {
     'products',
     'locations',
     'restaurants',
-    'users',
   ];
 
   for (const table of tables) {
@@ -141,20 +156,37 @@ async function seedDataSet(dataSet: DashboardDataSet, themeLabel: string, skipIf
     }
   }
 
-  console.log('  → Inserting user...');
+  console.log('  → Creating auth user...');
+  // Create user in auth.users first (required since users.id references auth.users.id)
+  const { data: authUserData, error: authUserError } = await supabase.auth.admin.createUser({
+    email: dataSet.user.email,
+    password: randomUUID(), // Random password for seed users
+    email_confirm: true, // Auto-confirm email
+    user_metadata: {
+      name: dataSet.user.name,
+    },
+  });
+
+  if (authUserError || !authUserData.user) {
+    console.error('❌ Error creating auth user:', authUserError);
+    throw authUserError;
+  }
+
+  // The trigger should automatically create the public.users entry, but let's verify/update it
+  console.log('  → Updating user profile...');
   const { data: userData, error: userError } = await supabase
     .from('users')
-    .insert({
-      email: dataSet.user.email,
+    .update({
       name: dataSet.user.name,
       role: dataSet.user.role,
       restaurant_id: null, // Will update after restaurant is created
     })
+    .eq('id', authUserData.user.id)
     .select()
     .single();
 
   if (userError) {
-    console.error('❌ Error inserting user:', userError);
+    console.error('❌ Error updating user profile:', userError);
     throw userError;
   }
   console.log(`✅ User created: ${userData.email}`);

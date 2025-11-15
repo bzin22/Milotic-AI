@@ -4,17 +4,17 @@ Clean, consolidated migrations for the Reframe platform.
 
 ## Migration Order
 
-1. **001_init.sql** - Core functions
-2. **002_users_and_auth.sql** - Users + Auth setup (🔒 Contains auth fixes)
-3. **003_restaurants.sql** - Restaurants
-4. **004_locations.sql** - Physical locations
-5. **005_products.sql** - Products + Assets
-6. **006_ad_variants.sql** - Ad content
-7. **007_devices.sql** - Raspberry Pi devices + Device ads
-8. **008_engagement_events.sql** - Analytics + Stats
-9. **009_deployments.sql** - Location deployments
-10. **010_metadata.sql** - Nearby events, Waitlist, Style references
-11. **011_storage.sql** - Storage buckets + Policies
+1. **20251115120000_init.sql** - Core functions
+2. **20251115120100_users_and_auth.sql** - Users + Auth setup (🔒 Contains auth fixes)
+3. **20251115120200_restaurants.sql** - Restaurants
+4. **20251115120300_locations.sql** - Physical locations
+5. **20251115120400_products.sql** - Products + Assets
+6. **20251115120500_ad_variants.sql** - Ad content
+7. **20251115120600_devices.sql** - Raspberry Pi devices + Device ads
+8. **20251115120700_engagement_events.sql** - Analytics + Stats
+9. **20251115120800_deployments.sql** - Location deployments
+10. **20251115120900_metadata.sql** - Nearby events, Waitlist, Style references
+11. **20251115121000_storage.sql** - Storage buckets + Policies
 
 ## Key Features
 

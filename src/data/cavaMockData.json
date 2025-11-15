@@ -3,7 +3,7 @@
     "id": "user-owner-cava-1",
     "email": "owner@cava.com",
     "name": "Maria Rodriguez",
-    "role": "restaurant-owner",
+    "role": "restaurant-admin",
     "restaurantId": "restaurant-cava-1",
     "createdAt": "2024-01-15T09:00:00Z"
   },

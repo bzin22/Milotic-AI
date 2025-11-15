@@ -22,18 +22,20 @@ The Supabase migrations have been completely rebuilt from scratch into a clean, 
 
 ### New Migration Structure
 
+**Note**: Migrations follow Supabase's naming convention: `YYYYMMDDHHMMSS_description.sql`
+
 ```
-001_init.sql                   - Base functions (update_updated_at_column)
-002_users_and_auth.sql         - Users table + auth trigger + helper functions
-003_restaurants.sql            - Restaurants table
-004_locations.sql              - Locations table
-005_products.sql               - Products + Product Assets
-006_ad_variants.sql            - Ad Variants
-007_devices.sql                - Devices + Device Ads
-008_engagement_events.sql      - Engagement Events + Ad Stats + Device Stats
-009_deployments.sql            - Location Deployments
-010_metadata.sql               - Nearby Events + Waitlist + Style References
-011_storage.sql                - Storage buckets and policies
+20251115120000_init.sql                   - Base functions (update_updated_at_column)
+20251115120100_users_and_auth.sql         - Users table + auth trigger + helper functions
+20251115120200_restaurants.sql            - Restaurants table
+20251115120300_locations.sql              - Locations table
+20251115120400_products.sql               - Products + Product Assets
+20251115120500_ad_variants.sql            - Ad Variants
+20251115120600_devices.sql                - Devices + Device Ads
+20251115120700_engagement_events.sql      - Engagement Events + Ad Stats + Device Stats
+20251115120800_deployments.sql            - Location Deployments
+20251115120900_metadata.sql               - Nearby Events + Waitlist + Style References
+20251115121000_storage.sql                - Storage buckets and policies
 ```
 
 ## Key Technical Improvements

@@ -66,6 +66,20 @@ GRANT EXECUTE ON FUNCTION current_user_restaurant_id() TO authenticated, service
 
 COMMENT ON FUNCTION current_user_restaurant_id() IS 'Get current user restaurant_id (bypasses RLS)';
 
+-- Helper function to get current user's role
+CREATE OR REPLACE FUNCTION get_user_role()
+RETURNS TEXT
+SECURITY DEFINER
+SET search_path = public
+LANGUAGE SQL
+AS $$
+  SELECT role FROM users WHERE id = auth.uid();
+$$;
+
+GRANT EXECUTE ON FUNCTION get_user_role() TO authenticated, service_role;
+
+COMMENT ON FUNCTION get_user_role() IS 'Get current user role (bypasses RLS to avoid recursion)';
+
 -- Function to automatically create user profile after signup
 CREATE OR REPLACE FUNCTION handle_new_user()
 RETURNS TRIGGER

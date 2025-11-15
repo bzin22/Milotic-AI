@@ -3,7 +3,7 @@
     "id": "user-owner-souvla-1",
     "email": "owner@souvla.com",
     "name": "Charles Bililies",
-    "role": "restaurant-owner",
+    "role": "restaurant-admin",
     "restaurantId": "restaurant-souvla-1",
     "createdAt": "2024-09-01T09:00:00.000Z"
   },

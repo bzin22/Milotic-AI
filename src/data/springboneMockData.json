@@ -3,7 +3,7 @@
     "id": "user-owner-springbone-1",
     "email": "owner@springbone.com",
     "name": "Jack Marcus",
-    "role": "restaurant-owner",
+    "role": "restaurant-admin",
     "restaurantId": "restaurant-springbone-1",
     "createdAt": "2024-06-01T09:00:00.000Z"
   },

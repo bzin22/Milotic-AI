@@ -8,17 +8,17 @@
 
 ### 2. Created 11 Clean Migrations
 ```
-001_init.sql                   - Base functions
-002_users_and_auth.sql         - 🔒 Users + Auth (FIXED!)
-003_restaurants.sql            - Restaurants
-004_locations.sql              - Locations
-005_products.sql               - Products + Assets
-006_ad_variants.sql            - Ad Variants
-007_devices.sql                - Devices + Device Ads
-008_engagement_events.sql      - Events + Analytics
-009_deployments.sql            - Location Deployments
-010_metadata.sql               - Events, Waitlist, Style Refs
-011_storage.sql                - Storage Buckets
+20251115120000_init.sql                   - Base functions
+20251115120100_users_and_auth.sql         - 🔒 Users + Auth (FIXED!)
+20251115120200_restaurants.sql            - Restaurants
+20251115120300_locations.sql              - Locations
+20251115120400_products.sql               - Products + Assets
+20251115120500_ad_variants.sql            - Ad Variants
+20251115120600_devices.sql                - Devices + Device Ads
+20251115120700_engagement_events.sql      - Events + Analytics
+20251115120800_deployments.sql            - Location Deployments
+20251115120900_metadata.sql               - Events, Waitlist, Style Refs
+20251115121000_storage.sql                - Storage Buckets
 ```
 
 ### 3. Fixed Critical Auth Bugs
