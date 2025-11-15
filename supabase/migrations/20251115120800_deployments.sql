@@ -36,34 +36,34 @@ COMMENT ON COLUMN location_deployments.is_active IS 'Whether this deployment is 
 
 ALTER TABLE location_deployments ENABLE ROW LEVEL SECURITY;
 
--- Policy: Users can read deployments for their restaurant locations
-CREATE POLICY "Users can read restaurant deployments"
+-- Policy: Users can read deployments for their store brand locations
+CREATE POLICY "Users can read store brand deployments"
   ON location_deployments
   FOR SELECT
   USING (
     EXISTS (
       SELECT 1 FROM locations
       WHERE locations.id = location_deployments.location_id
-      AND (current_user_restaurant_id() = locations.restaurant_id OR is_super_admin())
+      AND (current_user_store_brand_id() = locations.store_brand_id OR is_super_admin())
     )
   );
 
--- Policy: Users can manage deployments for their restaurant locations
-CREATE POLICY "Users can manage restaurant deployments"
+-- Policy: Users can manage deployments for their store brand locations
+CREATE POLICY "Users can manage store brand deployments"
   ON location_deployments
   FOR ALL
   USING (
     EXISTS (
       SELECT 1 FROM locations
       WHERE locations.id = location_deployments.location_id
-      AND (current_user_restaurant_id() = locations.restaurant_id OR is_super_admin())
+      AND (current_user_store_brand_id() = locations.store_brand_id OR is_super_admin())
     )
   )
   WITH CHECK (
     EXISTS (
       SELECT 1 FROM locations
       WHERE locations.id = location_deployments.location_id
-      AND (current_user_restaurant_id() = locations.restaurant_id OR is_super_admin())
+      AND (current_user_store_brand_id() = locations.store_brand_id OR is_super_admin())
     )
   );
 

@@ -1,9 +1,9 @@
 -- Migration 004: Locations table
--- Physical restaurant locations
+-- Physical store brand locations
 
 CREATE TABLE locations (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  restaurant_id UUID REFERENCES restaurants(id) ON DELETE CASCADE NOT NULL,
+  store_brand_id UUID REFERENCES store_brands(id) ON DELETE CASCADE NOT NULL,
   name TEXT NOT NULL,
   address TEXT NOT NULL,
   latitude DOUBLE PRECISION NOT NULL,
@@ -15,7 +15,7 @@ CREATE TABLE locations (
 );
 
 -- Indexes for performance
-CREATE INDEX idx_locations_restaurant ON locations(restaurant_id);
+CREATE INDEX idx_locations_store_brand ON locations(store_brand_id);
 CREATE INDEX idx_locations_display_id ON locations(display_id);
 CREATE INDEX idx_locations_active ON locations(is_active) WHERE is_active = true;
 CREATE INDEX idx_locations_coords ON locations(latitude, longitude);
@@ -27,7 +27,7 @@ CREATE TRIGGER update_locations_updated_at
   EXECUTE FUNCTION update_updated_at_column();
 
 -- Comments
-COMMENT ON TABLE locations IS 'Physical restaurant locations';
+COMMENT ON TABLE locations IS 'Physical store brand locations';
 COMMENT ON COLUMN locations.display_id IS 'Human-readable location identifier (e.g., BBL-MSG-01)';
 COMMENT ON COLUMN locations.latitude IS 'Location latitude coordinate';
 COMMENT ON COLUMN locations.longitude IS 'Location longitude coordinate';
@@ -38,25 +38,25 @@ COMMENT ON COLUMN locations.longitude IS 'Location longitude coordinate';
 
 ALTER TABLE locations ENABLE ROW LEVEL SECURITY;
 
--- Policy: Users can read locations from their restaurant
-CREATE POLICY "Users can read restaurant locations"
+-- Policy: Users can read locations from their store brand
+CREATE POLICY "Users can read store brand locations"
   ON locations
   FOR SELECT
   USING (
-    current_user_restaurant_id() = restaurant_id
+    current_user_store_brand_id() = store_brand_id
     OR is_super_admin()
   );
 
--- Policy: Users can manage locations from their restaurant
-CREATE POLICY "Users can manage restaurant locations"
+-- Policy: Users can manage locations from their store brand
+CREATE POLICY "Users can manage store brand locations"
   ON locations
   FOR ALL
   USING (
-    current_user_restaurant_id() = restaurant_id
+    current_user_store_brand_id() = store_brand_id
     OR is_super_admin()
   )
   WITH CHECK (
-    current_user_restaurant_id() = restaurant_id
+    current_user_store_brand_id() = store_brand_id
     OR is_super_admin()
   );
 

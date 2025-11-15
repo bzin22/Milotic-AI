@@ -3,7 +3,7 @@
 
 CREATE TABLE ad_variants (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  restaurant_id UUID REFERENCES restaurants(id) ON DELETE CASCADE NOT NULL,
+  store_brand_id UUID REFERENCES store_brands(id) ON DELETE CASCADE NOT NULL,
   product_id UUID REFERENCES products(id) ON DELETE CASCADE NOT NULL,
   headline TEXT NOT NULL,
   body_text TEXT NOT NULL,
@@ -24,7 +24,7 @@ CREATE TABLE ad_variants (
 );
 
 -- Indexes for performance
-CREATE INDEX idx_ad_variants_restaurant ON ad_variants(restaurant_id);
+CREATE INDEX idx_ad_variants_store_brand ON ad_variants(store_brand_id);
 CREATE INDEX idx_ad_variants_product ON ad_variants(product_id);
 CREATE INDEX idx_ad_variants_status ON ad_variants(status);
 CREATE INDEX idx_ad_variants_scheduled ON ad_variants(scheduled_for) WHERE scheduled_for IS NOT NULL;
@@ -50,25 +50,25 @@ COMMENT ON COLUMN ad_variants.priority IS 'Priority for display (higher = more i
 
 ALTER TABLE ad_variants ENABLE ROW LEVEL SECURITY;
 
--- Policy: Users can read ad variants from their restaurant
-CREATE POLICY "Users can read restaurant ad variants"
+-- Policy: Users can read ad variants from their store brand
+CREATE POLICY "Users can read store brand ad variants"
   ON ad_variants
   FOR SELECT
   USING (
-    current_user_restaurant_id() = restaurant_id
+    current_user_store_brand_id() = store_brand_id
     OR is_super_admin()
   );
 
--- Policy: Users can manage ad variants from their restaurant
-CREATE POLICY "Users can manage restaurant ad variants"
+-- Policy: Users can manage ad variants from their store brand
+CREATE POLICY "Users can manage store brand ad variants"
   ON ad_variants
   FOR ALL
   USING (
-    current_user_restaurant_id() = restaurant_id
+    current_user_store_brand_id() = store_brand_id
     OR is_super_admin()
   )
   WITH CHECK (
-    current_user_restaurant_id() = restaurant_id
+    current_user_store_brand_id() = store_brand_id
     OR is_super_admin()
   );
 

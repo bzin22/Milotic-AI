@@ -9,7 +9,7 @@ import { supabase } from '../integrations/supabase/client'
 import { useAuth } from '../contexts/AuthContext'
 import { currentUserAtom } from '../store/atoms'
 import { Button } from '../components/ui/button'
-import type { Restaurant } from '../types/dashboard'
+import type { StoreBrand } from '../types/dashboard'
 
 export function RestaurantOnboarding() {
   const [name, setName] = useState('')
@@ -29,7 +29,7 @@ export function RestaurantOnboarding() {
 
     try {
       // DEBUG: Log current auth state
-      console.log('🔍 DEBUG: Starting restaurant creation')
+      console.log('🔍 DEBUG: Starting store brand creation')
       console.log('🔍 Auth user:', { id: user.id, email: user.email })
       
       // DEBUG: Check user profile in database
@@ -55,68 +55,62 @@ export function RestaurantOnboarding() {
         ...(website ? { website } : {}),
       }
 
-      const restaurantData = {
-        name,
-        brand_name: name,
-        owner_id: user.id,
-        settings: Object.keys(contactDetails).length > 0 ? { contact: contactDetails } : null,
+      const storeBrandPayload = {
+        p_owner_id: user.id,
+        p_name: name,
+        p_brand_name: name,
+        p_logo_url: null,
+        p_settings: Object.keys(contactDetails).length > 0 ? { contact: contactDetails } : null,
       }
 
-      console.log('🔍 Attempting to insert restaurant:', restaurantData)
+      console.log('🔍 Attempting to create store brand via RPC:', storeBrandPayload)
 
-      // Create the restaurant with required fields
-      const { data: restaurant, error: restaurantError } = await supabase
-        .from('restaurants')
-        .insert(restaurantData)
-        .select()
+      const { data: storeBrand, error: storeBrandError } = await supabase
+        .rpc('create_store_brand_with_owner', storeBrandPayload)
         .single()
 
-      console.log('🔍 Insert result:', { data: restaurant, error: restaurantError })
+      console.log('🔍 RPC result:', { data: storeBrand, error: storeBrandError })
 
-      if (restaurantError) throw restaurantError
+      if (storeBrandError) throw storeBrandError
 
-      const normalizedRestaurant: Restaurant = {
-        id: restaurant.id,
-        name: restaurant.name,
-        brandName: restaurant.brand_name,
-        logoUrl: restaurant.logo_url || '',
-        ownerId: restaurant.owner_id || '',
-        isActive: restaurant.is_active ?? true,
-        createdAt: new Date(restaurant.created_at ?? Date.now()),
-        settings: (restaurant.settings as Restaurant['settings']) || undefined,
+      const normalizedStoreBrand: StoreBrand = {
+        id: storeBrand.id,
+        name: storeBrand.name,
+        brandName: storeBrand.brand_name,
+        logoUrl: storeBrand.logo_url || '',
+        ownerId: storeBrand.owner_id || '',
+        isActive: storeBrand.is_active ?? true,
+        createdAt: new Date(storeBrand.created_at ?? Date.now()),
+        settings: (storeBrand.settings as StoreBrand['settings']) || undefined,
       }
-
-      // Update the user's restaurant_id
-      const { error: updateError } = await supabase
-        .from('users')
-        .update({ restaurant_id: restaurant.id })
-        .eq('id', user.id)
-
-      if (updateError) throw updateError
 
       // Update local user state
       setCurrentUser((prev) => {
         if (prev) {
           return {
             ...prev,
-            restaurantId: normalizedRestaurant.id,
-            restaurant: normalizedRestaurant,
+            storeBrandId: normalizedStoreBrand.id,
+            storeBrand: normalizedStoreBrand,
+            restaurantId: normalizedStoreBrand.id,
+            restaurant: normalizedStoreBrand,
           }
         }
         return {
           id: user.id,
           email: user.email ?? '',
           name: (user.user_metadata?.name as string) ?? user.email ?? 'User',
-          role: 'restaurant-admin',
-          restaurantId: normalizedRestaurant.id,
-          restaurant: normalizedRestaurant,
+          role: 'store-brand-admin',
+          storeBrandId: normalizedStoreBrand.id,
+          storeBrand: normalizedStoreBrand,
+          restaurantId: normalizedStoreBrand.id,
+          restaurant: normalizedStoreBrand,
         }
       })
 
-      toast.success('Restaurant created successfully!')
+      toast.success('Store brand created successfully!')
       navigate('/admin')
     } catch (error) {
-      console.error('❌ Error creating restaurant:', error)
+      console.error('❌ Error creating store brand:', error)
       console.error('❌ Error details:', JSON.stringify(error, null, 2))
       
       // More detailed error message
@@ -126,11 +120,11 @@ export function RestaurantOnboarding() {
           console.error('❌ RLS POLICY VIOLATION - Check:')
           console.error('   1. User role in database')
           console.error('   2. get_user_role() function is working')
-          console.error('   3. Restaurant INSERT policy allows your role')
+          console.error('   3. Store brand RPC (create_store_brand_with_owner) is callable for your role')
         }
         toast.error(`Error: ${err.message}`)
       } else {
-        toast.error('Failed to create restaurant. Please try again.')
+        toast.error('Failed to create store brand. Please try again.')
       }
     } finally {
       setIsLoading(false)
@@ -181,7 +175,7 @@ export function RestaurantOnboarding() {
                     Welcome to Reframe!
                   </h1>
                   <p className="mt-3 text-base text-black/60">
-                    Let's set up your restaurant to get started with managing your digital signage.
+                    Let's set up your store brand to get started with managing your digital signage.
                   </p>
                 </div>
 
@@ -192,7 +186,7 @@ export function RestaurantOnboarding() {
                         htmlFor="name"
                         className="block text-sm font-medium text-black/80"
                       >
-                        Restaurant Name <span className="text-red-500">*</span>
+                        Store Brand Name <span className="text-red-500">*</span>
                       </label>
                       <div className="relative">
                         <Building2 className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-black/30" />
@@ -285,7 +279,7 @@ export function RestaurantOnboarding() {
                       className="w-full justify-center text-base"
                       disabled={isLoading}
                     >
-                      {isLoading ? 'Creating restaurant…' : 'Continue to Dashboard'}
+                      {isLoading ? 'Creating store brand…' : 'Continue to Dashboard'}
                     </Button>
                   </div>
 

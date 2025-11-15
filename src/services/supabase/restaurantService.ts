@@ -142,23 +142,78 @@ export async function fetchRestaurant(restaurantId: string): Promise<Restaurant>
 export async function createRestaurant(
   restaurant: Omit<Restaurant, 'id' | 'createdAt'>
 ): Promise<Restaurant> {
+  console.log('🔍 [createRestaurant] Starting restaurant creation');
+  
+  // Log current auth state
+  const { data: { user: authUser } } = await supabase.auth.getUser();
+  console.log('🔍 [createRestaurant] Auth user:', {
+    id: authUser?.id,
+    email: authUser?.email,
+    role: authUser?.role,
+  });
+  
+  // Check user profile in database
+  if (authUser?.id) {
+    const { data: userProfile, error: profileError } = await supabase
+      .from('users')
+      .select('id, email, role, restaurant_id')
+      .eq('id', authUser.id)
+      .single();
+    
+    console.log('🔍 [createRestaurant] User profile from DB:', userProfile);
+    if (profileError) {
+      console.error('🔍 [createRestaurant] Profile fetch error:', profileError);
+    }
+    
+    // Test get_user_role() function
+    const { data: roleResult, error: roleError } = await supabase
+      .rpc('get_user_role');
+    
+    console.log('🔍 [createRestaurant] get_user_role() result:', roleResult);
+    if (roleError) {
+      console.error('🔍 [createRestaurant] get_user_role() error:', roleError);
+    }
+  }
+  
+  const insertData = {
+    name: restaurant.name,
+    brand_name: restaurant.brandName,
+    logo_url: restaurant.logoUrl,
+    owner_id: restaurant.ownerId,
+    is_active: restaurant.isActive,
+    settings: restaurant.settings || null,
+  };
+  
+  console.log('🔍 [createRestaurant] Insert data:', insertData);
+  
   const { data, error } = await supabase
     .from('restaurants')
-    .insert({
-      name: restaurant.name,
-      brand_name: restaurant.brandName,
-      logo_url: restaurant.logoUrl,
-      owner_id: restaurant.ownerId,
-      is_active: restaurant.isActive,
-      settings: restaurant.settings || null,
-    })
+    .insert(insertData)
     .select()
     .single();
 
   if (error) {
-    console.error('Error creating restaurant:', error);
+    console.error('❌ [createRestaurant] Error creating restaurant:', error);
+    console.error('❌ [createRestaurant] Error code:', error.code);
+    console.error('❌ [createRestaurant] Error details:', error.details);
+    console.error('❌ [createRestaurant] Error hint:', error.hint);
+    console.error('❌ [createRestaurant] Full error:', JSON.stringify(error, null, 2));
+    
+    if (error.code === '42501') {
+      console.error('❌ [createRestaurant] RLS POLICY VIOLATION DETECTED');
+      console.error('   → This means the INSERT policy on restaurants table is blocking the operation');
+      console.error('   → Required: auth.uid() IS NOT NULL AND get_user_role() IN (\'restaurant-admin\', \'super-admin\')');
+      console.error('   → Check if get_user_role() is returning the correct role for this user');
+    }
+    
     throw new Error(`Failed to create restaurant: ${error.message}`);
   }
+
+  console.log('✅ [createRestaurant] Restaurant created successfully:', {
+    id: data.id,
+    name: data.name,
+    brand_name: data.brand_name,
+  });
 
   return {
     id: data.id,

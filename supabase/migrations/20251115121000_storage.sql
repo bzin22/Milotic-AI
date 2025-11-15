@@ -19,11 +19,11 @@ ON CONFLICT (id) DO UPDATE SET
   file_size_limit = EXCLUDED.file_size_limit,
   allowed_mime_types = EXCLUDED.allowed_mime_types;
 
--- Create restaurant-assets bucket for restaurant-uploaded content
+-- Create store-brand-assets bucket for brand-uploaded content
 INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 VALUES (
-  'restaurant-assets',
-  'restaurant-assets',
+  'store-brand-assets',
+  'store-brand-assets',
   true,
   104857600, -- 100MB limit
   ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml']
@@ -76,41 +76,41 @@ CREATE POLICY "Device media deletable by authenticated users"
   );
 
 -- ============================================================================
--- STORAGE POLICIES - restaurant-assets bucket
+-- STORAGE POLICIES - store-brand-assets bucket
 -- ============================================================================
 
 -- Drop existing policies if they exist
-DROP POLICY IF EXISTS "Restaurant assets publicly readable" ON storage.objects;
-DROP POLICY IF EXISTS "Restaurant assets uploadable by authenticated users" ON storage.objects;
-DROP POLICY IF EXISTS "Restaurant assets updatable by authenticated users" ON storage.objects;
-DROP POLICY IF EXISTS "Restaurant assets deletable by authenticated users" ON storage.objects;
+DROP POLICY IF EXISTS "Store brand assets publicly readable" ON storage.objects;
+DROP POLICY IF EXISTS "Store brand assets uploadable by authenticated users" ON storage.objects;
+DROP POLICY IF EXISTS "Store brand assets updatable by authenticated users" ON storage.objects;
+DROP POLICY IF EXISTS "Store brand assets deletable by authenticated users" ON storage.objects;
 
--- Restaurant assets readable by public (for displaying ads)
-CREATE POLICY "Restaurant assets publicly readable"
+-- Store brand assets readable by public (for displaying ads)
+CREATE POLICY "Store brand assets publicly readable"
   ON storage.objects FOR SELECT
-  USING (bucket_id = 'restaurant-assets');
+  USING (bucket_id = 'store-brand-assets');
 
--- Restaurant assets uploadable by authenticated users
-CREATE POLICY "Restaurant assets uploadable by authenticated users"
+-- Store brand assets uploadable by authenticated users
+CREATE POLICY "Store brand assets uploadable by authenticated users"
   ON storage.objects FOR INSERT
   WITH CHECK (
-    bucket_id = 'restaurant-assets'
+    bucket_id = 'store-brand-assets'
     AND auth.uid() IS NOT NULL
   );
 
--- Restaurant assets updatable by authenticated users
-CREATE POLICY "Restaurant assets updatable by authenticated users"
+-- Store brand assets updatable by authenticated users
+CREATE POLICY "Store brand assets updatable by authenticated users"
   ON storage.objects FOR UPDATE
   USING (
-    bucket_id = 'restaurant-assets'
+    bucket_id = 'store-brand-assets'
     AND auth.uid() IS NOT NULL
   );
 
--- Restaurant assets deletable by authenticated users
-CREATE POLICY "Restaurant assets deletable by authenticated users"
+-- Store brand assets deletable by authenticated users
+CREATE POLICY "Store brand assets deletable by authenticated users"
   ON storage.objects FOR DELETE
   USING (
-    bucket_id = 'restaurant-assets'
+    bucket_id = 'store-brand-assets'
     AND auth.uid() IS NOT NULL
   );
 

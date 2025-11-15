@@ -7,7 +7,7 @@
 
 CREATE TABLE products (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  restaurant_id UUID REFERENCES restaurants(id) ON DELETE CASCADE NOT NULL,
+  store_brand_id UUID REFERENCES store_brands(id) ON DELETE CASCADE NOT NULL,
   name TEXT NOT NULL,
   description TEXT NOT NULL,
   price NUMERIC(10, 2) NOT NULL,
@@ -19,7 +19,7 @@ CREATE TABLE products (
 );
 
 -- Indexes for performance
-CREATE INDEX idx_products_restaurant ON products(restaurant_id);
+CREATE INDEX idx_products_store_brand ON products(store_brand_id);
 CREATE INDEX idx_products_in_stock ON products(in_stock) WHERE in_stock = true;
 CREATE INDEX idx_products_category ON products(category);
 CREATE INDEX idx_products_tags ON products USING GIN(tags);
@@ -32,7 +32,7 @@ CREATE TRIGGER update_products_updated_at
 
 -- Comments
 COMMENT ON TABLE products IS 'Menu items and product offerings';
-COMMENT ON COLUMN products.price IS 'Product price in restaurant currency';
+COMMENT ON COLUMN products.price IS 'Product price in store brand currency';
 COMMENT ON COLUMN products.tags IS 'Product tags for filtering and search';
 
 -- ============================================================================
@@ -104,59 +104,59 @@ COMMENT ON COLUMN product_assets.focal_point_y IS 'Focal point Y coordinate (0.0
 
 ALTER TABLE products ENABLE ROW LEVEL SECURITY;
 
--- Policy: Users can read products from their restaurant
-CREATE POLICY "Users can read restaurant products"
+-- Policy: Users can read products from their store brand
+CREATE POLICY "Users can read store brand products"
   ON products
   FOR SELECT
   USING (
-    current_user_restaurant_id() = restaurant_id
+    current_user_store_brand_id() = store_brand_id
     OR is_super_admin()
   );
 
--- Policy: Users can manage products from their restaurant
-CREATE POLICY "Users can manage restaurant products"
+-- Policy: Users can manage products from their store brand
+CREATE POLICY "Users can manage store brand products"
   ON products
   FOR ALL
   USING (
-    current_user_restaurant_id() = restaurant_id
+    current_user_store_brand_id() = store_brand_id
     OR is_super_admin()
   )
   WITH CHECK (
-    current_user_restaurant_id() = restaurant_id
+    current_user_store_brand_id() = store_brand_id
     OR is_super_admin()
   );
 
--- Product Assets - inherit restaurant access via products table
+-- Product Assets - inherit store brand access via products table
 ALTER TABLE product_assets ENABLE ROW LEVEL SECURITY;
 
--- Policy: Users can read assets for their restaurant's products
-CREATE POLICY "Users can read restaurant product assets"
+-- Policy: Users can read assets for their store brand's products
+CREATE POLICY "Users can read store brand product assets"
   ON product_assets
   FOR SELECT
   USING (
     EXISTS (
       SELECT 1 FROM products
       WHERE products.id = product_assets.product_id
-      AND (current_user_restaurant_id() = products.restaurant_id OR is_super_admin())
+      AND (current_user_store_brand_id() = products.store_brand_id OR is_super_admin())
     )
   );
 
--- Policy: Users can manage assets for their restaurant's products
-CREATE POLICY "Users can manage restaurant product assets"
+-- Policy: Users can manage assets for their store brand's products
+CREATE POLICY "Users can manage store brand product assets"
   ON product_assets
   FOR ALL
   USING (
     EXISTS (
       SELECT 1 FROM products
       WHERE products.id = product_assets.product_id
-      AND (current_user_restaurant_id() = products.restaurant_id OR is_super_admin())
+      AND (current_user_store_brand_id() = products.store_brand_id OR is_super_admin())
     )
   )
   WITH CHECK (
     EXISTS (
       SELECT 1 FROM products
       WHERE products.id = product_assets.product_id
-      AND (current_user_restaurant_id() = products.restaurant_id OR is_super_admin())
+      AND (current_user_store_brand_id() = products.store_brand_id OR is_super_admin())
     )
   );
 

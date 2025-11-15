@@ -65,20 +65,22 @@ export interface TriggerConditions {
 }
 
 // User roles and authentication
-export type UserRole = 'super-admin' | 'restaurant-admin' | 'location-manager';
+export type UserRole = 'super-admin' | 'store-brand-admin' | 'location-manager';
 
 export interface User {
   id: string;
   email: string;
   name: string;
   role: UserRole;
-  restaurantId?: string; // Only set for restaurant-admin and location-manager
-  restaurant?: Restaurant; // Optional populated restaurant data
+  storeBrandId?: string; // Only set for store-brand-admin and location-manager
+  storeBrand?: StoreBrand; // Optional populated store brand data
+  restaurantId?: string; // Legacy alias for store brands (to maintain compatibility)
+  restaurant?: StoreBrand;
   createdAt?: Date;
 }
 
-// Restaurant and location management
-export interface Restaurant {
+// Store brand and location management
+export interface StoreBrand {
   id: string;
   name: string;
   brandName: string;
@@ -100,6 +102,8 @@ export interface Restaurant {
     };
   };
 }
+
+export type Restaurant = StoreBrand;
 
 export interface Location {
   id: string;

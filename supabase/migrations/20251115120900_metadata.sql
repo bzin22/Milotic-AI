@@ -67,7 +67,7 @@ COMMENT ON COLUMN waitlist.company IS 'Optional company name';
 
 CREATE TABLE style_references (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  restaurant_id UUID REFERENCES restaurants(id) ON DELETE CASCADE NOT NULL,
+  store_brand_id UUID REFERENCES store_brands(id) ON DELETE CASCADE NOT NULL,
   name TEXT NOT NULL,
   description TEXT,
   image_url TEXT NOT NULL,
@@ -78,7 +78,7 @@ CREATE TABLE style_references (
 );
 
 -- Indexes for performance
-CREATE INDEX idx_style_references_restaurant ON style_references(restaurant_id);
+CREATE INDEX idx_style_references_store_brand ON style_references(store_brand_id);
 CREATE INDEX idx_style_references_tags ON style_references USING GIN(tags);
 
 -- Trigger to update updated_at timestamp
@@ -131,26 +131,26 @@ CREATE POLICY "Super admins can read waitlist"
   FOR SELECT
   USING (is_super_admin());
 
--- Style References - restaurant-scoped
+-- Style References - store brand scoped
 ALTER TABLE style_references ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "Users can read restaurant style references"
+CREATE POLICY "Users can read store brand style references"
   ON style_references
   FOR SELECT
   USING (
-    current_user_restaurant_id() = restaurant_id
+    current_user_store_brand_id() = store_brand_id
     OR is_super_admin()
   );
 
-CREATE POLICY "Users can manage restaurant style references"
+CREATE POLICY "Users can manage store brand style references"
   ON style_references
   FOR ALL
   USING (
-    current_user_restaurant_id() = restaurant_id
+    current_user_store_brand_id() = store_brand_id
     OR is_super_admin()
   )
   WITH CHECK (
-    current_user_restaurant_id() = restaurant_id
+    current_user_store_brand_id() = store_brand_id
     OR is_super_admin()
   );
 

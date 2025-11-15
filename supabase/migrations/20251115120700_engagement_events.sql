@@ -104,14 +104,14 @@ CREATE POLICY "Events insertable by devices"
   ON engagement_events FOR INSERT
   WITH CHECK (true);
 
--- Policy: Events viewable by restaurant owners
-CREATE POLICY "Events viewable by restaurant owners"
+-- Policy: Events viewable by store brand owners
+CREATE POLICY "Events viewable by store brand owners"
   ON engagement_events FOR SELECT
   USING (
     EXISTS (
       SELECT 1 FROM devices
       WHERE devices.id = engagement_events.device_id
-      AND (current_user_restaurant_id() = devices.restaurant_id OR is_super_admin())
+      AND (current_user_store_brand_id() = devices.store_brand_id OR is_super_admin())
     )
   );
 

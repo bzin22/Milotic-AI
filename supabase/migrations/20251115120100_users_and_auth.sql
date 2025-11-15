@@ -6,15 +6,15 @@ CREATE TABLE users (
   id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   email TEXT UNIQUE NOT NULL,
   name TEXT NOT NULL,
-  role TEXT NOT NULL CHECK (role IN ('super-admin', 'restaurant-admin', 'location-manager')),
-  restaurant_id UUID,
+  role TEXT NOT NULL CHECK (role IN ('super-admin', 'store-brand-admin', 'location-manager')),
+  store_brand_id UUID,
   created_at TIMESTAMPTZ DEFAULT now(),
   updated_at TIMESTAMPTZ DEFAULT now()
 );
 
 -- Indexes for performance
 CREATE INDEX idx_users_email ON users(email);
-CREATE INDEX idx_users_restaurant ON users(restaurant_id);
+CREATE INDEX idx_users_store_brand ON users(store_brand_id);
 CREATE INDEX idx_users_role ON users(role);
 
 -- Trigger to update updated_at timestamp
@@ -25,8 +25,8 @@ CREATE TRIGGER update_users_updated_at
 
 -- Comments
 COMMENT ON TABLE users IS 'User profiles linked to Supabase Auth';
-COMMENT ON COLUMN users.role IS 'User role: super-admin, restaurant-admin, or location-manager';
-COMMENT ON COLUMN users.restaurant_id IS 'Associated restaurant (for restaurant-admin and location-manager roles)';
+COMMENT ON COLUMN users.role IS 'User role: super-admin, store-brand-admin, or location-manager';
+COMMENT ON COLUMN users.store_brand_id IS 'Associated store brand (for store-brand-admin and location-manager roles)';
 
 -- ============================================================================
 -- AUTHENTICATION SETUP
@@ -39,6 +39,7 @@ RETURNS BOOLEAN
 SECURITY DEFINER
 SET search_path = public
 LANGUAGE SQL
+STABLE
 AS $$
   SELECT EXISTS (
     SELECT 1 FROM users
@@ -47,24 +48,25 @@ AS $$
   );
 $$;
 
-GRANT EXECUTE ON FUNCTION is_super_admin() TO authenticated, service_role;
+GRANT EXECUTE ON FUNCTION is_super_admin() TO authenticated, service_role, anon;
 
 COMMENT ON FUNCTION is_super_admin() IS 'Check if current user is a super admin (bypasses RLS to avoid recursion)';
 
--- Helper function to get current user's restaurant_id
+-- Helper function to get current user's store_brand_id
 -- Uses SECURITY DEFINER to bypass RLS
-CREATE OR REPLACE FUNCTION current_user_restaurant_id()
+CREATE OR REPLACE FUNCTION current_user_store_brand_id()
 RETURNS UUID
 SECURITY DEFINER
 SET search_path = public
 LANGUAGE SQL
+STABLE
 AS $$
-  SELECT restaurant_id FROM users WHERE id = auth.uid();
+  SELECT store_brand_id FROM users WHERE id = auth.uid();
 $$;
 
-GRANT EXECUTE ON FUNCTION current_user_restaurant_id() TO authenticated, service_role;
+GRANT EXECUTE ON FUNCTION current_user_store_brand_id() TO authenticated, service_role, anon;
 
-COMMENT ON FUNCTION current_user_restaurant_id() IS 'Get current user restaurant_id (bypasses RLS)';
+COMMENT ON FUNCTION current_user_store_brand_id() IS 'Get current user store_brand_id (bypasses RLS)';
 
 -- Helper function to get current user's role
 CREATE OR REPLACE FUNCTION get_user_role()
@@ -72,11 +74,12 @@ RETURNS TEXT
 SECURITY DEFINER
 SET search_path = public
 LANGUAGE SQL
+STABLE
 AS $$
   SELECT role FROM users WHERE id = auth.uid();
 $$;
 
-GRANT EXECUTE ON FUNCTION get_user_role() TO authenticated, service_role;
+GRANT EXECUTE ON FUNCTION get_user_role() TO authenticated, service_role, anon;
 
 COMMENT ON FUNCTION get_user_role() IS 'Get current user role (bypasses RLS to avoid recursion)';
 
@@ -93,7 +96,7 @@ BEGIN
     NEW.id,
     NEW.email,
     COALESCE(NEW.raw_user_meta_data->>'name', split_part(NEW.email, '@', 1)),
-    'restaurant-admin'
+    'store-brand-admin'
   )
   ON CONFLICT (id) DO NOTHING;
   

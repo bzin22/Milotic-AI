@@ -13,7 +13,7 @@ CREATE TABLE devices (
   leader_side_name TEXT DEFAULT 'Leader Display',
   follower_side_name TEXT DEFAULT 'Follower Display',
   location_id UUID REFERENCES locations(id) ON DELETE SET NULL,
-  restaurant_id UUID REFERENCES restaurants(id) ON DELETE SET NULL,
+  store_brand_id UUID REFERENCES store_brands(id) ON DELETE SET NULL,
   is_active BOOLEAN DEFAULT true,
   last_heartbeat TIMESTAMPTZ,
   config JSONB DEFAULT '{}',
@@ -22,7 +22,7 @@ CREATE TABLE devices (
 );
 
 -- Indexes for performance
-CREATE INDEX idx_devices_restaurant ON devices(restaurant_id);
+CREATE INDEX idx_devices_store_brand ON devices(store_brand_id);
 CREATE INDEX idx_devices_location ON devices(location_id);
 CREATE INDEX idx_devices_device_id ON devices(device_id);
 CREATE INDEX idx_devices_active ON devices(is_active) WHERE is_active = true;
@@ -105,12 +105,12 @@ COMMENT ON COLUMN device_ads.undeployed_at IS 'When the ad was removed from the 
 
 ALTER TABLE devices ENABLE ROW LEVEL SECURITY;
 
--- Policy: Users can read devices from their restaurant locations
-CREATE POLICY "Users can read restaurant devices"
+-- Policy: Users can read devices from their store brand locations
+CREATE POLICY "Users can read store brand devices"
   ON devices
   FOR SELECT
   USING (
-    current_user_restaurant_id() = restaurant_id
+    current_user_store_brand_id() = store_brand_id
     OR is_super_admin()
   );
 
@@ -131,34 +131,34 @@ CREATE POLICY "Service role can manage devices"
 -- Device Ads
 ALTER TABLE device_ads ENABLE ROW LEVEL SECURITY;
 
--- Policy: Users can read device ads for their restaurant
-CREATE POLICY "Users can read restaurant device ads"
+-- Policy: Users can read device ads for their store brand
+CREATE POLICY "Users can read store brand device ads"
   ON device_ads
   FOR SELECT
   USING (
     EXISTS (
       SELECT 1 FROM devices
       WHERE devices.id = device_ads.device_id
-      AND (current_user_restaurant_id() = devices.restaurant_id OR is_super_admin())
+      AND (current_user_store_brand_id() = devices.store_brand_id OR is_super_admin())
     )
   );
 
--- Policy: Users can manage device ads for their restaurant
-CREATE POLICY "Users can manage restaurant device ads"
+-- Policy: Users can manage device ads for their store brand
+CREATE POLICY "Users can manage store brand device ads"
   ON device_ads
   FOR ALL
   USING (
     EXISTS (
       SELECT 1 FROM devices
       WHERE devices.id = device_ads.device_id
-      AND (current_user_restaurant_id() = devices.restaurant_id OR is_super_admin())
+      AND (current_user_store_brand_id() = devices.store_brand_id OR is_super_admin())
     )
   )
   WITH CHECK (
     EXISTS (
       SELECT 1 FROM devices
       WHERE devices.id = device_ads.device_id
-      AND (current_user_restaurant_id() = devices.restaurant_id OR is_super_admin())
+      AND (current_user_store_brand_id() = devices.store_brand_id OR is_super_admin())
     )
   );
 

@@ -6,7 +6,7 @@ Clean, consolidated migrations for the Reframe platform.
 
 1. **20251115120000_init.sql** - Core functions
 2. **20251115120100_users_and_auth.sql** - Users + Auth setup (🔒 Contains auth fixes)
-3. **20251115120200_restaurants.sql** - Restaurants
+3. **20251115120200_store_brands.sql** - Store brands + memberships
 4. **20251115120300_locations.sql** - Physical locations
 5. **20251115120400_products.sql** - Products + Assets
 6. **20251115120500_ad_variants.sql** - Ad content
@@ -25,7 +25,7 @@ Clean, consolidated migrations for the Reframe platform.
 
 ### Auth System
 - ✅ Automatic user profile creation on signup
-- ✅ Role-based access (super-admin, restaurant-admin, location-manager)
+- ✅ Role-based access (super-admin, store-brand-admin, location-manager)
 - ✅ No hanging on login/signup
 
 ### Performance
