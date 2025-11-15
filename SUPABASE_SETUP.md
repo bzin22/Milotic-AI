@@ -5,14 +5,14 @@
 The migrations have been created in `supabase/migrations/`. To apply them to your Supabase project:
 
 ### Option A: Using Supabase Dashboard (Recommended)
-1. Go to https://supabase.com/dashboard/project/sbeubicwfxfyginpczfp/editor
+1. Go to https://supabase.com/dashboard/project/wmthxjlofbomzmjcwhan/editor
 2. Open the SQL Editor
-3. Copy and paste each migration file in order (006 through 013)
+3. Copy and paste each migration file in order (006 through 014)
 4. Execute each migration
 
 ### Option B: Using Supabase CLI
 1. Log in to Supabase CLI: `supabase login`
-2. Link your project: `supabase link --project-ref sbeubicwfxfyginpczfp`
+2. Link your project: `supabase link --project-ref wmthxjlofbomzmjcwhan`
 3. Push migrations: `supabase db push`
 
 ## Step 2: Set Up Environment Variables
@@ -20,16 +20,16 @@ The migrations have been created in `supabase/migrations/`. To apply them to you
 Create a `.env.local` file in the project root with:
 
 ```
-VITE_SUPABASE_URL=https://sbeubicwfxfyginpczfp.supabase.co
+VITE_SUPABASE_URL=https://wmthxjlofbomzmjcwhan.supabase.co
 VITE_SUPABASE_ANON_KEY=your_anon_key_here
 VITE_SUPABASE_SERVICE_ROLE_KEY=your_service_role_key_here
 ```
 
-Get your keys from: https://supabase.com/dashboard/project/sbeubicwfxfyginpczfp/settings/api
+Get your keys from: https://supabase.com/dashboard/project/wmthxjlofbomzmjcwhan/settings/api
 
 ## Step 3: Create Storage Bucket
 
-1. Go to https://supabase.com/dashboard/project/sbeubicwfxfyginpczfp/storage/buckets
+1. Go to https://supabase.com/dashboard/project/wmthxjlofbomzmjcwhan/storage/buckets
 2. Create a new bucket named `product-assets`
 3. Make it public
 4. Add policies for public read access
@@ -56,6 +56,7 @@ npm run seed:supabase
 - **011_ad_variants.sql** - Ad content with triggers
 - **012_nearby_events.sql** - Events affecting foot traffic
 - **013_location_deployments.sql** - Ad deployment tracking
+- **014_waitlist.sql** - Waitlist signups
 
 ## Database Schema
 

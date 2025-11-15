@@ -7,513 +7,644 @@ export type Json =
   | Json[]
 
 export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "13.0.5"
+  }
   public: {
     Tables: {
       ad_variants: {
         Row: {
-          id: string
-          restaurant_id: string
-          product_id: string
-          headline: string
-          body_text: string
-          cta: string
-          image_url: string
-          image_description: string
           background_color: string
-          font_color: string
+          body_text: string
           cover_asset_id: string | null
-          triggers: Json
+          created_at: string | null
+          cta: string
+          font_color: string
+          headline: string
+          id: string
+          image_description: string
+          image_url: string
+          performance: Json | null
+          priority: number | null
+          product_id: string
           rationale: string
-          status: 'draft' | 'published' | 'live' | 'scheduled' | 'archived'
-          performance: Json
-          priority: number
+          restaurant_id: string
           scheduled_for: string | null
-          created_at: string
-          updated_at: string
+          status: string
+          triggers: Json | null
+          updated_at: string | null
         }
         Insert: {
-          id?: string
-          restaurant_id: string
-          product_id: string
-          headline: string
-          body_text: string
-          cta: string
-          image_url: string
-          image_description: string
           background_color: string
-          font_color: string
+          body_text: string
           cover_asset_id?: string | null
-          triggers?: Json
+          created_at?: string | null
+          cta: string
+          font_color: string
+          headline: string
+          id?: string
+          image_description: string
+          image_url: string
+          performance?: Json | null
+          priority?: number | null
+          product_id: string
           rationale: string
-          status: 'draft' | 'published' | 'live' | 'scheduled' | 'archived'
-          performance?: Json
-          priority?: number
+          restaurant_id: string
           scheduled_for?: string | null
-          created_at?: string
-          updated_at?: string
+          status: string
+          triggers?: Json | null
+          updated_at?: string | null
         }
         Update: {
-          id?: string
-          restaurant_id?: string
-          product_id?: string
-          headline?: string
-          body_text?: string
-          cta?: string
-          image_url?: string
-          image_description?: string
           background_color?: string
-          font_color?: string
+          body_text?: string
           cover_asset_id?: string | null
-          triggers?: Json
+          created_at?: string | null
+          cta?: string
+          font_color?: string
+          headline?: string
+          id?: string
+          image_description?: string
+          image_url?: string
+          performance?: Json | null
+          priority?: number | null
+          product_id?: string
           rationale?: string
-          status?: 'draft' | 'published' | 'live' | 'scheduled' | 'archived'
-          performance?: Json
-          priority?: number
+          restaurant_id?: string
           scheduled_for?: string | null
-          created_at?: string
-          updated_at?: string
+          status?: string
+          triggers?: Json | null
+          updated_at?: string | null
         }
+        Relationships: [
+          {
+            foreignKeyName: "ad_variants_cover_asset_id_fkey"
+            columns: ["cover_asset_id"]
+            isOneToOne: false
+            referencedRelation: "product_assets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ad_variants_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ad_variants_restaurant_id_fkey"
+            columns: ["restaurant_id"]
+            isOneToOne: false
+            referencedRelation: "restaurants"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       device_ads: {
         Row: {
-          id: string
-          device_id: string
           ad_variant_id: string
-          face: 'leader' | 'follower'
-          is_current: boolean
-          deployed_at: string
+          created_at: string | null
+          deployed_at: string | null
+          device_id: string
+          face: string | null
+          id: string
+          is_current: boolean | null
           undeployed_at: string | null
-          created_at: string
         }
         Insert: {
-          id?: string
-          device_id: string
           ad_variant_id: string
-          face?: 'leader' | 'follower'
-          is_current?: boolean
-          deployed_at?: string
+          created_at?: string | null
+          deployed_at?: string | null
+          device_id: string
+          face?: string | null
+          id?: string
+          is_current?: boolean | null
           undeployed_at?: string | null
-          created_at?: string
         }
         Update: {
-          id?: string
-          device_id?: string
           ad_variant_id?: string
-          face?: 'leader' | 'follower'
-          is_current?: boolean
-          deployed_at?: string
+          created_at?: string | null
+          deployed_at?: string | null
+          device_id?: string
+          face?: string | null
+          id?: string
+          is_current?: boolean | null
           undeployed_at?: string | null
-          created_at?: string
         }
+        Relationships: [
+          {
+            foreignKeyName: "device_ads_device_id_fkey"
+            columns: ["device_id"]
+            isOneToOne: false
+            referencedRelation: "device_stats"
+            referencedColumns: ["device_id"]
+          },
+          {
+            foreignKeyName: "device_ads_device_id_fkey"
+            columns: ["device_id"]
+            isOneToOne: false
+            referencedRelation: "devices"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       devices: {
         Row: {
-          id: string
-          device_id: string
-          name: string
+          config: Json | null
+          created_at: string | null
           description: string | null
-          leader_side_name: string
-          follower_side_name: string
-          location_id: string | null
-          restaurant_id: string | null
-          is_active: boolean
+          device_id: string
+          follower_side_name: string | null
+          id: string
+          is_active: boolean | null
           last_heartbeat: string | null
-          config: Json
-          created_at: string
-          updated_at: string
+          leader_side_name: string | null
+          location_id: string | null
+          name: string
+          restaurant_id: string | null
+          updated_at: string | null
         }
         Insert: {
-          id?: string
-          device_id: string
-          name: string
+          config?: Json | null
+          created_at?: string | null
           description?: string | null
-          leader_side_name?: string
-          follower_side_name?: string
-          location_id?: string | null
-          restaurant_id?: string | null
-          is_active?: boolean
+          device_id: string
+          follower_side_name?: string | null
+          id?: string
+          is_active?: boolean | null
           last_heartbeat?: string | null
-          config?: Json
-          created_at?: string
-          updated_at?: string
+          leader_side_name?: string | null
+          location_id?: string | null
+          name: string
+          restaurant_id?: string | null
+          updated_at?: string | null
         }
         Update: {
-          id?: string
-          device_id?: string
-          name?: string
+          config?: Json | null
+          created_at?: string | null
           description?: string | null
-          leader_side_name?: string
-          follower_side_name?: string
-          location_id?: string | null
-          restaurant_id?: string | null
-          is_active?: boolean
+          device_id?: string
+          follower_side_name?: string | null
+          id?: string
+          is_active?: boolean | null
           last_heartbeat?: string | null
-          config?: Json
-          created_at?: string
-          updated_at?: string
+          leader_side_name?: string | null
+          location_id?: string | null
+          name?: string
+          restaurant_id?: string | null
+          updated_at?: string | null
         }
+        Relationships: [
+          {
+            foreignKeyName: "devices_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       engagement_events: {
         Row: {
-          id: string
-          device_id: string
           ad_variant_id: string | null
-          event_type: 'impression_start' | 'impression_end' | 'gaze_event' | 'heartbeat'
-          person_count: number
-          looking_count: number
+          created_at: string | null
+          device_id: string
           duration_ms: number | null
-          session_id: string | null
-          metadata: Json
+          event_type: string
+          id: string
+          looking_count: number | null
+          metadata: Json | null
+          person_count: number | null
           recorded_at: string
-          created_at: string
+          session_id: string | null
         }
         Insert: {
-          id?: string
-          device_id: string
           ad_variant_id?: string | null
-          event_type: 'impression_start' | 'impression_end' | 'gaze_event' | 'heartbeat'
-          person_count?: number
-          looking_count?: number
+          created_at?: string | null
+          device_id: string
           duration_ms?: number | null
-          session_id?: string | null
-          metadata?: Json
+          event_type: string
+          id?: string
+          looking_count?: number | null
+          metadata?: Json | null
+          person_count?: number | null
           recorded_at: string
-          created_at?: string
+          session_id?: string | null
         }
         Update: {
-          id?: string
-          device_id?: string
           ad_variant_id?: string | null
-          event_type?: 'impression_start' | 'impression_end' | 'gaze_event' | 'heartbeat'
-          person_count?: number
-          looking_count?: number
+          created_at?: string | null
+          device_id?: string
           duration_ms?: number | null
-          session_id?: string | null
-          metadata?: Json
+          event_type?: string
+          id?: string
+          looking_count?: number | null
+          metadata?: Json | null
+          person_count?: number | null
           recorded_at?: string
-          created_at?: string
+          session_id?: string | null
         }
+        Relationships: [
+          {
+            foreignKeyName: "engagement_events_device_id_fkey"
+            columns: ["device_id"]
+            isOneToOne: false
+            referencedRelation: "device_stats"
+            referencedColumns: ["device_id"]
+          },
+          {
+            foreignKeyName: "engagement_events_device_id_fkey"
+            columns: ["device_id"]
+            isOneToOne: false
+            referencedRelation: "devices"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       location_deployments: {
         Row: {
-          id: string
-          location_id: string
           ad_variant_id: string
-          deployed_at: string
+          created_at: string | null
+          deployed_at: string | null
+          id: string
+          is_active: boolean | null
+          location_id: string
+          performance: Json | null
           undeployed_at: string | null
-          is_active: boolean
-          performance: Json
-          created_at: string
-          updated_at: string
+          updated_at: string | null
         }
         Insert: {
-          id?: string
-          location_id: string
           ad_variant_id: string
-          deployed_at?: string
+          created_at?: string | null
+          deployed_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          location_id: string
+          performance?: Json | null
           undeployed_at?: string | null
-          is_active?: boolean
-          performance?: Json
-          created_at?: string
-          updated_at?: string
+          updated_at?: string | null
         }
         Update: {
-          id?: string
-          location_id?: string
           ad_variant_id?: string
-          deployed_at?: string
+          created_at?: string | null
+          deployed_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          location_id?: string
+          performance?: Json | null
           undeployed_at?: string | null
-          is_active?: boolean
-          performance?: Json
-          created_at?: string
-          updated_at?: string
+          updated_at?: string | null
         }
+        Relationships: [
+          {
+            foreignKeyName: "location_deployments_ad_variant_id_fkey"
+            columns: ["ad_variant_id"]
+            isOneToOne: false
+            referencedRelation: "ad_variants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "location_deployments_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       locations: {
         Row: {
-          id: string
-          restaurant_id: string
-          name: string
           address: string
+          created_at: string | null
+          display_id: string
+          id: string
+          is_active: boolean | null
           latitude: number
           longitude: number
-          display_id: string
-          is_active: boolean
-          created_at: string
-          updated_at: string
+          name: string
+          restaurant_id: string
+          updated_at: string | null
         }
         Insert: {
-          id?: string
-          restaurant_id: string
-          name: string
           address: string
+          created_at?: string | null
+          display_id: string
+          id?: string
+          is_active?: boolean | null
           latitude: number
           longitude: number
-          display_id: string
-          is_active?: boolean
-          created_at?: string
-          updated_at?: string
+          name: string
+          restaurant_id: string
+          updated_at?: string | null
         }
         Update: {
-          id?: string
-          restaurant_id?: string
-          name?: string
           address?: string
+          created_at?: string | null
+          display_id?: string
+          id?: string
+          is_active?: boolean | null
           latitude?: number
           longitude?: number
-          display_id?: string
-          is_active?: boolean
-          created_at?: string
-          updated_at?: string
+          name?: string
+          restaurant_id?: string
+          updated_at?: string | null
         }
+        Relationships: [
+          {
+            foreignKeyName: "locations_restaurant_id_fkey"
+            columns: ["restaurant_id"]
+            isOneToOne: false
+            referencedRelation: "restaurants"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       nearby_events: {
         Row: {
-          id: string
-          title: string
+          created_at: string | null
           description: string | null
-          event_type: 'market-day' | 'concert' | 'sports-game' | 'festival' | 'holiday' | 'rush-hour' | 'community' | 'conference' | 'cultural'
-          venue: string
-          starts_at: string
+          distance_miles: number | null
           ends_at: string | null
+          event_type: string
+          id: string
           latitude: number
           longitude: number
-          distance_miles: number | null
-          source: 'manual' | 'ticketmaster' | 'eventbrite' | 'other'
-          created_at: string
-          updated_at: string
+          source: string | null
+          starts_at: string
+          title: string
+          updated_at: string | null
+          venue: string
         }
         Insert: {
-          id?: string
-          title: string
+          created_at?: string | null
           description?: string | null
-          event_type: 'market-day' | 'concert' | 'sports-game' | 'festival' | 'holiday' | 'rush-hour' | 'community' | 'conference' | 'cultural'
-          venue: string
-          starts_at: string
+          distance_miles?: number | null
           ends_at?: string | null
+          event_type: string
+          id?: string
           latitude: number
           longitude: number
-          distance_miles?: number | null
-          source?: 'manual' | 'ticketmaster' | 'eventbrite' | 'other'
-          created_at?: string
-          updated_at?: string
+          source?: string | null
+          starts_at: string
+          title: string
+          updated_at?: string | null
+          venue: string
         }
         Update: {
-          id?: string
-          title?: string
+          created_at?: string | null
           description?: string | null
-          event_type?: 'market-day' | 'concert' | 'sports-game' | 'festival' | 'holiday' | 'rush-hour' | 'community' | 'conference' | 'cultural'
-          venue?: string
-          starts_at?: string
+          distance_miles?: number | null
           ends_at?: string | null
+          event_type?: string
+          id?: string
           latitude?: number
           longitude?: number
-          distance_miles?: number | null
-          source?: 'manual' | 'ticketmaster' | 'eventbrite' | 'other'
-          created_at?: string
-          updated_at?: string
+          source?: string | null
+          starts_at?: string
+          title?: string
+          updated_at?: string | null
+          venue?: string
         }
+        Relationships: []
       }
       product_assets: {
         Row: {
+          aspect_ratio: string | null
+          created_at: string | null
+          focal_point_x: number | null
+          focal_point_y: number | null
           id: string
+          is_primary: boolean | null
+          kind: string
           product_id: string
-          kind: 'hero' | 'lifestyle' | 'ingredient' | 'packaging' | 'logo'
-          url: string
           thumbnail_url: string | null
-          aspect_ratio: string
-          focal_point_x: number
-          focal_point_y: number
-          is_primary: boolean
-          created_at: string
-          updated_at: string
+          updated_at: string | null
+          url: string
         }
         Insert: {
+          aspect_ratio?: string | null
+          created_at?: string | null
+          focal_point_x?: number | null
+          focal_point_y?: number | null
           id?: string
+          is_primary?: boolean | null
+          kind: string
           product_id: string
-          kind: 'hero' | 'lifestyle' | 'ingredient' | 'packaging' | 'logo'
-          url: string
           thumbnail_url?: string | null
-          aspect_ratio?: string
-          focal_point_x?: number
-          focal_point_y?: number
-          is_primary?: boolean
-          created_at?: string
-          updated_at?: string
+          updated_at?: string | null
+          url: string
         }
         Update: {
+          aspect_ratio?: string | null
+          created_at?: string | null
+          focal_point_x?: number | null
+          focal_point_y?: number | null
           id?: string
+          is_primary?: boolean | null
+          kind?: string
           product_id?: string
-          kind?: 'hero' | 'lifestyle' | 'ingredient' | 'packaging' | 'logo'
-          url?: string
           thumbnail_url?: string | null
-          aspect_ratio?: string
-          focal_point_x?: number
-          focal_point_y?: number
-          is_primary?: boolean
-          created_at?: string
-          updated_at?: string
+          updated_at?: string | null
+          url?: string
         }
+        Relationships: [
+          {
+            foreignKeyName: "product_assets_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       products: {
         Row: {
-          id: string
-          restaurant_id: string
-          name: string
-          description: string
-          price: number
-          in_stock: boolean
           category: string | null
+          created_at: string | null
+          description: string
+          id: string
+          in_stock: boolean | null
+          name: string
+          price: number
+          restaurant_id: string
           tags: string[] | null
-          created_at: string
-          updated_at: string
+          updated_at: string | null
         }
         Insert: {
-          id?: string
-          restaurant_id: string
-          name: string
-          description: string
-          price: number
-          in_stock?: boolean
           category?: string | null
+          created_at?: string | null
+          description: string
+          id?: string
+          in_stock?: boolean | null
+          name: string
+          price: number
+          restaurant_id: string
           tags?: string[] | null
-          created_at?: string
-          updated_at?: string
+          updated_at?: string | null
         }
         Update: {
-          id?: string
-          restaurant_id?: string
-          name?: string
-          description?: string
-          price?: number
-          in_stock?: boolean
           category?: string | null
+          created_at?: string | null
+          description?: string
+          id?: string
+          in_stock?: boolean | null
+          name?: string
+          price?: number
+          restaurant_id?: string
           tags?: string[] | null
-          created_at?: string
-          updated_at?: string
+          updated_at?: string | null
         }
+        Relationships: [
+          {
+            foreignKeyName: "products_restaurant_id_fkey"
+            columns: ["restaurant_id"]
+            isOneToOne: false
+            referencedRelation: "restaurants"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       restaurants: {
         Row: {
-          id: string
-          name: string
           brand_name: string
+          created_at: string | null
+          id: string
+          is_active: boolean | null
           logo_url: string | null
+          name: string
           owner_id: string | null
-          is_active: boolean
-          settings: Json
-          created_at: string
-          updated_at: string
+          settings: Json | null
+          updated_at: string | null
         }
         Insert: {
-          id?: string
-          name: string
           brand_name: string
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
           logo_url?: string | null
+          name: string
           owner_id?: string | null
-          is_active?: boolean
-          settings?: Json
-          created_at?: string
-          updated_at?: string
+          settings?: Json | null
+          updated_at?: string | null
         }
         Update: {
-          id?: string
-          name?: string
           brand_name?: string
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
           logo_url?: string | null
+          name?: string
           owner_id?: string | null
-          is_active?: boolean
-          settings?: Json
-          created_at?: string
-          updated_at?: string
+          settings?: Json | null
+          updated_at?: string | null
         }
+        Relationships: [
+          {
+            foreignKeyName: "restaurants_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       users: {
         Row: {
-          id: string
+          created_at: string | null
           email: string
+          id: string
           name: string
-          role: 'super-admin' | 'restaurant-owner' | 'staff'
           restaurant_id: string | null
-          created_at: string
-          updated_at: string
+          role: string
+          updated_at: string | null
         }
         Insert: {
-          id?: string
+          created_at?: string | null
           email: string
+          id?: string
           name: string
-          role: 'super-admin' | 'restaurant-owner' | 'staff'
           restaurant_id?: string | null
-          created_at?: string
-          updated_at?: string
+          role: string
+          updated_at?: string | null
         }
         Update: {
-          id?: string
+          created_at?: string | null
           email?: string
+          id?: string
           name?: string
-          role?: 'super-admin' | 'restaurant-owner' | 'staff'
           restaurant_id?: string | null
-          created_at?: string
-          updated_at?: string
+          role?: string
+          updated_at?: string | null
         }
+        Relationships: [
+          {
+            foreignKeyName: "fk_users_restaurant"
+            columns: ["restaurant_id"]
+            isOneToOne: false
+            referencedRelation: "restaurants"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       waitlist: {
         Row: {
           company: string | null
-          created_at: string
+          created_at: string | null
           email: string
           id: string
           name: string | null
         }
         Insert: {
           company?: string | null
-          created_at?: string
+          created_at?: string | null
           email: string
           id?: string
           name?: string | null
         }
         Update: {
           company?: string | null
-          created_at?: string
+          created_at?: string | null
           email?: string
           id?: string
           name?: string | null
         }
+        Relationships: []
       }
     }
     Views: {
       ad_stats: {
         Row: {
           ad_variant_id: string | null
-          impressions: number | null
           avg_duration_ms: number | null
-          total_persons: number | null
-          total_looking: number | null
           engagement_rate: number | null
-          last_event_at: string | null
           first_event_at: string | null
+          impressions: number | null
+          last_event_at: string | null
+          total_looking: number | null
+          total_persons: number | null
           unique_devices: number | null
           unique_sessions: number | null
         }
+        Relationships: []
       }
       device_stats: {
         Row: {
-          device_id: string | null
-          device_code: string | null
-          device_name: string | null
-          today_impressions: number | null
-          current_viewers: number | null
           avg_engagement_rate: number | null
+          current_viewers: number | null
+          device_code: string | null
+          device_id: string | null
+          device_name: string | null
           last_event_at: string | null
           last_heartbeat: string | null
+          today_impressions: number | null
         }
+        Relationships: []
       }
     }
     Functions: {
-      refresh_ad_stats: {
-        Args: Record<PropertyKey, never>
-        Returns: undefined
-      }
+      refresh_ad_stats: { Args: never; Returns: undefined }
     }
     Enums: {
       [_ in never]: never
@@ -524,27 +655,33 @@ export type Database = {
   }
 }
 
-type PublicSchema = Database[keyof Database]
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
 
 export type Tables<
-  PublicTableNameOrOptions extends
-    | keyof (PublicSchema['Tables'] & PublicSchema['Views'])
-    | { schema: keyof Database },
-  TableName extends PublicTableNameOrOptions extends { schema: keyof Database }
-    ? keyof (Database[PublicTableNameOrOptions['schema']]['Tables'] &
-        Database[PublicTableNameOrOptions['schema']]['Views'])
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
     : never = never,
-> = PublicTableNameOrOptions extends { schema: keyof Database }
-  ? (Database[PublicTableNameOrOptions['schema']]['Tables'] &
-      Database[PublicTableNameOrOptions['schema']]['Views'])[TableName] extends {
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
       Row: infer R
     }
     ? R
     : never
-  : PublicTableNameOrOptions extends keyof (PublicSchema['Tables'] &
-        PublicSchema['Views'])
-    ? (PublicSchema['Tables'] &
-        PublicSchema['Views'])[PublicTableNameOrOptions] extends {
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
         Row: infer R
       }
       ? R
@@ -552,20 +689,24 @@ export type Tables<
     : never
 
 export type TablesInsert<
-  PublicTableNameOrOptions extends
-    | keyof PublicSchema['Tables']
-    | { schema: keyof Database },
-  TableName extends PublicTableNameOrOptions extends { schema: keyof Database }
-    ? keyof Database[PublicTableNameOrOptions['schema']]['Tables']
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never = never,
-> = PublicTableNameOrOptions extends { schema: keyof Database }
-  ? Database[PublicTableNameOrOptions['schema']]['Tables'][TableName] extends {
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Insert: infer I
     }
     ? I
     : never
-  : PublicTableNameOrOptions extends keyof PublicSchema['Tables']
-    ? PublicSchema['Tables'][PublicTableNameOrOptions] extends {
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
         Insert: infer I
       }
       ? I
@@ -573,20 +714,24 @@ export type TablesInsert<
     : never
 
 export type TablesUpdate<
-  PublicTableNameOrOptions extends
-    | keyof PublicSchema['Tables']
-    | { schema: keyof Database },
-  TableName extends PublicTableNameOrOptions extends { schema: keyof Database }
-    ? keyof Database[PublicTableNameOrOptions['schema']]['Tables']
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never = never,
-> = PublicTableNameOrOptions extends { schema: keyof Database }
-  ? Database[PublicTableNameOrOptions['schema']]['Tables'][TableName] extends {
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Update: infer U
     }
     ? U
     : never
-  : PublicTableNameOrOptions extends keyof PublicSchema['Tables']
-    ? PublicSchema['Tables'][PublicTableNameOrOptions] extends {
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
         Update: infer U
       }
       ? U
@@ -594,14 +739,41 @@ export type TablesUpdate<
     : never
 
 export type Enums<
-  PublicEnumNameOrOptions extends
-    | keyof PublicSchema['Enums']
-    | { schema: keyof Database },
-  EnumName extends PublicEnumNameOrOptions extends { schema: keyof Database }
-    ? keyof Database[PublicEnumNameOrOptions['schema']]['Enums']
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
     : never = never,
-> = PublicEnumNameOrOptions extends { schema: keyof Database }
-  ? Database[PublicEnumNameOrOptions['schema']]['Enums'][EnumName]
-  : PublicEnumNameOrOptions extends keyof PublicSchema['Enums']
-    ? PublicSchema['Enums'][PublicEnumNameOrOptions]
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
     : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never
+
+export const Constants = {
+  public: {
+    Enums: {},
+  },
+} as const

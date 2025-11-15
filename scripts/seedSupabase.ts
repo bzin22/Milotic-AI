@@ -18,6 +18,8 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
+import { config } from 'dotenv';
+import { randomUUID } from 'crypto';
 import * as bluebottleData from '../src/utils/mockLocationData.js';
 import * as springboneData from '../src/utils/springboneMockData.js';
 import { normalizeMockDataSet } from '../src/utils/mockDataNormalizer.js';
@@ -25,6 +27,9 @@ import type { DashboardDataSet } from '../src/types/dashboard.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
+
+// Load environment variables from .env.local
+config({ path: path.join(__dirname, '..', '.env.local') });
 
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL;
 const SUPABASE_SERVICE_ROLE_KEY = process.env.VITE_SUPABASE_SERVICE_ROLE_KEY;
@@ -94,11 +99,10 @@ async function seedDataSet(dataSet: DashboardDataSet, themeLabel: string): Promi
   const { data: userData, error: userError } = await supabase
     .from('users')
     .insert({
-      id: dataSet.user.id,
       email: dataSet.user.email,
       name: dataSet.user.name,
       role: dataSet.user.role,
-      restaurant_id: dataSet.user.restaurantId || null,
+      restaurant_id: null, // Will update after restaurant is created
     })
     .select()
     .single();
@@ -113,11 +117,10 @@ async function seedDataSet(dataSet: DashboardDataSet, themeLabel: string): Promi
   const { data: restaurantData, error: restaurantError } = await supabase
     .from('restaurants')
     .insert({
-      id: dataSet.restaurant.id,
       name: dataSet.restaurant.name,
       brand_name: dataSet.restaurant.brandName,
       logo_url: updateImageUrl(dataSet.restaurant.logoUrl),
-      owner_id: dataSet.restaurant.ownerId,
+      owner_id: userData.id,
       is_active: dataSet.restaurant.isActive,
       settings: dataSet.restaurant.settings || {},
     })
@@ -130,48 +133,55 @@ async function seedDataSet(dataSet: DashboardDataSet, themeLabel: string): Promi
   }
   console.log(`✅ Restaurant created: ${restaurantData.brand_name}`);
 
+  // Update user with restaurant_id
+  await supabase
+    .from('users')
+    .update({ restaurant_id: restaurantData.id })
+    .eq('id', userData.id);
+
   console.log(`  → Inserting ${dataSet.locations.length} locations...`);
+  const locationIdMap = new Map<string, string>();
   for (const location of dataSet.locations) {
-    const { error: locationError } = await supabase.from('locations').insert({
-      id: location.id,
-      restaurant_id: location.restaurantId,
+    const { data: locationData, error: locationError } = await supabase.from('locations').insert({
+      restaurant_id: restaurantData.id,
       name: location.name,
       address: location.address,
       latitude: location.coordinates.lat,
       longitude: location.coordinates.lng,
       display_id: location.displayId,
       is_active: location.isActive,
-    });
+    }).select('id').single();
 
     if (locationError) {
       console.error(`❌ Error inserting location ${location.name}:`, locationError);
       throw locationError;
     }
+    locationIdMap.set(location.id, locationData.id);
   }
   console.log(`✅ Locations created`);
 
   console.log(`  → Inserting ${dataSet.products.length} products...`);
+  const productIdMap = new Map<string, string>();
   for (const product of dataSet.products) {
-    const { error: productError } = await supabase.from('products').insert({
-      id: product.id,
-      restaurant_id: product.restaurantId,
+    const { data: productData, error: productError } = await supabase.from('products').insert({
+      restaurant_id: restaurantData.id,
       name: product.name,
       description: product.description,
       price: product.price,
       in_stock: product.inStock,
       category: product.category || null,
       tags: product.tags || null,
-    });
+    }).select('id').single();
 
     if (productError) {
       console.error(`❌ Error inserting product ${product.name}:`, productError);
       throw productError;
     }
+    productIdMap.set(product.id, productData.id);
 
     for (const asset of product.assets) {
       const { error: assetError } = await supabase.from('product_assets').insert({
-        id: asset.id,
-        product_id: asset.productId,
+        product_id: productData.id,
         kind: asset.kind,
         url: updateImageUrl(asset.url),
         thumbnail_url: asset.thumbnailUrl ? updateImageUrl(asset.thumbnailUrl) : null,
@@ -192,7 +202,6 @@ async function seedDataSet(dataSet: DashboardDataSet, themeLabel: string): Promi
   console.log(`  → Inserting ${dataSet.nearbyEvents.length} nearby events...`);
   for (const event of dataSet.nearbyEvents) {
     const { error: eventError } = await supabase.from('nearby_events').insert({
-      id: event.id,
       title: event.title,
       description: event.description || null,
       event_type: event.type,
@@ -213,11 +222,11 @@ async function seedDataSet(dataSet: DashboardDataSet, themeLabel: string): Promi
   console.log(`✅ Nearby events created`);
 
   console.log(`  → Inserting ${dataSet.adVariants.length} ad variants...`);
+  const variantIdMap = new Map<string, string>();
   for (const variant of dataSet.adVariants) {
-    const { error: variantError } = await supabase.from('ad_variants').insert({
-      id: variant.id,
-      restaurant_id: variant.restaurantId,
-      product_id: variant.productId,
+    const { data: variantData, error: variantError } = await supabase.from('ad_variants').insert({
+      restaurant_id: restaurantData.id,
+      product_id: productIdMap.get(variant.productId) || null,
       headline: variant.headline,
       body_text: variant.bodyText,
       cta: variant.cta,
@@ -232,21 +241,29 @@ async function seedDataSet(dataSet: DashboardDataSet, themeLabel: string): Promi
       performance: variant.performance,
       priority: variant.priority,
       scheduled_for: variant.scheduledFor?.toISOString() || null,
-    });
+    }).select('id').single();
 
     if (variantError) {
       console.error(`❌ Error inserting ad variant ${variant.headline}:`, variantError);
       throw variantError;
     }
+    variantIdMap.set(variant.id, variantData.id);
   }
   console.log(`✅ Ad variants created`);
 
   console.log(`  → Inserting ${dataSet.locationDeployments.length} location deployments...`);
   for (const deployment of dataSet.locationDeployments) {
+    const mappedLocationId = locationIdMap.get(deployment.locationId);
+    const mappedVariantId = variantIdMap.get(deployment.adVariantId);
+    
+    if (!mappedLocationId || !mappedVariantId) {
+      console.warn(`⚠️  Skipping deployment - missing location or variant mapping`);
+      continue;
+    }
+    
     const { error: deploymentError } = await supabase.from('location_deployments').insert({
-      id: deployment.id,
-      location_id: deployment.locationId,
-      ad_variant_id: deployment.adVariantId,
+      location_id: mappedLocationId,
+      ad_variant_id: mappedVariantId,
       deployed_at: deployment.deployedAt.toISOString(),
       undeployed_at: deployment.undeployedAt?.toISOString() || null,
       is_active: deployment.isActive,

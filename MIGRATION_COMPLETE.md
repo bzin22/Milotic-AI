@@ -65,7 +65,7 @@ This will install `tsx` (TypeScript executor) and ensure all dependencies are up
 Choose one of these methods:
 
 #### Option A: Via Supabase Dashboard (Recommended for first-time setup)
-1. Go to https://supabase.com/dashboard/project/sbeubicwfxfyginpczfp/editor
+1. Go to https://supabase.com/dashboard/project/wmthxjlofbomzmjcwhan/editor
 2. Open the SQL Editor
 3. Copy and paste each migration file in order (006 through 013)
 4. Execute each migration
@@ -73,7 +73,7 @@ Choose one of these methods:
 #### Option B: Via Supabase CLI (If you have access)
 ```bash
 supabase login
-supabase link --project-ref sbeubicwfxfyginpczfp
+supabase link --project-ref wmthxjlofbomzmjcwhan
 supabase db push
 ```
 
@@ -82,18 +82,18 @@ supabase db push
 Create `.env.local` in the project root:
 
 ```bash
-VITE_SUPABASE_URL=https://sbeubicwfxfyginpczfp.supabase.co
+VITE_SUPABASE_URL=https://wmthxjlofbomzmjcwhan.supabase.co
 VITE_SUPABASE_ANON_KEY=your_anon_key_here
 VITE_SUPABASE_SERVICE_ROLE_KEY=your_service_role_key_here
 ```
 
-Get your keys from: https://supabase.com/dashboard/project/sbeubicwfxfyginpczfp/settings/api
+Get your keys from: https://supabase.com/dashboard/project/wmthxjlofbomzmjcwhan/settings/api
 
 ⚠️ **Important**: The service role key has full database access. Keep it secure!
 
 ### 4. Create Storage Bucket
 
-1. Go to https://supabase.com/dashboard/project/sbeubicwfxfyginpczfp/storage/buckets
+1. Go to https://supabase.com/dashboard/project/wmthxjlofbomzmjcwhan/storage/buckets
 2. Click "Create bucket"
 3. Name: `product-assets`
 4. Make it **Public**
@@ -276,7 +276,7 @@ Once the app is running, verify:
 - Check Supabase dashboard to verify data exists
 
 ### TypeScript errors
-- Regenerate types: `npx supabase gen types typescript --project-id sbeubicwfxfyginpczfp > src/integrations/supabase/types.ts`
+- Regenerate types: `npx supabase gen types typescript --project-id wmthxjlofbomzmjcwhan > src/integrations/supabase/types.ts`
 - Restart TypeScript server in your editor
 
 ## 📝 Notes
