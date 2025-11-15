@@ -12,31 +12,6 @@ export type Database = {
   __InternalSupabase: {
     PostgrestVersion: "13.0.5"
   }
-  graphql_public: {
-    Tables: {
-      [_ in never]: never
-    }
-    Views: {
-      [_ in never]: never
-    }
-    Functions: {
-      graphql: {
-        Args: {
-          extensions?: Json
-          operationName?: string
-          query?: string
-          variables?: Json
-        }
-        Returns: Json
-      }
-    }
-    Enums: {
-      [_ in never]: never
-    }
-    CompositeTypes: {
-      [_ in never]: never
-    }
-  }
   public: {
     Tables: {
       ad_variants: {
@@ -160,6 +135,13 @@ export type Database = {
         }
         Relationships: [
           {
+            foreignKeyName: "device_ads_ad_variant_id_fkey"
+            columns: ["ad_variant_id"]
+            isOneToOne: false
+            referencedRelation: "ad_variants"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "device_ads_device_id_fkey"
             columns: ["device_id"]
             isOneToOne: false
@@ -229,6 +211,13 @@ export type Database = {
             referencedRelation: "locations"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "devices_restaurant_id_fkey"
+            columns: ["restaurant_id"]
+            isOneToOne: false
+            referencedRelation: "restaurants"
+            referencedColumns: ["id"]
+          },
         ]
       }
       engagement_events: {
@@ -272,6 +261,13 @@ export type Database = {
           session_id?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "engagement_events_ad_variant_id_fkey"
+            columns: ["ad_variant_id"]
+            isOneToOne: false
+            referencedRelation: "ad_variants"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "engagement_events_device_id_fkey"
             columns: ["device_id"]
@@ -575,6 +571,50 @@ export type Database = {
           },
         ]
       }
+      style_references: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          id: string
+          image_url: string
+          name: string
+          restaurant_id: string
+          tags: string[] | null
+          thumbnail_url: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_url: string
+          name: string
+          restaurant_id: string
+          tags?: string[] | null
+          thumbnail_url?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string
+          name?: string
+          restaurant_id?: string
+          tags?: string[] | null
+          thumbnail_url?: string | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "style_references_restaurant_id_fkey"
+            columns: ["restaurant_id"]
+            isOneToOne: false
+            referencedRelation: "restaurants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       users: {
         Row: {
           created_at: string | null
@@ -588,7 +628,7 @@ export type Database = {
         Insert: {
           created_at?: string | null
           email: string
-          id?: string
+          id: string
           name: string
           restaurant_id?: string | null
           role: string
@@ -637,50 +677,6 @@ export type Database = {
         }
         Relationships: []
       }
-      style_references: {
-        Row: {
-          id: string
-          restaurant_id: string
-          name: string
-          description: string | null
-          image_url: string
-          thumbnail_url: string | null
-          tags: string[]
-          created_at: string
-          updated_at: string | null
-        }
-        Insert: {
-          id?: string
-          restaurant_id: string
-          name: string
-          description?: string | null
-          image_url: string
-          thumbnail_url?: string | null
-          tags?: string[]
-          created_at?: string
-          updated_at?: string | null
-        }
-        Update: {
-          id?: string
-          restaurant_id?: string
-          name?: string
-          description?: string | null
-          image_url?: string
-          thumbnail_url?: string | null
-          tags?: string[]
-          created_at?: string
-          updated_at?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "style_references_restaurant_id_fkey"
-            columns: ["restaurant_id"]
-            isOneToOne: false
-            referencedRelation: "restaurants"
-            referencedColumns: ["id"]
-          }
-        ]
-      }
     }
     Views: {
       ad_stats: {
@@ -696,7 +692,15 @@ export type Database = {
           unique_devices: number | null
           unique_sessions: number | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "engagement_events_ad_variant_id_fkey"
+            columns: ["ad_variant_id"]
+            isOneToOne: false
+            referencedRelation: "ad_variants"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       device_stats: {
         Row: {
@@ -713,6 +717,9 @@ export type Database = {
       }
     }
     Functions: {
+      current_user_restaurant_id: { Args: never; Returns: string }
+      get_user_role: { Args: never; Returns: string }
+      is_super_admin: { Args: never; Returns: boolean }
       refresh_ad_stats: { Args: never; Returns: undefined }
     }
     Enums: {
@@ -842,9 +849,6 @@ export type CompositeTypes<
     : never
 
 export const Constants = {
-  graphql_public: {
-    Enums: {},
-  },
   public: {
     Enums: {},
   },
