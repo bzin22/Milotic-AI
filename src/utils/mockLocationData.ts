@@ -97,6 +97,7 @@ const OWNER_ID = 'user-owner-bluebottle-1';
 const DEFAULT_IMAGE =
   'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80';
 const HERO_IMAGES = rawMenu.store?.hero_images ?? [];
+const BLUE_BOTTLE_LOGO = '/assets/bluebottle/logo-blue-bottle.jpg';
 
 const normalizeText = (value: string) =>
   value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -188,7 +189,7 @@ export const mockRestaurant: Restaurant = {
   id: RESTAURANT_ID,
   name: rawMenu.store?.name ?? 'Blue Bottle Coffee',
   brandName: 'Blue Bottle Coffee',
-  logoUrl: HERO_IMAGES[0] ?? DEFAULT_IMAGE,
+  logoUrl: BLUE_BOTTLE_LOGO,
   ownerId: OWNER_ID,
   isActive: true,
   createdAt: BASE_DATE,

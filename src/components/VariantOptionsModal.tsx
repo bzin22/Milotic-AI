@@ -4,7 +4,7 @@ import { X, Check, Loader2, AlertCircle, Pencil, RotateCw, ArrowLeft } from 'luc
 import { toast } from 'sonner';
 import type { VariantOption } from '../services/openaiService';
 import { generateImageFromDescription } from '../services/geminiService';
-import type { AdVariant, Product } from '../types/dashboard';
+import type { AdVariant, Product, StyleReference } from '../types/dashboard';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
 import { Switch } from './ui/switch';
@@ -24,6 +24,7 @@ const Textarea: React.FC<TextareaProps> = ({ className, ...props }) => (
 interface VariantOptionsModalProps {
   options: VariantOption[];
   product: Product;
+  styleReference?: StyleReference;
   onClose: () => void;
   onBack: () => void;
   onVariantsCreated: (variants: Omit<AdVariant, 'id' | 'createdAt'>[]) => void;
@@ -49,6 +50,7 @@ function buildOverlayGradient(color: string) {
 export function VariantOptionsModal({
   options,
   product,
+  styleReference,
   onClose,
   onBack,
   onVariantsCreated,
@@ -131,8 +133,9 @@ export function VariantOptionsModal({
   const generateImages = async () => {
     setIsGenerating(true);
 
-    // Get reference image URL from product
+    // Get reference image URLs from product and style reference
     const referenceImageUrl = getPrimaryImageUrl(product);
+    const styleReferenceImageUrl = styleReference?.imageUrl;
 
     // Get indices of selected options
     const selectedIndices = optionsState
@@ -156,7 +159,8 @@ export function VariantOptionsModal({
         const imageUrl = await generateImageFromDescription(
           currentValues.imageDescription, 
           '2:3',
-          referenceImageUrl
+          referenceImageUrl,
+          styleReferenceImageUrl
         );
         
         return { index: i, imageUrl, error: null };
@@ -211,15 +215,17 @@ export function VariantOptionsModal({
       prev.map((opt, idx) => (idx === index ? { ...opt, generating: true, error: undefined } : opt))
     );
 
-    // Get reference image URL from product
+    // Get reference image URLs from product and style reference
     const referenceImageUrl = getPrimaryImageUrl(product);
+    const styleReferenceImageUrl = styleReference?.imageUrl;
 
     try {
       const currentValues = getCurrentValues(optionsState[index]);
       const imageUrl = await generateImageFromDescription(
         currentValues.imageDescription, 
         '2:3',
-        referenceImageUrl
+        referenceImageUrl,
+        styleReferenceImageUrl
       );
       
       setOptionsState(prev =>

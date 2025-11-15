@@ -1,16 +1,31 @@
-import { useState } from 'react';
-import { useAtom } from 'jotai';
+import { useState, useEffect } from 'react';
+import { useAtom, useAtomValue } from 'jotai';
 import { DashboardLayout } from '../components/DashboardLayout';
-import { geminiApiKeyAtom, openaiApiKeyAtom, mapboxApiKeyAtom, developerModeAtom } from '../store/atoms';
-import { Eye, EyeOff, Key, Check, X, Code } from 'lucide-react';
+import { geminiApiKeyAtom, openaiApiKeyAtom, mapboxApiKeyAtom, developerModeAtom, currentRestaurantAtom } from '../store/atoms';
+import { Eye, EyeOff, Key, Check, X, Code, Palette } from 'lucide-react';
 import { toast } from 'sonner';
 import { Switch } from '../components/ui/switch';
+import { updateRestaurantSettings } from '../services/supabase/restaurantService';
+
+const AVAILABLE_FONTS = [
+  'Inter',
+  'Playfair Display',
+  'Montserrat',
+  'Roboto',
+  'Open Sans',
+  'Lora',
+  'Poppins',
+  'Merriweather',
+  'Raleway',
+  'Georgia',
+];
 
 export function Settings() {
   const [geminiKey, setGeminiKey] = useAtom(geminiApiKeyAtom);
   const [openaiKey, setOpenaiKey] = useAtom(openaiApiKeyAtom);
   const [mapboxKey, setMapboxKey] = useAtom(mapboxApiKeyAtom);
   const [developerMode, setDeveloperMode] = useAtom(developerModeAtom);
+  const currentRestaurant = useAtomValue(currentRestaurantAtom);
 
   const [showGemini, setShowGemini] = useState(false);
   const [showOpenai, setShowOpenai] = useState(false);
@@ -19,6 +34,21 @@ export function Settings() {
   const [tempGemini, setTempGemini] = useState(geminiKey);
   const [tempOpenai, setTempOpenai] = useState(openaiKey);
   const [tempMapbox, setTempMapbox] = useState(mapboxKey);
+
+  // Brand settings
+  const [themeDescription, setThemeDescription] = useState('');
+  const [titleFont, setTitleFont] = useState('Inter');
+  const [bodyFont, setBodyFont] = useState('Inter');
+  const [isSavingBrand, setIsSavingBrand] = useState(false);
+
+  // Load brand settings from restaurant
+  useEffect(() => {
+    if (currentRestaurant?.settings) {
+      setThemeDescription(currentRestaurant.settings.themeDescription || '');
+      setTitleFont(currentRestaurant.settings.titleFont || 'Inter');
+      setBodyFont(currentRestaurant.settings.bodyFont || 'Inter');
+    }
+  }, [currentRestaurant]);
 
   const envGeminiKey = import.meta.env.VITE_GEMINI_API_KEY;
   const envOpenaiKey = import.meta.env.VITE_OPENAI_API_KEY;
@@ -44,6 +74,33 @@ export function Settings() {
 
   const hasChanges =
     tempGemini !== geminiKey || tempOpenai !== openaiKey || tempMapbox !== mapboxKey;
+
+  const hasBrandChanges =
+    themeDescription !== (currentRestaurant?.settings?.themeDescription || '') ||
+    titleFont !== (currentRestaurant?.settings?.titleFont || 'Inter') ||
+    bodyFont !== (currentRestaurant?.settings?.bodyFont || 'Inter');
+
+  const handleSaveBrandSettings = async () => {
+    if (!currentRestaurant) {
+      toast.error('No restaurant selected');
+      return;
+    }
+
+    setIsSavingBrand(true);
+    try {
+      await updateRestaurantSettings(currentRestaurant.id, {
+        themeDescription,
+        titleFont,
+        bodyFont,
+      });
+      toast.success('Brand settings saved successfully');
+    } catch (error) {
+      console.error('Error saving brand settings:', error);
+      toast.error('Failed to save brand settings');
+    } finally {
+      setIsSavingBrand(false);
+    }
+  };
 
   return (
     <DashboardLayout title="Settings" subtitle="Configure API keys and preferences" showAutoMode={false}>
@@ -204,6 +261,116 @@ export function Settings() {
                 </button>
               </div>
             </div>
+          </div>
+
+          {/* Brand Settings */}
+          <div className="mt-8 pt-8 border-t border-black/10">
+            <h2 className="text-2xl font-bold text-charcoal mb-2">Brand Settings</h2>
+            <p className="text-black/60 mb-6">
+              Configure your brand's visual identity and typography for generated ads
+            </p>
+
+            {!currentRestaurant ? (
+              <div className="border border-black/10 rounded-2xl p-6 bg-white/50 text-center">
+                <p className="text-black/60">Please select a restaurant to configure brand settings</p>
+              </div>
+            ) : (
+              <div className="space-y-6">
+                {/* Theme Description */}
+                <div className="border border-black/10 rounded-2xl p-6 bg-white/50">
+                  <div className="flex items-start gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center flex-shrink-0">
+                      <Palette className="w-5 h-5 text-white" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-lg font-semibold text-charcoal">Theme Description</h3>
+                      <p className="text-sm text-black/60 mt-1">
+                        Describe your brand's style, tone, and visual identity to guide AI generation
+                      </p>
+                    </div>
+                  </div>
+                  <textarea
+                    value={themeDescription}
+                    onChange={(e) => setThemeDescription(e.target.value)}
+                    placeholder="e.g., Modern and minimalist with warm earth tones. Clean photography showcasing fresh ingredients. Approachable yet premium aesthetic..."
+                    maxLength={500}
+                    rows={4}
+                    className="w-full px-4 py-3 border border-black/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm resize-none"
+                  />
+                  <p className="text-xs text-black/50 mt-2">
+                    {themeDescription.length}/500 characters
+                  </p>
+                </div>
+
+                {/* Typography */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {/* Title Font */}
+                  <div className="border border-black/10 rounded-2xl p-6 bg-white/50">
+                    <label htmlFor="titleFont" className="block text-sm font-semibold text-charcoal mb-3">
+                      Headline Font
+                    </label>
+                    <select
+                      id="titleFont"
+                      value={titleFont}
+                      onChange={(e) => setTitleFont(e.target.value)}
+                      className="w-full px-4 py-3 border border-black/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm"
+                    >
+                      {AVAILABLE_FONTS.map((font) => (
+                        <option key={font} value={font}>
+                          {font}
+                        </option>
+                      ))}
+                    </select>
+                    <div className="mt-4 p-4 bg-black/5 rounded-lg">
+                      <p
+                        className="text-xl font-semibold text-charcoal"
+                        style={{ fontFamily: titleFont }}
+                      >
+                        The quick brown fox
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Body Font */}
+                  <div className="border border-black/10 rounded-2xl p-6 bg-white/50">
+                    <label htmlFor="bodyFont" className="block text-sm font-semibold text-charcoal mb-3">
+                      Body Text Font
+                    </label>
+                    <select
+                      id="bodyFont"
+                      value={bodyFont}
+                      onChange={(e) => setBodyFont(e.target.value)}
+                      className="w-full px-4 py-3 border border-black/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm"
+                    >
+                      {AVAILABLE_FONTS.map((font) => (
+                        <option key={font} value={font}>
+                          {font}
+                        </option>
+                      ))}
+                    </select>
+                    <div className="mt-4 p-4 bg-black/5 rounded-lg">
+                      <p
+                        className="text-sm text-charcoal"
+                        style={{ fontFamily: bodyFont }}
+                      >
+                        The quick brown fox jumps over the lazy dog
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Save Button */}
+                <div className="flex justify-end">
+                  <button
+                    onClick={handleSaveBrandSettings}
+                    disabled={!hasBrandChanges || isSavingBrand}
+                    className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-purple-600 text-white hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {isSavingBrand ? 'Saving...' : 'Save Brand Settings'}
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Developer Settings */}

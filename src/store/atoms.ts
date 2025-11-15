@@ -16,6 +16,7 @@ import type {
   DeviceStats,
   DeviceAdAssignment,
   AdVariantStatus,
+  StyleReference,
 } from '../types/dashboard';
 
 // Helper to create an atom backed by localStorage
@@ -70,6 +71,9 @@ export const selectedProductAtom = atom<Product | null>(null);
 // Ad variants management
 export const adVariantsAtom = atom<AdVariant[]>([]);
 export const currentLiveAdAtom = atom<AdVariant | null>(null);
+
+// Style references management
+export const styleReferencesAtom = atom<StyleReference[]>([]);
 
 // Chat management
 export const chatMessagesAtom = atom<ChatMessage[]>([]);

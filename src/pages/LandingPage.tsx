@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 
 import {
   ArrowRight,
@@ -201,6 +202,9 @@ export function LandingPage() {
           </nav>
 
           <div className="hidden items-center gap-3 md:flex">
+            <Button asChild variant="ghost" className="h-11 rounded-full px-5 text-sm">
+              <Link to="/login">Sign In</Link>
+            </Button>
             <Button asChild className="h-11 rounded-full bg-white px-5 text-sm hover:bg-white/90">
               <a href="#contact">Join Waitlist</a>
             </Button>

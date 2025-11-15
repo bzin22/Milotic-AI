@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useSetAtom } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
 import {
   currentUserAtom,
   currentRestaurantAtom,
@@ -27,8 +27,8 @@ import { fetchDeployments } from '../services/supabase/deploymentService';
  * Initialize data from Supabase
  * Loads all restaurant data on mount
  */
-export function useSupabaseData(restaurantId?: string) {
-  const setCurrentUser = useSetAtom(currentUserAtom);
+export function useSupabaseData(restaurantId?: string | null) {
+  const currentUser = useAtomValue(currentUserAtom);
   const setCurrentRestaurant = useSetAtom(currentRestaurantAtom);
   const setAllRestaurants = useSetAtom(allRestaurantsAtom);
   const setAllLocations = useSetAtom(allLocationsAtom);
@@ -42,47 +42,86 @@ export function useSupabaseData(restaurantId?: string) {
   const setDataError = useSetAtom(dataErrorAtom);
   const setDataLoaded = useSetAtom(dataLoadedAtom);
 
+  const clearRestaurantData = () => {
+    setCurrentRestaurant(null);
+    setAllLocations([]);
+    setSelectedLocation(null);
+    setProducts([]);
+    setProductAssets([]);
+    setAdVariants([]);
+    setNearbyEvents([]);
+    setLocationDeployments([]);
+    setDataLoaded(false);
+  };
+
+  const clearAllData = () => {
+    setAllRestaurants([]);
+    clearRestaurantData();
+  };
+
   useEffect(() => {
     let isMounted = true;
 
     async function loadData() {
       if (!isMounted) return;
-      
+
+      if (!currentUser) {
+        clearAllData();
+        setIsLoading(false);
+        return;
+      }
+
+      const isSuperAdmin = currentUser.role === 'super-admin';
+      const userRestaurantId = currentUser.restaurantId || null;
+
+      // Restaurant-admins without an assigned restaurant shouldn't trigger data fetching yet
+      if (!isSuperAdmin && !userRestaurantId) {
+        clearAllData();
+        setIsLoading(false);
+        return;
+      }
+
       setIsLoading(true);
       setDataError(null);
 
       try {
         console.log('📡 Loading data from Supabase...');
 
-        const restaurants = await fetchRestaurants();
+        let restaurants: Awaited<ReturnType<typeof fetchRestaurants>> = [];
+        if (isSuperAdmin) {
+          restaurants = await fetchRestaurants();
+        } else if (userRestaurantId) {
+          const restaurant = await fetchRestaurantById(userRestaurantId);
+          if (restaurant) {
+            restaurants = [restaurant];
+          }
+        }
+
         if (!isMounted) return;
-        
+
         setAllRestaurants(restaurants);
         console.log(`✅ Loaded ${restaurants.length} restaurants`);
 
-        const targetRestaurantId = restaurantId || restaurants[0]?.id;
+        const targetRestaurantId =
+          restaurantId || (isSuperAdmin ? restaurants[0]?.id : userRestaurantId);
+
         if (!targetRestaurantId) {
-          throw new Error('No restaurants found in database');
+          clearRestaurantData();
+          setIsLoading(false);
+          return;
         }
 
-        const restaurant = await fetchRestaurantById(targetRestaurantId);
+        const restaurant =
+          restaurants.find((r) => r.id === targetRestaurantId) ||
+          (await fetchRestaurantById(targetRestaurantId));
         if (!isMounted) return;
-        
+
         if (!restaurant) {
           throw new Error(`Restaurant not found: ${targetRestaurantId}`);
         }
 
         setCurrentRestaurant(restaurant);
         console.log(`✅ Current restaurant: ${restaurant.brandName}`);
-
-        setCurrentUser({
-          id: restaurant.ownerId,
-          email: `owner@${restaurant.brandName.toLowerCase().replace(/\s+/g, '')}.com`,
-          name: 'Restaurant Owner',
-          role: 'restaurant-owner',
-          restaurantId: restaurant.id,
-          createdAt: new Date(),
-        });
 
         const [locations, products, adVariants, nearbyEvents, deployments] = await Promise.all([
           fetchLocationsByRestaurant(targetRestaurantId),
@@ -97,9 +136,7 @@ export function useSupabaseData(restaurantId?: string) {
         setAllLocations(locations);
         console.log(`✅ Loaded ${locations.length} locations`);
 
-        if (locations.length > 0) {
-          setSelectedLocation(locations[0]);
-        }
+        setSelectedLocation(locations[0] ?? null);
 
         setProducts(products);
         setProductAssets(products.flatMap((product) => product.assets));
@@ -136,7 +173,9 @@ export function useSupabaseData(restaurantId?: string) {
     };
   }, [
     restaurantId,
-    setCurrentUser,
+    currentUser?.id,
+    currentUser?.role,
+    currentUser?.restaurantId,
     setCurrentRestaurant,
     setAllRestaurants,
     setAllLocations,
@@ -151,4 +190,3 @@ export function useSupabaseData(restaurantId?: string) {
     setDataLoaded,
   ]);
 }
-

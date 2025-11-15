@@ -11,7 +11,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "upload:images": "tsx scripts/uploadImagesToSupabase.ts",
-    "seed:supabase": "tsx scripts/seedSupabase.ts"
+    "seed:supabase": "tsx scripts/seedSupabase.ts",
+    "update:user:role": "tsx scripts/updateUserRole.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

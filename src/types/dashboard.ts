@@ -65,15 +65,16 @@ export interface TriggerConditions {
 }
 
 // User roles and authentication
-export type UserRole = 'super-admin' | 'restaurant-owner' | 'staff';
+export type UserRole = 'super-admin' | 'restaurant-admin' | 'location-manager';
 
 export interface User {
   id: string;
   email: string;
   name: string;
   role: UserRole;
-  restaurantId?: string; // Only set for restaurant-owner and staff
-  createdAt: Date;
+  restaurantId?: string; // Only set for restaurant-admin and location-manager
+  restaurant?: Restaurant; // Optional populated restaurant data
+  createdAt?: Date;
 }
 
 // Restaurant and location management
@@ -86,9 +87,17 @@ export interface Restaurant {
   isActive: boolean;
   createdAt: Date;
   settings?: {
-    primaryColor: string;
-    timezone: string;
-    currency: string;
+    primaryColor?: string;
+    timezone?: string;
+    currency?: string;
+    themeDescription?: string;
+    titleFont?: string;
+    bodyFont?: string;
+    contact?: {
+      address?: string;
+      phone?: string;
+      website?: string;
+    };
   };
 }
 
@@ -182,6 +191,8 @@ export interface AdVariant {
   backgroundColor: string;
   fontColor: string;
   coverAssetId?: string;
+  titleFont?: string;
+  bodyFont?: string;
   triggers: TriggerConditions;
   rationale: string;
   status: AdVariantStatus;
@@ -285,6 +296,17 @@ export interface DeviceAdAssignment {
   isCurrent: boolean;
 }
 
+export interface StyleReference {
+  id: string;
+  restaurantId: string;
+  name: string;
+  description?: string;
+  imageUrl: string;
+  thumbnailUrl?: string;
+  tags: string[];
+  createdAt: Date;
+}
+
 export interface DashboardDataSet {
   user: User;
   restaurant: Restaurant;
@@ -297,4 +319,5 @@ export interface DashboardDataSet {
   deviceAds: DeviceAdAssignment[];
   deviceStats?: DeviceStats[];
   engagementEvents?: EngagementEvent[];
+  styleReferences: StyleReference[];
 }

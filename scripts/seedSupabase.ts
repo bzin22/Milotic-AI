@@ -1,11 +1,17 @@
 /**
  * Seed Supabase Database
  * 
- * This script populates the Supabase database with all 4 restaurant mock data sets.
+ * This script populates the Supabase database with all restaurant mock data sets
+ * (Blue Bottle, Springbone, CAVA, Naya, Peet's, Souvla, Allbirds).
  * It loads data from the existing mock data files and inserts them into Supabase.
  * 
  * Usage:
- *   npm run seed:supabase
+ *   npm run seed:supabase              # Idempotent mode (skips existing restaurants)
+ *   npm run seed:supabase -- --clear   # Clear database before seeding
+ * 
+ * The script is idempotent by default - it will skip restaurants that already exist
+ * in the database (checked by user email and brand name). Use --clear flag to
+ * completely clear the database before seeding.
  * 
  * Prerequisites:
  *   - Migrations must be applied
@@ -92,8 +98,48 @@ async function clearDatabase(): Promise<void> {
   }
 }
 
-async function seedDataSet(dataSet: DashboardDataSet, themeLabel: string): Promise<void> {
+async function checkRestaurantExists(email: string, brandName: string): Promise<string | null> {
+  // Check if user exists by email
+  const { data: existingUser } = await supabase
+    .from('users')
+    .select('id, restaurant_id')
+    .eq('email', email)
+    .single();
+
+  if (existingUser?.restaurant_id) {
+    // Verify restaurant still exists
+    const { data: existingRestaurant } = await supabase
+      .from('restaurants')
+      .select('id, brand_name')
+      .eq('id', existingUser.restaurant_id)
+      .single();
+    
+    if (existingRestaurant) {
+      return existingRestaurant.id;
+    }
+  }
+
+  // Fallback: check by brand name
+  const { data: restaurantByName } = await supabase
+    .from('restaurants')
+    .select('id')
+    .eq('brand_name', brandName)
+    .single();
+
+  return restaurantByName?.id || null;
+}
+
+async function seedDataSet(dataSet: DashboardDataSet, themeLabel: string, skipIfExists: boolean = true): Promise<void> {
   console.log(`\n📦 Seeding ${themeLabel}...`);
+
+  // Check if restaurant already exists
+  if (skipIfExists) {
+    const existingRestaurantId = await checkRestaurantExists(dataSet.user.email, dataSet.restaurant.brandName);
+    if (existingRestaurantId) {
+      console.log(`⏭️  ${themeLabel} already exists (ID: ${existingRestaurantId}), skipping...`);
+      return;
+    }
+  }
 
   console.log('  → Inserting user...');
   const { data: userData, error: userError } = await supabase
@@ -283,9 +329,18 @@ async function seedDataSet(dataSet: DashboardDataSet, themeLabel: string): Promi
 async function main() {
   console.log('🚀 Starting Supabase database seeding\n');
 
+  // Check for --clear flag to optionally clear database
+  const shouldClear = process.argv.includes('--clear');
+
   try {
     loadImageMapping();
-    await clearDatabase();
+    
+    if (shouldClear) {
+      await clearDatabase();
+    } else {
+      console.log('ℹ️  Running in idempotent mode (existing restaurants will be skipped)');
+      console.log('   Use --clear flag to clear database before seeding\n');
+    }
 
     console.log('\n📥 Loading mock data sets...');
     
@@ -295,39 +350,83 @@ async function main() {
     const springboneNormalized = normalizeMockDataSet(springboneData.getAllMockData());
     console.log('  ✅ Springbone data loaded');
 
-    let cavaNormalized: DashboardDataSet | null = null;
-    let nayaNormalized: DashboardDataSet | null = null;
+    const dataSets: Array<{ data: DashboardDataSet | null; label: string }> = [];
 
+    // Load CAVA
     try {
       const cavaData = await import('../src/data/cavaMockData.json', { assert: { type: 'json' } });
-      cavaNormalized = normalizeMockDataSet(cavaData.default);
+      dataSets.push({
+        data: normalizeMockDataSet(cavaData.default),
+        label: 'CAVA',
+      });
       console.log('  ✅ CAVA data loaded');
     } catch (e) {
       console.log('  ⚠️  CAVA data not found, skipping...');
     }
 
+    // Load Naya
     try {
       const nayaData = await import('../src/data/nayaMockData.json', { assert: { type: 'json' } });
-      nayaNormalized = normalizeMockDataSet(nayaData.default);
+      dataSets.push({
+        data: normalizeMockDataSet(nayaData.default),
+        label: 'Naya',
+      });
       console.log('  ✅ Naya data loaded');
     } catch (e) {
       console.log('  ⚠️  Naya data not found, skipping...');
     }
 
-    await seedDataSet(bluebottleNormalized, 'Blue Bottle Coffee');
-    await seedDataSet(springboneNormalized, 'Springbone Kitchen');
-    
-    if (cavaNormalized) {
-      await seedDataSet(cavaNormalized, 'CAVA');
-    }
-    
-    if (nayaNormalized) {
-      await seedDataSet(nayaNormalized, 'Naya');
+    // Load Peets
+    try {
+      const peetsData = await import('../src/data/peetsMockData.json', { assert: { type: 'json' } });
+      dataSets.push({
+        data: normalizeMockDataSet(peetsData.default),
+        label: "Peet's Coffee",
+      });
+      console.log("  ✅ Peet's Coffee data loaded");
+    } catch (e) {
+      console.log("  ⚠️  Peet's Coffee data not found, skipping...");
     }
 
+    // Load Souvla
+    try {
+      const souvlaData = await import('../src/data/souvlaMockData.json', { assert: { type: 'json' } });
+      dataSets.push({
+        data: normalizeMockDataSet(souvlaData.default),
+        label: 'Souvla',
+      });
+      console.log('  ✅ Souvla data loaded');
+    } catch (e) {
+      console.log('  ⚠️  Souvla data not found, skipping...');
+    }
+
+    // Load Allbirds
+    try {
+      const allbirdsData = await import('../src/data/allbirdsSfMockData.json', { assert: { type: 'json' } });
+      dataSets.push({
+        data: normalizeMockDataSet(allbirdsData.default),
+        label: 'Allbirds',
+      });
+      console.log('  ✅ Allbirds data loaded');
+    } catch (e) {
+      console.log('  ⚠️  Allbirds data not found, skipping...');
+    }
+
+    // Seed all data sets
+    await seedDataSet(bluebottleNormalized, 'Blue Bottle Coffee', !shouldClear);
+    await seedDataSet(springboneNormalized, 'Springbone Kitchen', !shouldClear);
+    
+    for (const { data, label } of dataSets) {
+      if (data) {
+        await seedDataSet(data, label, !shouldClear);
+      }
+    }
+
+    const successfulRestaurants = 2 + dataSets.filter(d => d.data !== null).length;
+    
     console.log('✨ Database seeding complete!\n');
     console.log('📊 Summary:');
-    console.log(`   - ${cavaNormalized && nayaNormalized ? '4' : '2'} restaurants`);
+    console.log(`   - ${successfulRestaurants} restaurants processed`);
     console.log(`   - All products, locations, and ad variants imported`);
     console.log('\n✅ You can now start the app with: npm run dev');
   } catch (error) {

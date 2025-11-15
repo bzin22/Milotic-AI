@@ -1,14 +1,15 @@
 import { useState } from 'react'
 import { useAtomValue } from 'jotai'
-import { X, Loader2, Check, ChevronRight, ChevronLeft, Sparkles, DollarSign } from 'lucide-react'
-import { productsAtom } from '../store/atoms'
+import { X, Loader2, Check, ChevronRight, ChevronLeft, Sparkles, DollarSign, Upload, ImageIcon } from 'lucide-react'
+import { productsAtom, styleReferencesAtom } from '../store/atoms'
 import { getPrimaryImageUrl } from '../utils/productHelpers'
-import type { Product } from '../types/dashboard'
+import type { Product, StyleReference } from '../types/dashboard'
 import { Button } from './ui/button'
 import { PortraitCard } from './PortraitCard'
+import { StyleReferenceUploadModal } from './StyleReferenceUploadModal'
 
 interface ProductSelectorModalProps {
-  onSelect: (product: Product, count: number, customPrompt?: string, selectedContexts?: string[]) => void
+  onSelect: (product: Product, count: number, customPrompt?: string, selectedContexts?: string[], styleReference?: StyleReference) => void
   onClose: () => void
   isGenerating?: boolean
 }
@@ -26,7 +27,7 @@ const contextOptions = [
   { id: 'weekend', label: 'Weekend', icon: '🎉' },
 ]
 
-type WizardStep = 'select-product' | 'configure' | 'review'
+type WizardStep = 'select-product' | 'select-style' | 'configure' | 'review'
 
 export function ProductSelectorModal({ 
   onSelect, 
@@ -34,8 +35,11 @@ export function ProductSelectorModal({
   isGenerating = false,
 }: ProductSelectorModalProps) {
   const products = useAtomValue(productsAtom)
+  const styleReferences = useAtomValue(styleReferencesAtom)
   const [currentStep, setCurrentStep] = useState<WizardStep>('select-product')
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
+  const [selectedStyleRef, setSelectedStyleRef] = useState<StyleReference | null>(null)
+  const [showUploadModal, setShowUploadModal] = useState(false)
   const [variantCount, setVariantCount] = useState(3)
   const [customPrompt, setCustomPrompt] = useState('')
   const [selectedContexts, setSelectedContexts] = useState<string[]>([])
@@ -50,23 +54,37 @@ export function ProductSelectorModal({
 
   const handleGenerate = () => {
     if (selectedProduct) {
-      onSelect(selectedProduct, variantCount, customPrompt, selectedContexts)
+      onSelect(selectedProduct, variantCount, customPrompt, selectedContexts, selectedStyleRef || undefined)
+    }
+  }
+
+  const handleNextToStyle = () => {
+    if (selectedProduct) {
+      setCurrentStep('select-style')
     }
   }
 
   const handleNextToConfig = () => {
-    if (selectedProduct) {
-      setCurrentStep('configure')
-    }
+    setCurrentStep('configure')
+  }
+
+  const handleSkipStyle = () => {
+    setSelectedStyleRef(null)
+    setCurrentStep('configure')
   }
 
   const handleBackToProduct = () => {
     setCurrentStep('select-product')
   }
 
+  const handleBackToStyle = () => {
+    setCurrentStep('select-style')
+  }
+
   const getStepTitle = () => {
     if (isGenerating) return 'Generating Options...'
     if (currentStep === 'select-product') return 'Select Product'
+    if (currentStep === 'select-style') return 'Select Style Reference'
     if (currentStep === 'configure') return 'Configure Generation'
     return 'Generate Ads'
   }
@@ -74,6 +92,7 @@ export function ProductSelectorModal({
   const getStepDescription = () => {
     if (isGenerating) return 'AI is creating variant options...'
     if (currentStep === 'select-product') return 'Choose a product to create ads for'
+    if (currentStep === 'select-style') return 'Choose a style reference or skip to continue'
     if (currentStep === 'configure') return 'Customize your AI-generated ads'
     return 'Configure generation settings'
   }
@@ -109,6 +128,7 @@ export function ProductSelectorModal({
             {!isGenerating && (
               <div className="mt-3 flex items-center gap-2">
                 <div className={`flex h-2 w-12 rounded-full ${currentStep === 'select-product' ? 'bg-amber' : 'bg-amber/30'}`} />
+                <div className={`flex h-2 w-12 rounded-full ${currentStep === 'select-style' ? 'bg-amber' : currentStep === 'configure' ? 'bg-amber/30' : 'bg-black/10'}`} />
                 <div className={`flex h-2 w-12 rounded-full ${currentStep === 'configure' ? 'bg-amber' : 'bg-black/10'}`} />
               </div>
             )}
@@ -187,7 +207,94 @@ export function ProductSelectorModal({
             )
           )}
 
-          {/* STEP 2: Configure Generation */}
+          {/* STEP 2: Select Style Reference */}
+          {currentStep === 'select-style' && !isGenerating && (
+            styleReferences.length === 0 ? (
+              <div className="flex flex-col items-center justify-center py-16">
+                <div className="flex h-24 w-24 items-center justify-center rounded-full bg-amber/10 mb-6">
+                  <ImageIcon className="h-12 w-12 text-amber" />
+                </div>
+                <h3 className="font-display text-xl font-semibold text-charcoal mb-2">
+                  No Style References Yet
+                </h3>
+                <p className="text-center text-sm text-black/60 max-w-md mb-6">
+                  Upload example ad images to guide AI generation. Style references help maintain consistent branding across your ads.
+                </p>
+                <button
+                  onClick={() => setShowUploadModal(true)}
+                  className="flex items-center gap-2 rounded-full bg-gradient-to-br from-amber to-amber/80 px-6 py-3 text-sm font-semibold text-white shadow-lg transition-all hover:scale-105"
+                >
+                  <Upload className="h-4 w-4" />
+                  Upload First Style
+                </button>
+              </div>
+            ) : (
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <p className="text-sm text-black/60">
+                    Select a style to guide image generation, or skip to proceed without one
+                  </p>
+                  <button
+                    onClick={() => setShowUploadModal(true)}
+                    className="flex items-center gap-2 rounded-full border border-amber/30 bg-amber/5 px-4 py-2 text-xs font-medium text-amber transition-all hover:bg-amber/10"
+                  >
+                    <Upload className="h-3 w-3" />
+                    Upload New
+                  </button>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                  {styleReferences.map((styleRef) => {
+                    const isSelected = selectedStyleRef?.id === styleRef.id
+                    return (
+                      <button
+                        key={styleRef.id}
+                        onClick={() => setSelectedStyleRef(isSelected ? null : styleRef)}
+                        className={`relative group rounded-2xl border-2 overflow-hidden transition-all ${
+                          isSelected ? 'border-amber ring-2 ring-amber/20' : 'border-black/10 hover:border-amber/30'
+                        }`}
+                      >
+                        {isSelected && (
+                          <div className="absolute right-2 top-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-amber text-white shadow-lg">
+                            <Check className="h-4 w-4" />
+                          </div>
+                        )}
+                        <div className="aspect-[2/3] relative">
+                          <img
+                            src={styleRef.thumbnailUrl || styleRef.imageUrl}
+                            alt={styleRef.name}
+                            className="absolute inset-0 h-full w-full object-cover"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                        </div>
+                        <div className="p-3 bg-white">
+                          <h4 className="font-medium text-sm text-charcoal line-clamp-1">{styleRef.name}</h4>
+                          {styleRef.description && (
+                            <p className="text-xs text-black/60 line-clamp-1 mt-1">{styleRef.description}</p>
+                          )}
+                          {styleRef.tags.length > 0 && (
+                            <div className="flex flex-wrap gap-1 mt-2">
+                              {styleRef.tags.slice(0, 2).map((tag) => (
+                                <span key={tag} className="inline-flex rounded-full bg-amber/10 px-2 py-0.5 text-xs text-amber">
+                                  {tag}
+                                </span>
+                              ))}
+                              {styleRef.tags.length > 2 && (
+                                <span className="inline-flex rounded-full bg-black/5 px-2 py-0.5 text-xs text-black/40">
+                                  +{styleRef.tags.length - 2}
+                                </span>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            )
+          )}
+
+          {/* STEP 3: Configure Generation */}
           {currentStep === 'configure' && !isGenerating && (
             <div className="space-y-6">
               {/* Ad Count */}
@@ -307,8 +414,39 @@ export function ProductSelectorModal({
                   Cancel
                 </Button>
                 <Button
-                  onClick={handleNextToConfig}
+                  onClick={handleNextToStyle}
                   disabled={!selectedProduct}
+                  className="flex items-center gap-2 rounded-full bg-gradient-to-br from-amber to-amber/80 hover:scale-105 disabled:opacity-50 disabled:hover:scale-100"
+                >
+                  Next: Style
+                  <ChevronRight className="h-4 w-4" />
+                </Button>
+              </div>
+            </>
+          )}
+
+          {/* Step 2: Style Selection Footer */}
+          {currentStep === 'select-style' && !isGenerating && (
+            <>
+              <Button
+                onClick={handleBackToProduct}
+                variant="secondary"
+                className="flex items-center gap-2 rounded-full"
+              >
+                <ChevronLeft className="h-4 w-4" />
+                Back
+              </Button>
+              <div className="flex items-center gap-3">
+                <Button
+                  onClick={handleSkipStyle}
+                  variant="secondary"
+                  className="rounded-full"
+                >
+                  Skip Style
+                </Button>
+                <Button
+                  onClick={handleNextToConfig}
+                  disabled={!selectedStyleRef}
                   className="flex items-center gap-2 rounded-full bg-gradient-to-br from-amber to-amber/80 hover:scale-105 disabled:opacity-50 disabled:hover:scale-100"
                 >
                   Next: Configure
@@ -318,11 +456,11 @@ export function ProductSelectorModal({
             </>
           )}
 
-          {/* Step 2: Configure Footer */}
+          {/* Step 3: Configure Footer */}
           {currentStep === 'configure' && !isGenerating && (
             <>
               <Button
-                onClick={handleBackToProduct}
+                onClick={handleBackToStyle}
                 variant="secondary"
                 className="flex items-center gap-2 rounded-full"
               >
@@ -345,6 +483,13 @@ export function ProductSelectorModal({
           )}
         </div>
       </div>
+
+      {showUploadModal && (
+        <StyleReferenceUploadModal
+          onClose={() => setShowUploadModal(false)}
+          onUploadSuccess={() => setShowUploadModal(false)}
+        />
+      )}
     </div>
   )
 }

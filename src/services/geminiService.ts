@@ -154,14 +154,37 @@ function parseGeminiError(error: unknown): { message: string; code?: number; sta
 
 /**
  * Generate a text-free image from a description using Gemini 2.5 Flash Image
- * Optionally include a reference product image for Gemini to use as inspiration
+ * Optionally include a reference product image and/or style reference for Gemini to use as inspiration
  */
 export async function generateImageFromDescription(
   imageDescription: string,
   aspectRatio: '16:9' | '9:16' | '1:1' | '2:3' | '3:4' = '2:3',
-  referenceImageUrl?: string
+  referenceImageUrl?: string,
+  styleReferenceImageUrl?: string
 ): Promise<string> {
-  const prompt = referenceImageUrl
+  const prompt = (referenceImageUrl && styleReferenceImageUrl)
+    ? `You are provided with TWO reference images. The FIRST image is a STYLE REFERENCE showing the artistic style, mood, and visual treatment you should emulate. The SECOND image is the PRODUCT that must be featured in your generated ad. Generate a new advertising image that:
+1. Uses the style, mood, colors, composition, and visual aesthetic from the FIRST (style reference) image
+2. Features the SAME PRODUCT from the SECOND (product) image as the hero subject
+3. Combines both references to create a cohesive, on-brand advertisement
+
+${imageDescription}
+
+CRITICAL REQUIREMENTS:
+- INCLUDE THE PRODUCT from the reference image as the main subject of the new image
+- Match the product's appearance, colors, and key features from the reference
+- Create a UNIQUE and DIVERSE color scheme using DIFFERENT COLOR FAMILIES (not just different shades of the same color)
+- Use varied background colors from different parts of the color spectrum (e.g., blues, greens, yellows, oranges, purples, pinks, earth tones, etc.)
+- Each variant should have distinctly different color mood and palette - vary between warm, cool, vibrant, pastel, earth tones, etc.
+- Use different lighting styles, backgrounds, and compositions to ensure strong visual variety across multiple variants
+- The background and styling should be dramatically different from other variants while still maintaining professional quality
+- Create a visually striking composition suitable for digital signage
+- DO NOT include ANY text, headlines, captions, typography, color codes, hex values, or color names in the image
+- NO text overlays, labels, annotations, or written content of any kind should appear in the image
+- The image should be clean, professional, and suitable for text overlay added separately
+
+Style: Modern, clean, commercial advertising aesthetic optimized for ${aspectRatio} display with unique and diverse visual identity across color families.`
+    : referenceImageUrl
     ? `You are provided with a reference product image. Generate a new advertising image featuring the SAME PRODUCT shown in the reference image. ${imageDescription}
 
 CRITICAL REQUIREMENTS:
@@ -187,21 +210,35 @@ Style: Modern, clean, commercial advertising aesthetic optimized for ${aspectRat
   try {
     console.log(`🎨 Generating text-free image with Gemini 2.5 Flash Image...`);
     console.log(`📝 Description: "${imageDescription.substring(0, 100)}${imageDescription.length > 100 ? '...' : ''}"`);
+    if (styleReferenceImageUrl) {
+      console.log(`🎨 Using style reference: ${styleReferenceImageUrl}`);
+    }
     if (referenceImageUrl) {
-      console.log(`🖼️  Using reference image: ${referenceImageUrl}`);
+      console.log(`🖼️  Using product reference: ${referenceImageUrl}`);
     }
     
     const client = getGeminiClient();
     
-    // Build parts array - include reference image if provided
+    // Build parts array - include images in correct order (style first, then product)
     const parts: Array<{ text?: string; inlineData?: { data: string; mimeType: string } }> = [];
     
+    // Style reference comes first if provided
+    if (styleReferenceImageUrl) {
+      try {
+        const styleImageData = await fetchImageAsBase64(styleReferenceImageUrl);
+        parts.push({ inlineData: styleImageData });
+      } catch (error) {
+        console.warn('Failed to load style reference image, proceeding without it:', error);
+      }
+    }
+    
+    // Product reference comes second if provided
     if (referenceImageUrl) {
       try {
-        const imageData = await fetchImageAsBase64(referenceImageUrl);
-        parts.push({ inlineData: imageData });
+        const productImageData = await fetchImageAsBase64(referenceImageUrl);
+        parts.push({ inlineData: productImageData });
       } catch (error) {
-        console.warn('Failed to load reference image, proceeding without it:', error);
+        console.warn('Failed to load product reference image, proceeding without it:', error);
       }
     }
     

@@ -179,7 +179,8 @@ export async function generateVariantOptions(
   product: Product,
   count: number = 3,
   customPrompt?: string,
-  selectedContexts?: string[]
+  selectedContexts?: string[],
+  themeDescription?: string
 ): Promise<VariantOption[]> {
   if (count < 1 || count > 5) {
     throw new Error('Variant count must be between 1 and 5');
@@ -204,6 +205,10 @@ export async function generateVariantOptions(
       ? `\n\nAdditional instructions from the strategist: ${customPrompt}`
       : '';
 
+    const themeGuidelines = themeDescription
+      ? `\n\nBrand Style Guidelines: ${themeDescription}\nEnsure all generated variants align with this brand identity. The visual style, tone, and overall aesthetic should reflect these brand guidelines.`
+      : '';
+
     const prompt = `Product Details:
 - Name: ${product.name}
 - Description: ${product.description}
@@ -214,7 +219,7 @@ Deployment Context:
 - Text overlay appears at the bottom 30% of the image as a gradient from the backgroundColor.
 - Prioritize polished retail imagery with the product as the hero subject.
 - Align trigger logic with Reframe schema (weather, temperatureMin/Max, timeOfDay, audience, eventType).
-${contextHints}${customInstructions}
+${contextHints}${themeGuidelines}${customInstructions}
 
 Task:
 Produce ${count} distinct ad variant option${count > 1 ? 's' : ''} that satisfy every schema field with production-ready detail. Each variant must feel unique yet consistent with the brand voice. Align trigger logic with the Reframe schema (weather, temperature ranges, humidity, windSpeed, timeOfDay, audience, eventType, footTraffic, tags) so each option is deployable without manual editing.

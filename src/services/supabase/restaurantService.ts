@@ -1,47 +1,108 @@
 import { supabase } from '../../integrations/supabase/client';
 import type { Restaurant } from '../../types/dashboard';
-import type { Database } from '../../integrations/supabase/types';
 
-type RestaurantRow = Database['public']['Tables']['restaurants']['Row'];
-type RestaurantInsert = Database['public']['Tables']['restaurants']['Insert'];
+/**
+ * Update restaurant settings (theme, fonts, etc.)
+ */
+export async function updateRestaurantSettings(
+  restaurantId: string,
+  settings: Partial<Restaurant['settings']>
+): Promise<Restaurant> {
+  // Fetch current restaurant to merge settings
+  const { data: currentRestaurant, error: fetchError } = await supabase
+    .from('restaurants')
+    .select('*')
+    .eq('id', restaurantId)
+    .single();
 
-function mapRowToRestaurant(row: RestaurantRow): Restaurant {
+  if (fetchError) {
+    console.error('Error fetching restaurant:', fetchError);
+    throw new Error(`Failed to fetch restaurant: ${fetchError.message}`);
+  }
+
+  // Merge new settings with existing settings
+  const currentSettings = currentRestaurant.settings as Restaurant['settings'] | null;
+  const mergedSettings = {
+    ...(currentSettings || {}),
+    ...settings,
+  };
+
+  const { data, error } = await supabase
+    .from('restaurants')
+    .update({ settings: mergedSettings })
+    .eq('id', restaurantId)
+    .select()
+    .single();
+
+  if (error) {
+    console.error('Error updating restaurant settings:', error);
+    throw new Error(`Failed to update restaurant settings: ${error.message}`);
+  }
+
   return {
-    id: row.id,
-    name: row.name,
-    brandName: row.brand_name,
-    logoUrl: row.logo_url || '',
-    ownerId: row.owner_id || '',
-    isActive: row.is_active,
-    createdAt: new Date(row.created_at),
-    settings: (row.settings as { primaryColor?: string; timezone?: string; currency?: string }) || {
-      primaryColor: '#0066cc',
-      timezone: 'America/New_York',
-      currency: 'USD',
-    },
+    id: data.id,
+    name: data.name,
+    brandName: data.brand_name,
+    logoUrl: data.logo_url || '',
+    ownerId: data.owner_id || '',
+    isActive: data.is_active ?? true,
+    createdAt: new Date(data.created_at || Date.now()),
+    settings: (data.settings as Restaurant['settings']) || undefined,
   };
 }
 
+/**
+ * Fetch restaurant settings
+ */
+export async function fetchRestaurantSettings(restaurantId: string): Promise<Restaurant['settings']> {
+  const { data, error } = await supabase
+    .from('restaurants')
+    .select('settings')
+    .eq('id', restaurantId)
+    .single();
+
+  if (error) {
+    console.error('Error fetching restaurant settings:', error);
+    throw new Error(`Failed to fetch restaurant settings: ${error.message}`);
+  }
+
+  return (data.settings as Restaurant['settings']) || undefined;
+}
+
+/**
+ * Fetch all restaurants
+ */
 export async function fetchRestaurants(): Promise<Restaurant[]> {
   const { data, error } = await supabase
     .from('restaurants')
     .select('*')
-    .eq('is_active', true)
-    .order('brand_name');
+    .order('name');
 
   if (error) {
     console.error('Error fetching restaurants:', error);
     throw new Error(`Failed to fetch restaurants: ${error.message}`);
   }
 
-  return data.map(mapRowToRestaurant);
+  return (data || []).map((restaurant) => ({
+    id: restaurant.id,
+    name: restaurant.name,
+    brandName: restaurant.brand_name,
+    logoUrl: restaurant.logo_url || '',
+    ownerId: restaurant.owner_id || '',
+    isActive: restaurant.is_active ?? true,
+    createdAt: new Date(restaurant.created_at || Date.now()),
+    settings: (restaurant.settings as Restaurant['settings']) || undefined,
+  }));
 }
 
-export async function fetchRestaurantById(id: string): Promise<Restaurant | null> {
+/**
+ * Fetch full restaurant details by ID
+ */
+export async function fetchRestaurantById(restaurantId: string): Promise<Restaurant | null> {
   const { data, error } = await supabase
     .from('restaurants')
     .select('*')
-    .eq('id', id)
+    .eq('id', restaurantId)
     .single();
 
   if (error) {
@@ -52,24 +113,45 @@ export async function fetchRestaurantById(id: string): Promise<Restaurant | null
     throw new Error(`Failed to fetch restaurant: ${error.message}`);
   }
 
-  return mapRowToRestaurant(data);
+  return {
+    id: data.id,
+    name: data.name,
+    brandName: data.brand_name,
+    logoUrl: data.logo_url || '',
+    ownerId: data.owner_id || '',
+    isActive: data.is_active ?? true,
+    createdAt: new Date(data.created_at || Date.now()),
+    settings: (data.settings as Restaurant['settings']) || undefined,
+  };
 }
 
+/**
+ * Fetch full restaurant details (alias for fetchRestaurantById)
+ */
+export async function fetchRestaurant(restaurantId: string): Promise<Restaurant> {
+  const restaurant = await fetchRestaurantById(restaurantId);
+  if (!restaurant) {
+    throw new Error(`Restaurant with ID ${restaurantId} not found`);
+  }
+  return restaurant;
+}
+
+/**
+ * Create a new restaurant
+ */
 export async function createRestaurant(
   restaurant: Omit<Restaurant, 'id' | 'createdAt'>
 ): Promise<Restaurant> {
-  const insert: RestaurantInsert = {
-    name: restaurant.name,
-    brand_name: restaurant.brandName,
-    logo_url: restaurant.logoUrl || null,
-    owner_id: restaurant.ownerId || null,
-    is_active: restaurant.isActive,
-    settings: restaurant.settings || {},
-  };
-
   const { data, error } = await supabase
     .from('restaurants')
-    .insert(insert)
+    .insert({
+      name: restaurant.name,
+      brand_name: restaurant.brandName,
+      logo_url: restaurant.logoUrl,
+      owner_id: restaurant.ownerId,
+      is_active: restaurant.isActive,
+      settings: restaurant.settings || null,
+    })
     .select()
     .single();
 
@@ -78,15 +160,27 @@ export async function createRestaurant(
     throw new Error(`Failed to create restaurant: ${error.message}`);
   }
 
-  return mapRowToRestaurant(data);
+  return {
+    id: data.id,
+    name: data.name,
+    brandName: data.brand_name,
+    logoUrl: data.logo_url || '',
+    ownerId: data.owner_id || '',
+    isActive: data.is_active ?? true,
+    createdAt: new Date(data.created_at || Date.now()),
+    settings: (data.settings as Restaurant['settings']) || undefined,
+  };
 }
 
+/**
+ * Update a restaurant
+ */
 export async function updateRestaurant(
-  id: string,
-  updates: Partial<Restaurant>
+  restaurantId: string,
+  updates: Partial<Omit<Restaurant, 'id' | 'createdAt'>>
 ): Promise<Restaurant> {
-  const updateData: Database['public']['Tables']['restaurants']['Update'] = {};
-
+  const updateData: Record<string, unknown> = {};
+  
   if (updates.name !== undefined) updateData.name = updates.name;
   if (updates.brandName !== undefined) updateData.brand_name = updates.brandName;
   if (updates.logoUrl !== undefined) updateData.logo_url = updates.logoUrl;
@@ -97,7 +191,7 @@ export async function updateRestaurant(
   const { data, error } = await supabase
     .from('restaurants')
     .update(updateData)
-    .eq('id', id)
+    .eq('id', restaurantId)
     .select()
     .single();
 
@@ -106,15 +200,29 @@ export async function updateRestaurant(
     throw new Error(`Failed to update restaurant: ${error.message}`);
   }
 
-  return mapRowToRestaurant(data);
+  return {
+    id: data.id,
+    name: data.name,
+    brandName: data.brand_name,
+    logoUrl: data.logo_url || '',
+    ownerId: data.owner_id || '',
+    isActive: data.is_active ?? true,
+    createdAt: new Date(data.created_at || Date.now()),
+    settings: (data.settings as Restaurant['settings']) || undefined,
+  };
 }
 
-export async function deleteRestaurant(id: string): Promise<void> {
-  const { error } = await supabase.from('restaurants').delete().eq('id', id);
+/**
+ * Delete a restaurant
+ */
+export async function deleteRestaurant(restaurantId: string): Promise<void> {
+  const { error } = await supabase
+    .from('restaurants')
+    .delete()
+    .eq('id', restaurantId);
 
   if (error) {
     console.error('Error deleting restaurant:', error);
     throw new Error(`Failed to delete restaurant: ${error.message}`);
   }
 }
-

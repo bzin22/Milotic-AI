@@ -12,6 +12,31 @@ export type Database = {
   __InternalSupabase: {
     PostgrestVersion: "13.0.5"
   }
+  graphql_public: {
+    Tables: {
+      [_ in never]: never
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      graphql: {
+        Args: {
+          extensions?: Json
+          operationName?: string
+          query?: string
+          variables?: Json
+        }
+        Returns: Json
+      }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
   public: {
     Tables: {
       ad_variants: {
@@ -612,6 +637,50 @@ export type Database = {
         }
         Relationships: []
       }
+      style_references: {
+        Row: {
+          id: string
+          restaurant_id: string
+          name: string
+          description: string | null
+          image_url: string
+          thumbnail_url: string | null
+          tags: string[]
+          created_at: string
+          updated_at: string | null
+        }
+        Insert: {
+          id?: string
+          restaurant_id: string
+          name: string
+          description?: string | null
+          image_url: string
+          thumbnail_url?: string | null
+          tags?: string[]
+          created_at?: string
+          updated_at?: string | null
+        }
+        Update: {
+          id?: string
+          restaurant_id?: string
+          name?: string
+          description?: string | null
+          image_url?: string
+          thumbnail_url?: string | null
+          tags?: string[]
+          created_at?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "style_references_restaurant_id_fkey"
+            columns: ["restaurant_id"]
+            isOneToOne: false
+            referencedRelation: "restaurants"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
     }
     Views: {
       ad_stats: {
@@ -773,6 +842,9 @@ export type CompositeTypes<
     : never
 
 export const Constants = {
+  graphql_public: {
+    Enums: {},
+  },
   public: {
     Enums: {},
   },

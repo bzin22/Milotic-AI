@@ -2,10 +2,14 @@
  * Upload Images to Supabase Storage
  * 
  * This script uploads all product images from /public/assets/ to Supabase Storage.
+ * It handles all restaurant folders: allbirds, bluebottle, cava, naya, peets, souvla, springbone.
  * It creates a mapping of old paths to new Supabase URLs for use in the seed script.
  * 
+ * The script uses upsert mode, so it can be safely re-run to update images without
+ * creating duplicates.
+ * 
  * Usage:
- *   npx ts-node scripts/uploadImagesToSupabase.ts
+ *   npm run upload:images
  */
 
 import { createClient } from '@supabase/supabase-js';
@@ -40,7 +44,7 @@ interface ImageMapping {
   [oldPath: string]: string;
 }
 
-const RESTAURANT_FOLDERS = ['cava', 'naya', 'springbone'];
+const RESTAURANT_FOLDERS = ['allbirds', 'bluebottle', 'cava', 'naya', 'peets', 'souvla', 'springbone'];
 
 async function ensureBucketExists(): Promise<void> {
   console.log('📦 Checking storage bucket...');

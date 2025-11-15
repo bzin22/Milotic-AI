@@ -96,13 +96,20 @@ export function AdVariantPreviewModal({ variant, onClose }: AdVariantPreviewModa
                     >
                       <p
                         className="font-display text-lg font-semibold leading-tight line-clamp-2"
-                        style={{ color: variant.fontColor }}
+                        style={{ 
+                          color: variant.fontColor,
+                          fontFamily: variant.titleFont || 'var(--font-display)'
+                        }}
                       >
                         {variant.headline}
                       </p>
                       <p
                         className="mt-1 text-sm line-clamp-2"
-                        style={{ color: variant.fontColor, opacity: 0.9 }}
+                        style={{ 
+                          color: variant.fontColor, 
+                          opacity: 0.9,
+                          fontFamily: variant.bodyFont || 'inherit'
+                        }}
                       >
                         {variant.bodyText}
                       </p>

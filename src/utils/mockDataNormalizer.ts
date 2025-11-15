@@ -302,6 +302,7 @@ export function normalizeMockDataSet(legacy: LegacyMockDataSet): DashboardDataSe
     deviceAds,
     deviceStats,
     engagementEvents: legacy.engagementEvents,
+    styleReferences: [],
   };
 
   return parseDashboardDataset(dataset);

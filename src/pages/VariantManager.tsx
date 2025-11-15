@@ -1,15 +1,15 @@
 import { useState } from 'react'
 import { useAtom, useAtomValue } from 'jotai'
-import { Sparkles, Search } from 'lucide-react'
+import { Sparkles, Search, ImageIcon } from 'lucide-react'
 import { DashboardLayout } from '../components/DashboardLayout'
 import { AdVariantCard } from '../components/AdVariantCard'
 import { AdVariantPreviewModal } from '../components/AdVariantPreviewModal'
 import { ProductSelectorModal } from '../components/ProductSelectorModal'
 import { VariantOptionsModal } from '../components/VariantOptionsModal'
 import { useInitializeLocationData } from '../hooks/useInitializeLocationData'
-import { variantFilterAtom } from '../store/atoms'
+import { variantFilterAtom, currentRestaurantAtom, styleReferencesAtom } from '../store/atoms'
 import { filteredAdVariantsAtom } from '../store/selectors'
-import type { AdVariant, AdVariantStatus, Product } from '../types/dashboard'
+import type { AdVariant, AdVariantStatus, Product, StyleReference } from '../types/dashboard'
 import { toast } from 'sonner'
 import { isGeminiConfigured } from '../services/geminiService'
 import { generateVariantOptions, isOpenAIConfigured, type VariantOption } from '../services/openaiService'
@@ -20,6 +20,8 @@ export function VariantManager() {
   
   const [filters, setFilters] = useAtom(variantFilterAtom)
   const variants = useAtomValue(filteredAdVariantsAtom)
+  const currentRestaurant = useAtomValue(currentRestaurantAtom)
+  const styleReferences = useAtomValue(styleReferencesAtom)
   const [search, setSearch] = useState('')
   const { addVariant } = useSupabaseAdVariants()
   const [previewVariant, setPreviewVariant] = useState<AdVariant | null>(null)
@@ -28,6 +30,7 @@ export function VariantManager() {
   const [isGenerating, setIsGenerating] = useState(false)
   const [variantOptions, setVariantOptions] = useState<VariantOption[]>([])
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
+  const [selectedStyleRef, setSelectedStyleRef] = useState<StyleReference | null>(null)
   
   
 
@@ -61,13 +64,29 @@ export function VariantManager() {
     setShowProductSelector(true)
   }
 
-  const handleProductSelected = async (product: Product, count: number, customPrompt?: string, selectedContexts?: string[]) => {
+  const handleProductSelected = async (
+    product: Product,
+    count: number,
+    customPrompt?: string,
+    selectedContexts?: string[],
+    styleReference?: StyleReference
+  ) => {
     setIsGenerating(true)
     setSelectedProduct(product)
+    setSelectedStyleRef(styleReference || null)
 
     try {
-      // Step 1: Generate variant options with OpenAI
-      const options = await generateVariantOptions(product, count, customPrompt, selectedContexts)
+      // Extract theme description from restaurant settings
+      const themeDescription = currentRestaurant?.settings?.themeDescription
+
+      // Step 1: Generate variant options with OpenAI (with theme description)
+      const options = await generateVariantOptions(
+        product,
+        count,
+        customPrompt,
+        selectedContexts,
+        themeDescription
+      )
       setVariantOptions(options)
       setShowVariantOptions(true)
       setShowProductSelector(false)
@@ -85,9 +104,19 @@ export function VariantManager() {
   }
 
   const handleVariantsCreated = async (variants: Omit<AdVariant, 'id' | 'createdAt'>[]) => {
+    // Add font settings from restaurant to each variant
+    const titleFont = currentRestaurant?.settings?.titleFont
+    const bodyFont = currentRestaurant?.settings?.bodyFont
+    
+    const variantsWithFonts = variants.map(variant => ({
+      ...variant,
+      titleFont,
+      bodyFont,
+    }))
+
     // Save all variants to database
     try {
-      await Promise.all(variants.map(variant => addVariant(variant)))
+      await Promise.all(variantsWithFonts.map(variant => addVariant(variant)))
       
       toast.success(
         `Created ${variants.length} ad${variants.length > 1 ? 's' : ''}!`,
@@ -100,6 +129,7 @@ export function VariantManager() {
       setShowVariantOptions(false)
       setVariantOptions([])
       setSelectedProduct(null)
+      setSelectedStyleRef(null)
     } catch (error) {
       console.error('Error saving variants:', error)
       // Individual errors are already shown by addVariant via toast
@@ -169,6 +199,62 @@ export function VariantManager() {
           </button>
         </div>
 
+        {/* Style References Gallery */}
+        {styleReferences.length > 0 && (
+          <div className="rounded-2xl border border-black/10 bg-white/80 p-6">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-purple-500 to-purple-600">
+                  <ImageIcon className="h-5 w-5 text-white" />
+                </div>
+                <div>
+                  <h3 className="font-display text-lg font-semibold text-charcoal">
+                    Style References
+                  </h3>
+                  <p className="text-xs text-black/60">
+                    {styleReferences.length} style{styleReferences.length !== 1 ? 's' : ''} available for generation
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="flex gap-3 overflow-x-auto pb-2">
+              {styleReferences.slice(0, 10).map((styleRef) => (
+                <div
+                  key={styleRef.id}
+                  className="flex-shrink-0 w-32 group"
+                >
+                  <div className="relative aspect-[2/3] rounded-lg overflow-hidden border border-black/10 group-hover:border-amber/30 transition-all">
+                    <img
+                      src={styleRef.thumbnailUrl || styleRef.imageUrl}
+                      alt={styleRef.name}
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </div>
+                  <p className="mt-2 text-xs font-medium text-charcoal line-clamp-1">{styleRef.name}</p>
+                  {styleRef.tags.length > 0 && (
+                    <div className="flex gap-1 mt-1">
+                      {styleRef.tags.slice(0, 2).map((tag) => (
+                        <span key={tag} className="inline-flex rounded-full bg-purple-100 px-1.5 py-0.5 text-[10px] text-purple-700">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+              {styleReferences.length > 10 && (
+                <div className="flex-shrink-0 w-32 flex items-center justify-center">
+                  <div className="text-center">
+                    <p className="text-sm font-medium text-black/60">+{styleReferences.length - 10}</p>
+                    <p className="text-xs text-black/40">more styles</p>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
         {filteredVariants.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16">
             <div className="flex h-16 w-16 items-center justify-center rounded-full bg-amber/10">
@@ -220,10 +306,12 @@ export function VariantManager() {
         <VariantOptionsModal
           options={variantOptions}
           product={selectedProduct}
+          styleReference={selectedStyleRef || undefined}
           onClose={() => {
             setShowVariantOptions(false)
             setVariantOptions([])
             setSelectedProduct(null)
+            setSelectedStyleRef(null)
           }}
           onBack={handleBackToProductSelection}
           onVariantsCreated={handleVariantsCreated}

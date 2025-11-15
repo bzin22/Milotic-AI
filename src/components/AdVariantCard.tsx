@@ -125,13 +125,20 @@ export function AdVariantCard({ variant, onPreview }: AdVariantCardProps) {
           >
             <p
               className="font-display text-base font-semibold leading-snug line-clamp-2 mb-1"
-              style={{ color: variant.fontColor }}
+              style={{ 
+                color: variant.fontColor,
+                fontFamily: variant.titleFont || 'var(--font-display)'
+              }}
             >
               {variant.headline}
             </p>
             <p
               className="text-xs leading-snug line-clamp-2"
-              style={{ color: variant.fontColor, opacity: 0.9 }}
+              style={{ 
+                color: variant.fontColor, 
+                opacity: 0.9,
+                fontFamily: variant.bodyFont || 'inherit'
+              }}
             >
               {variant.bodyText}
             </p>
