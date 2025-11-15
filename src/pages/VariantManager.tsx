@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useAtom, useAtomValue } from 'jotai'
-import { Sparkles } from 'lucide-react'
+import { Sparkles, Search } from 'lucide-react'
 import { DashboardLayout } from '../components/DashboardLayout'
 import { AdVariantCard } from '../components/AdVariantCard'
 import { AdVariantPreviewModal } from '../components/AdVariantPreviewModal'
@@ -20,6 +20,7 @@ export function VariantManager() {
   
   const [filters, setFilters] = useAtom(variantFilterAtom)
   const variants = useAtomValue(filteredAdVariantsAtom)
+  const [search, setSearch] = useState('')
   const { addVariant } = useSupabaseAdVariants()
   const [previewVariant, setPreviewVariant] = useState<AdVariant | null>(null)
   const [showProductSelector, setShowProductSelector] = useState(false)
@@ -111,7 +112,12 @@ export function VariantManager() {
     setShowProductSelector(true)
   }
 
-  
+  const filteredVariants = variants.filter((variant) => {
+    return search === '' ||
+      variant.name.toLowerCase().includes(search.toLowerCase()) ||
+      variant.headline.toLowerCase().includes(search.toLowerCase()) ||
+      variant.bodyText.toLowerCase().includes(search.toLowerCase());
+  });
 
   return (
     <DashboardLayout 
@@ -120,26 +126,38 @@ export function VariantManager() {
     >
       <div className="p-8 space-y-6 relative">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2 rounded-full border border-black/10 bg-white/80 p-1">
-            {statusOptions.map((option) => {
-              const isActive = option.value === '' 
-                ? filters.status.length === 0 
-                : filters.status.includes(option.value)
-              
-              return (
-                <button
-                  key={option.value}
-                  onClick={() => setStatusFilter(option.value)}
-                  className={`rounded-full px-4 py-2 text-xs font-medium transition-all ${
-                    isActive
-                      ? 'bg-charcoal text-white'
-                      : 'text-black/60 hover:text-charcoal'
-                  }`}
-                >
-                  {option.label}
-                </button>
-              )
-            })}
+          <div className="flex-1 flex flex-col sm:flex-row gap-3 max-w-2xl">
+            <div className="relative flex-1">
+              <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-black/40" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search ads..."
+                className="w-full rounded-full border border-black/10 bg-white/80 py-3 pl-11 pr-4 text-sm text-charcoal placeholder:text-black/40 focus:border-amber/50 focus:outline-none focus:ring-2 focus:ring-amber/20"
+              />
+            </div>
+            <div className="flex items-center gap-2 rounded-full border border-black/10 bg-white/80 p-1">
+              {statusOptions.map((option) => {
+                const isActive = option.value === '' 
+                  ? filters.status.length === 0 
+                  : filters.status.includes(option.value)
+                
+                return (
+                  <button
+                    key={option.value}
+                    onClick={() => setStatusFilter(option.value)}
+                    className={`rounded-full px-4 py-2 text-xs font-medium transition-all ${
+                      isActive
+                        ? 'bg-charcoal text-white'
+                        : 'text-black/60 hover:text-charcoal'
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                )
+              })}
+            </div>
           </div>
 
           <button
@@ -151,7 +169,7 @@ export function VariantManager() {
           </button>
         </div>
 
-        {variants.length === 0 ? (
+        {filteredVariants.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16">
             <div className="flex h-16 w-16 items-center justify-center rounded-full bg-amber/10">
               <Sparkles className="h-8 w-8 text-amber" />
@@ -160,19 +178,19 @@ export function VariantManager() {
               No ads found
             </h3>
             <p className="mt-2 text-sm text-black/60">
-              Try adjusting your filters or generate new ads
+              {variants.length === 0 ? 'Generate new ads to get started' : 'Try adjusting your filters'}
             </p>
           </div>
         ) : (
           <>
             <div className="flex items-center justify-between">
               <p className="text-sm text-black/60">
-                Showing {variants.length} ad{variants.length !== 1 ? 's' : ''}
+                Showing {filteredVariants.length} of {variants.length} ad{variants.length !== 1 ? 's' : ''}
               </p>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
-              {variants.map((variant) => (
+              {filteredVariants.map((variant) => (
                 <AdVariantCard
                   key={variant.id}
                   variant={variant}

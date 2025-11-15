@@ -2,7 +2,6 @@ import { useState, useRef } from 'react'
 import { X, Upload, Star, Trash2 } from 'lucide-react'
 import type { Product } from '../types/dashboard'
 import { Button } from './ui/button'
-import { createProductAsset } from '../utils/productHelpers'
 import { useSupabaseProducts } from '../hooks/useSupabaseProducts'
 import { toast } from 'sonner'
 
@@ -12,7 +11,7 @@ interface ProductEditModalProps {
 }
 
 export function ProductEditModal({ product, onClose }: ProductEditModalProps) {
-  const { updateProduct } = useSupabaseProducts()
+  const { updateProduct, updateAsset, deleteAsset, uploadProductImage } = useSupabaseProducts()
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [isSaving, setIsSaving] = useState(false)
   const [formData, setFormData] = useState({
@@ -52,61 +51,73 @@ export function ProductEditModal({ product, onClose }: ProductEditModalProps) {
     fileInputRef.current?.click()
   }
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files
     if (!files || files.length === 0) return
 
-    Array.from(files).forEach((file) => {
+    for (const file of Array.from(files)) {
       if (!file.type.startsWith('image/')) {
         toast.error(`${file.name} is not an image file`)
-        return
+        continue
       }
 
-      const reader = new FileReader()
-      reader.onloadend = () => {
-        const imageUrl = reader.result as string
-        const newAsset = {
-          ...createProductAsset(imageUrl, formData.assets.length === 0),
-          productId: product.id,
-        }
-        setFormData((prev) => ({
-          ...prev,
-          assets: [...prev.assets, newAsset],
-        }))
-        toast.success(`${file.name} added`)
+      try {
+        await uploadProductImage(product.id, file)
+        toast.success(`${file.name} uploaded`)
+      } catch (error) {
+        console.error('Error uploading image:', error)
       }
-      reader.readAsDataURL(file)
-    })
+    }
   }
 
-  const handleSetPrimary = (imageId: string) => {
-    setFormData((prev) => ({
-      ...prev,
-      assets: prev.assets.map((img) => ({
-        ...img,
-        isPrimary: img.id === imageId,
-      })),
-    }))
+  const handleSetPrimary = async (imageId: string) => {
+    try {
+      const currentPrimary = formData.assets.find((a) => a.isPrimary)
+      
+      if (currentPrimary && currentPrimary.id !== imageId) {
+        await updateAsset(currentPrimary.id, product.id, { isPrimary: false })
+      }
+      
+      await updateAsset(imageId, product.id, { isPrimary: true })
+      
+      setFormData((prev) => ({
+        ...prev,
+        assets: prev.assets.map((img) => ({
+          ...img,
+          isPrimary: img.id === imageId,
+        })),
+      }))
+    } catch (error) {
+      console.error('Error setting primary image:', error)
+    }
   }
 
-  const handleDeleteImage = (imageId: string) => {
+  const handleDeleteImage = async (imageId: string) => {
     if (formData.assets.length === 1) {
       toast.error('Product must have at least one image')
       return
     }
 
-    const deletedImage = formData.assets.find((img) => img.id === imageId)
-    const updatedImages = formData.assets.filter((img) => img.id !== imageId)
-    
-    if (deletedImage?.isPrimary && updatedImages.length > 0) {
-      updatedImages[0].isPrimary = true
-    }
+    try {
+      const deletedImage = formData.assets.find((img) => img.id === imageId)
+      const updatedImages = formData.assets.filter((img) => img.id !== imageId)
+      
+      if (deletedImage?.isPrimary && updatedImages.length > 0) {
+        await updateAsset(updatedImages[0].id, product.id, { isPrimary: true })
+      }
+      
+      await deleteAsset(imageId, product.id)
 
-    setFormData((prev) => ({
-      ...prev,
-      assets: updatedImages,
-    }))
-    toast.success('Image deleted')
+      setFormData((prev) => ({
+        ...prev,
+        assets: prev.assets.filter((img) => img.id !== imageId).map((img, idx) => ({
+          ...img,
+          isPrimary: deletedImage?.isPrimary && idx === 0 ? true : img.isPrimary,
+        })),
+      }))
+    } catch (error) {
+      console.error('Error deleting image:', error)
+    }
   }
 
   return (

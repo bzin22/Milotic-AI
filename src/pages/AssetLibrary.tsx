@@ -16,7 +16,7 @@ export function AssetLibrary() {
   
   const [search, setSearch] = useAtom(productSearchAtom)
   const products = useAtomValue(filteredProductsAtom)
-  const { addProduct } = useSupabaseProducts()
+  const { addProduct, uploadProductImage } = useSupabaseProducts()
   const restaurantId = useAtomValue(currentRestaurantIdAtom)
   const [editingProduct, setEditingProduct] = useState<Product | null>(null)
   const [filterStock, setFilterStock] = useState<'all' | 'in-stock' | 'out-of-stock'>('all')
@@ -46,38 +46,26 @@ export function AssetLibrary() {
       toast.error(`Skipped ${fileArray.length - imageFiles.length} non-image files`)
     }
 
-    // NOTE: This currently creates products with base64 data URLs for quick prototyping.
-    // TODO: For production, upload files to Supabase Storage first using uploadAssetToStorage(),
-    // then create product assets with the public URLs from storage.
-    const images: Array<{ url: string; name: string }> = []
-    let loadedCount = 0
-
-    imageFiles.forEach((file) => {
-      const reader = new FileReader()
-      reader.onloadend = async () => {
-        const imageUrl = reader.result as string
-        images.push({ url: imageUrl, name: file.name })
-        loadedCount++
-
-        if (loadedCount === imageFiles.length) {
-          try {
-            // Create product in database
-            await addProduct({
-              restaurantId,
-              name: images[0].name.replace(/\.[^/.]+$/, ''),
-              description: 'Add a description for this product',
-              price: 0,
-              inStock: true,
-            })
-            toast.success(`Product created with ${images.length} image${images.length > 1 ? 's' : ''}`)
-            toast.info('Note: Image upload to storage coming soon')
-          } catch (error) {
-            console.error('Error creating product:', error)
-          }
-        }
+    try {
+      for (const file of imageFiles) {
+        const productName = file.name.replace(/\.[^/.]+$/, '')
+        
+        const newProduct = await addProduct({
+          restaurantId,
+          name: productName,
+          description: 'Add a description for this product',
+          price: 0,
+          inStock: true,
+        })
+        
+        await uploadProductImage(newProduct.id, file)
       }
-      reader.readAsDataURL(file)
-    })
+      
+      toast.success(`Created ${imageFiles.length} product${imageFiles.length > 1 ? 's' : ''} with images uploaded to storage`)
+    } catch (error) {
+      console.error('Error creating products:', error)
+      toast.error('Failed to create products')
+    }
   }
 
   const handleDragEnter = (e: React.DragEvent) => {

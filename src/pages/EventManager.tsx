@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus, Calendar, MapPin, Edit2, Trash2, Clock } from 'lucide-react';
+import { Plus, Calendar, MapPin, Edit2, Trash2, Clock, Search } from 'lucide-react';
 import { DashboardLayout } from '../components/DashboardLayout';
 import { EventEditModal } from '../components/EventEditModal';
 import { useInitializeLocationData } from '../hooks/useInitializeLocationData';
@@ -14,6 +14,7 @@ export function EventManager() {
   const [editingEvent, setEditingEvent] = useState<NearbyEvent | null>(null);
   const [isAddingNew, setIsAddingNew] = useState(false);
   const [filter, setFilter] = useState<'all' | 'upcoming' | 'past'>('upcoming');
+  const [search, setSearch] = useState('');
 
   const handleAdd = () => {
     setEditingEvent(null);
@@ -50,9 +51,16 @@ export function EventManager() {
 
   const now = new Date();
   const filteredEvents = events.filter((event) => {
-    if (filter === 'upcoming') return event.startsAt > now;
-    if (filter === 'past') return event.startsAt <= now;
-    return true;
+    const matchesTime = filter === 'all' ||
+      (filter === 'upcoming' && event.startsAt > now) ||
+      (filter === 'past' && event.startsAt <= now);
+    
+    const matchesSearch = search === '' ||
+      event.title.toLowerCase().includes(search.toLowerCase()) ||
+      (event.description && event.description.toLowerCase().includes(search.toLowerCase())) ||
+      event.venue.toLowerCase().includes(search.toLowerCase());
+    
+    return matchesTime && matchesSearch;
   }).sort((a, b) => b.startsAt.getTime() - a.startsAt.getTime());
 
   const formatDate = (date: Date): string => {
@@ -93,23 +101,35 @@ export function EventManager() {
     >
       <div className="p-8 space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2 rounded-full border border-black/10 bg-white/80 p-1">
-            {['upcoming', 'all', 'past'].map((f) => {
-              const isActive = filter === f;
-              return (
-                <button
-                  key={f}
-                  onClick={() => setFilter(f as typeof filter)}
-                  className={`rounded-full px-4 py-2 text-xs font-medium transition-all ${
-                    isActive
-                      ? 'bg-charcoal text-white'
-                      : 'text-black/60 hover:text-charcoal'
-                  }`}
-                >
-                  {f.charAt(0).toUpperCase() + f.slice(1)}
-                </button>
-              );
-            })}
+          <div className="flex-1 flex flex-col sm:flex-row gap-3 max-w-2xl">
+            <div className="relative flex-1">
+              <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-black/40" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search events..."
+                className="w-full rounded-full border border-black/10 bg-white/80 py-3 pl-11 pr-4 text-sm text-charcoal placeholder:text-black/40 focus:border-amber/50 focus:outline-none focus:ring-2 focus:ring-amber/20"
+              />
+            </div>
+            <div className="flex items-center gap-2 rounded-full border border-black/10 bg-white/80 p-1">
+              {['upcoming', 'all', 'past'].map((f) => {
+                const isActive = filter === f;
+                return (
+                  <button
+                    key={f}
+                    onClick={() => setFilter(f as typeof filter)}
+                    className={`rounded-full px-4 py-2 text-xs font-medium transition-all ${
+                      isActive
+                        ? 'bg-charcoal text-white'
+                        : 'text-black/60 hover:text-charcoal'
+                    }`}
+                  >
+                    {f.charAt(0).toUpperCase() + f.slice(1)}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <button
@@ -122,7 +142,7 @@ export function EventManager() {
         </div>
 
         <p className="text-sm text-black/60">
-          {filteredEvents.length} event{filteredEvents.length !== 1 ? 's' : ''}
+          Showing {filteredEvents.length} of {events.length} event{events.length !== 1 ? 's' : ''}
         </p>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

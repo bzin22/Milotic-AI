@@ -240,7 +240,6 @@ Changes propagate automatically to all components.
 1. Add asset management UI to ProductEditModal for updating/deleting assets
 2. Implement Supabase Storage upload for AssetLibrary (currently uses base64)
 3. Add deployment UI to DeviceManager page
-4. Build admin dashboard with cross-restaurant analytics using deprecated functions
 
 ### Medium Term
 1. Add search and filtering to all management pages
@@ -253,6 +252,8 @@ Changes propagate automatically to all components.
 2. Implement audit logging for all CRUD operations
 3. Add role-based access control
 4. Build analytics dashboard using query functions
+5. Build admin dashboard with cross-restaurant analytics using deprecated functions
+
 
 ---
 

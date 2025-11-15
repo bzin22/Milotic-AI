@@ -7,7 +7,12 @@ import {
   updateProduct as updateProductService,
   deleteProduct as deleteProductService,
 } from '../services/supabase/productService';
-import { uploadAssetToStorage, createProductAsset } from '../services/supabase/productAssetService';
+import { 
+  uploadAssetToStorage, 
+  createProductAsset,
+  updateProductAsset as updateProductAssetService,
+  deleteProductAsset as deleteProductAssetService,
+} from '../services/supabase/productAssetService';
 
 export function useSupabaseProducts() {
   const [products, setProducts] = useAtom(productsAtom);
@@ -127,6 +132,58 @@ export function useSupabaseProducts() {
     }
   };
 
+  const updateAsset = async (assetId: string, productId: string, updates: Partial<{ isPrimary: boolean }>): Promise<void> => {
+    try {
+      const updatedAsset = await updateProductAssetService(assetId, updates);
+      
+      setProductAssets((prev) =>
+        prev.map((a) => (a.id === assetId ? updatedAsset : a))
+      );
+      
+      const product = getProductById(productId);
+      if (product) {
+        setProducts((prev) =>
+          prev.map((p) =>
+            p.id === productId
+              ? { ...p, assets: p.assets.map((a) => (a.id === assetId ? updatedAsset : a)) }
+              : p
+          )
+        );
+      }
+      
+      toast.success('Asset updated');
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Failed to update asset';
+      toast.error(message);
+      throw error;
+    }
+  };
+
+  const deleteAsset = async (assetId: string, productId: string): Promise<void> => {
+    try {
+      await deleteProductAssetService(assetId);
+      
+      setProductAssets((prev) => prev.filter((a) => a.id !== assetId));
+      
+      const product = getProductById(productId);
+      if (product) {
+        setProducts((prev) =>
+          prev.map((p) =>
+            p.id === productId
+              ? { ...p, assets: p.assets.filter((a) => a.id !== assetId) }
+              : p
+          )
+        );
+      }
+      
+      toast.success('Asset deleted');
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Failed to delete asset';
+      toast.error(message);
+      throw error;
+    }
+  };
+
   return {
     products,
     addProduct,
@@ -138,6 +195,8 @@ export function useSupabaseProducts() {
     getOutOfStockProducts,
     selectProduct,
     uploadProductImage,
+    updateAsset,
+    deleteAsset,
   };
 }
 

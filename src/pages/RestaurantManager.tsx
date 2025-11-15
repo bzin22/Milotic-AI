@@ -1,10 +1,14 @@
 import { useState } from 'react';
 import { useAtomValue } from 'jotai';
-import { Plus, Building2, Settings as SettingsIcon, Trash2 } from 'lucide-react';
+import { Plus, Building2, Settings as SettingsIcon, Trash2, Search } from 'lucide-react';
 import { DashboardLayout } from '../components/DashboardLayout';
 import { RestaurantEditModal } from '../components/RestaurantEditModal';
+import { BulkActionsBar } from '../components/BulkActionsBar';
+import { ExportButton } from '../components/ExportButton';
 import { useInitializeLocationData } from '../hooks/useInitializeLocationData';
 import { useSupabaseRestaurants } from '../hooks/useSupabaseRestaurants';
+import { useBulkSelection } from '../hooks/useBulkSelection';
+import { useExport } from '../hooks/useExport';
 import { currentRestaurantAtom } from '../store/atoms';
 import type { Restaurant } from '../types/dashboard';
 import { toast } from 'sonner';
@@ -17,6 +21,8 @@ export function RestaurantManager() {
   
   const [editingRestaurant, setEditingRestaurant] = useState<Restaurant | null>(null);
   const [isAddingNew, setIsAddingNew] = useState(false);
+  const [search, setSearch] = useState('');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'inactive'>('all');
 
   const handleAdd = () => {
     setEditingRestaurant(null);
@@ -56,6 +62,57 @@ export function RestaurantManager() {
     setIsAddingNew(false);
   };
 
+  const filteredRestaurants = restaurants.filter((restaurant) => {
+    const matchesSearch = search === '' || 
+      restaurant.brandName.toLowerCase().includes(search.toLowerCase()) ||
+      restaurant.name.toLowerCase().includes(search.toLowerCase());
+    
+    const matchesStatus = statusFilter === 'all' ||
+      (statusFilter === 'active' && restaurant.isActive) ||
+      (statusFilter === 'inactive' && !restaurant.isActive);
+    
+    return matchesSearch && matchesStatus;
+  });
+
+  const bulkSelection = useBulkSelection(filteredRestaurants);
+  const { exportToCSV, exportToJSON } = useExport<Restaurant>('restaurants', {
+    id: 'ID',
+    brandName: 'Brand Name',
+    name: 'Name',
+    isActive: 'Status',
+    createdAt: 'Created Date',
+  });
+
+  const handleBulkDelete = async () => {
+    const selected = bulkSelection.getSelectedItems();
+    if (selected.length === 0) return;
+
+    if (selected.length === restaurants.length) {
+      toast.error('Cannot delete all restaurants');
+      return;
+    }
+
+    if (!confirm(`Delete ${selected.length} restaurant${selected.length > 1 ? 's' : ''}? This action cannot be undone.`)) {
+      return;
+    }
+
+    for (const restaurant of selected) {
+      await deleteRestaurant(restaurant.id);
+    }
+    bulkSelection.deselectAll();
+  };
+
+  const handleBulkToggleStatus = async (active: boolean) => {
+    const selected = bulkSelection.getSelectedItems();
+    if (selected.length === 0) return;
+
+    for (const restaurant of selected) {
+      await updateRestaurant(restaurant.id, { isActive: active });
+    }
+    bulkSelection.deselectAll();
+    toast.success(`${selected.length} restaurant${selected.length > 1 ? 's' : ''} ${active ? 'activated' : 'deactivated'}`);
+  };
+
   return (
     <DashboardLayout 
       title="Restaurants" 
@@ -63,31 +120,78 @@ export function RestaurantManager() {
       showAutoMode={false}
     >
       <div className="p-8 space-y-6">
-        <div className="flex items-center justify-between">
-          <p className="text-sm text-black/60">
-            {restaurants.length} restaurant{restaurants.length !== 1 ? 's' : ''}
-          </p>
-          <button
-            onClick={handleAdd}
-            className="flex items-center gap-2 rounded-full bg-gradient-to-br from-amber to-amber/80 px-6 py-3 text-sm font-medium text-white shadow-lg transition-all hover:scale-105"
-          >
-            <Plus className="h-4 w-4" />
-            Add Restaurant
-          </button>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex-1 flex flex-col sm:flex-row gap-3 max-w-2xl">
+            <div className="relative flex-1">
+              <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-black/40" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search restaurants..."
+                className="w-full rounded-full border border-black/10 bg-white/80 py-3 pl-11 pr-4 text-sm text-charcoal placeholder:text-black/40 focus:border-amber/50 focus:outline-none focus:ring-2 focus:ring-amber/20"
+              />
+            </div>
+            <div className="flex items-center gap-2 rounded-full border border-black/10 bg-white/80 p-1">
+              {(['all', 'active', 'inactive'] as const).map((status) => (
+                <button
+                  key={status}
+                  onClick={() => setStatusFilter(status)}
+                  className={`rounded-full px-4 py-2 text-xs font-medium transition-all ${
+                    statusFilter === status
+                      ? 'bg-charcoal text-white'
+                      : 'text-black/60 hover:text-charcoal'
+                  }`}
+                >
+                  {status.charAt(0).toUpperCase() + status.slice(1)}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <ExportButton
+              onExportCSV={() => exportToCSV(filteredRestaurants)}
+              onExportJSON={() => exportToJSON(filteredRestaurants)}
+            />
+            <button
+              onClick={handleAdd}
+              className="flex items-center gap-2 rounded-full bg-gradient-to-br from-amber to-amber/80 px-6 py-3 text-sm font-medium text-white shadow-lg transition-all hover:scale-105"
+            >
+              <Plus className="h-4 w-4" />
+              Add Restaurant
+            </button>
+          </div>
         </div>
 
+        <p className="text-sm text-black/60">
+          Showing {filteredRestaurants.length} of {restaurants.length} restaurant{restaurants.length !== 1 ? 's' : ''}
+        </p>
+
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {restaurants.map((restaurant) => (
+          {filteredRestaurants.map((restaurant) => (
             <div
               key={restaurant.id}
               className={`group relative overflow-hidden rounded-2xl border-2 bg-white p-6 shadow-sm transition-all hover:shadow-lg ${
                 currentRestaurant?.id === restaurant.id
                   ? 'border-amber'
+                  : bulkSelection.isSelected(restaurant.id)
+                  ? 'border-amber'
                   : 'border-black/10'
               }`}
             >
+              {/* Checkbox */}
+              <div className="absolute top-4 left-4 z-10">
+                <input
+                  type="checkbox"
+                  checked={bulkSelection.isSelected(restaurant.id)}
+                  onChange={() => bulkSelection.toggleSelection(restaurant.id)}
+                  className="h-5 w-5 rounded border-black/20 text-amber focus:ring-amber/20 cursor-pointer"
+                  onClick={(e) => e.stopPropagation()}
+                />
+              </div>
+
               {/* Header */}
-              <div className="mb-4 flex items-start justify-between">
+              <div className="mb-4 flex items-start justify-between pl-8">
                 <div className="flex items-center gap-3">
                   {restaurant.logoUrl ? (
                     <img
@@ -189,16 +293,16 @@ export function RestaurantManager() {
           ))}
         </div>
 
-        {restaurants.length === 0 && (
+        {filteredRestaurants.length === 0 && (
           <div className="flex flex-col items-center justify-center py-16">
             <div className="flex h-16 w-16 items-center justify-center rounded-full bg-amber/10">
               <Building2 className="h-8 w-8 text-amber" />
             </div>
             <h3 className="mt-4 font-display text-xl font-semibold text-charcoal">
-              No restaurants yet
+              {restaurants.length === 0 ? 'No restaurants yet' : 'No restaurants found'}
             </h3>
             <p className="mt-2 text-sm text-black/60">
-              Get started by adding your first restaurant
+              {restaurants.length === 0 ? 'Get started by adding your first restaurant' : 'Try adjusting your filters'}
             </p>
           </div>
         )}
@@ -212,6 +316,29 @@ export function RestaurantManager() {
           isNew={isAddingNew}
         />
       )}
+
+      <BulkActionsBar
+        selectedCount={bulkSelection.selectedCount}
+        onClear={bulkSelection.deselectAll}
+        actions={[
+          {
+            label: 'Activate',
+            onClick: () => handleBulkToggleStatus(true),
+            variant: 'secondary',
+          },
+          {
+            label: 'Deactivate',
+            onClick: () => handleBulkToggleStatus(false),
+            variant: 'secondary',
+          },
+          {
+            label: 'Delete',
+            icon: <Trash2 className="h-3 w-3 mr-1.5" />,
+            onClick: handleBulkDelete,
+            variant: 'destructive' as const,
+          },
+        ]}
+      />
     </DashboardLayout>
   );
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useAtomValue } from 'jotai';
-import { Plus, MapPin, Edit2, Trash2, ExternalLink } from 'lucide-react';
+import { Plus, MapPin, Edit2, Trash2, ExternalLink, Search } from 'lucide-react';
 import { DashboardLayout } from '../components/DashboardLayout';
 import { LocationEditModal } from '../components/LocationEditModal';
 import { useInitializeLocationData } from '../hooks/useInitializeLocationData';
@@ -18,6 +18,8 @@ export function LocationManager() {
   
   const [editingLocation, setEditingLocation] = useState<Location | null>(null);
   const [isAddingNew, setIsAddingNew] = useState(false);
+  const [search, setSearch] = useState('');
+  const [deploymentFilter, setDeploymentFilter] = useState<'all' | 'none' | '1-5' | '5+'>('all');
 
   const handleAdd = () => {
     setEditingLocation(null);
@@ -57,6 +59,20 @@ export function LocationManager() {
     return getDeploymentsByLocation(locationId).length;
   };
 
+  const filteredLocations = locations.filter((location) => {
+    const matchesSearch = search === '' || 
+      location.name.toLowerCase().includes(search.toLowerCase()) ||
+      location.address.toLowerCase().includes(search.toLowerCase());
+    
+    const deploymentCount = getDeploymentCount(location.id);
+    const matchesDeployments = deploymentFilter === 'all' ||
+      (deploymentFilter === 'none' && deploymentCount === 0) ||
+      (deploymentFilter === '1-5' && deploymentCount >= 1 && deploymentCount <= 5) ||
+      (deploymentFilter === '5+' && deploymentCount > 5);
+    
+    return matchesSearch && matchesDeployments;
+  });
+
   return (
     <DashboardLayout 
       title="Locations" 
@@ -64,10 +80,34 @@ export function LocationManager() {
       showAutoMode={false}
     >
       <div className="p-8 space-y-6">
-        <div className="flex items-center justify-between">
-          <p className="text-sm text-black/60">
-            {locations.length} location{locations.length !== 1 ? 's' : ''}
-          </p>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex-1 flex flex-col sm:flex-row gap-3 max-w-2xl">
+            <div className="relative flex-1">
+              <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-black/40" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search locations..."
+                className="w-full rounded-full border border-black/10 bg-white/80 py-3 pl-11 pr-4 text-sm text-charcoal placeholder:text-black/40 focus:border-amber/50 focus:outline-none focus:ring-2 focus:ring-amber/20"
+              />
+            </div>
+            <div className="flex items-center gap-2 rounded-full border border-black/10 bg-white/80 p-1">
+              {(['all', 'none', '1-5', '5+'] as const).map((filter) => (
+                <button
+                  key={filter}
+                  onClick={() => setDeploymentFilter(filter)}
+                  className={`rounded-full px-3 py-2 text-xs font-medium transition-all whitespace-nowrap ${
+                    deploymentFilter === filter
+                      ? 'bg-charcoal text-white'
+                      : 'text-black/60 hover:text-charcoal'
+                  }`}
+                >
+                  {filter === 'all' ? 'All' : filter === 'none' ? 'No Ads' : `${filter} Ads`}
+                </button>
+              ))}
+            </div>
+          </div>
           <button
             onClick={handleAdd}
             className="flex items-center gap-2 rounded-full bg-gradient-to-br from-amber to-amber/80 px-6 py-3 text-sm font-medium text-white shadow-lg transition-all hover:scale-105"
@@ -77,8 +117,12 @@ export function LocationManager() {
           </button>
         </div>
 
+        <p className="text-sm text-black/60">
+          Showing {filteredLocations.length} of {locations.length} location{locations.length !== 1 ? 's' : ''}
+        </p>
+
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {locations.map((location) => {
+          {filteredLocations.map((location) => {
             const deploymentCount = getDeploymentCount(location.id);
             
             return (
@@ -169,16 +213,16 @@ export function LocationManager() {
           })}
         </div>
 
-        {locations.length === 0 && (
+        {filteredLocations.length === 0 && (
           <div className="flex flex-col items-center justify-center py-16">
             <div className="flex h-16 w-16 items-center justify-center rounded-full bg-amber/10">
               <MapPin className="h-8 w-8 text-amber" />
             </div>
             <h3 className="mt-4 font-display text-xl font-semibold text-charcoal">
-              No locations yet
+              {locations.length === 0 ? 'No locations yet' : 'No locations found'}
             </h3>
             <p className="mt-2 text-sm text-black/60">
-              Get started by adding your first location
+              {locations.length === 0 ? 'Get started by adding your first location' : 'Try adjusting your filters'}
             </p>
           </div>
         )}
