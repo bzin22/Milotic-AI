@@ -1,9 +1,12 @@
 import { Link, useLocation } from 'react-router-dom'
-import { LayoutDashboard, Image, Layers, BarChart3, Map, MapPin, Settings } from 'lucide-react'
+import { LayoutDashboard, Image, Layers, BarChart3, Map, MapPin, Settings, Building2, Navigation, Calendar } from 'lucide-react'
 
 const navItems = [
   { label: 'Dashboard', icon: LayoutDashboard, path: '/admin' },
-  { label: 'Locations', icon: Map, path: '/admin/locations' },
+  { label: 'Restaurants', icon: Building2, path: '/admin/restaurants' },
+  { label: 'Locations', icon: Navigation, path: '/admin/locations-manager' },
+  { label: 'Events', icon: Calendar, path: '/admin/events' },
+  { label: 'Locations Map', icon: Map, path: '/admin/locations' },
   { label: 'Location Dashboard', icon: MapPin, path: '/admin/location' },
   { label: 'Assets', icon: Image, path: '/admin/assets' },
   { label: 'Ads', icon: Layers, path: '/admin/variants' },

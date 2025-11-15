@@ -19,6 +19,11 @@ function mapRowToProductAsset(row: ProductAssetRow): ProductAsset {
   };
 }
 
+/**
+ * Fetch all assets for a specific product.
+ * Currently assets are loaded with products, but this function is useful
+ * for lazy-loading assets or refreshing asset lists independently.
+ */
 export async function fetchAssetsByProduct(productId: string): Promise<ProductAsset[]> {
   const { data, error } = await supabase
     .from('product_assets')

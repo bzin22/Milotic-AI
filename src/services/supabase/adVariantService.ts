@@ -40,6 +40,11 @@ function mapRowToAdVariant(row: AdVariantRow): AdVariant {
   };
 }
 
+/**
+ * Fetch all ad variants across all restaurants.
+ * @deprecated Use fetchAdVariantsByRestaurant() instead for better scoping.
+ * This function is kept for potential admin/reporting features.
+ */
 export async function fetchAdVariants(): Promise<AdVariant[]> {
   const { data, error } = await supabase
     .from('ad_variants')
@@ -69,6 +74,10 @@ export async function fetchAdVariantsByRestaurant(restaurantId: string): Promise
   return data.map(mapRowToAdVariant);
 }
 
+/**
+ * Fetch all ad variants for a specific product.
+ * Useful for product-level ad management and analytics.
+ */
 export async function fetchAdVariantsByProduct(productId: string): Promise<AdVariant[]> {
   const { data, error } = await supabase
     .from('ad_variants')

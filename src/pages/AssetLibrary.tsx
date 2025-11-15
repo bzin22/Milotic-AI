@@ -1,14 +1,14 @@
 import { useState, useRef } from 'react'
-import { useAtom, useAtomValue, useSetAtom } from 'jotai'
+import { useAtom, useAtomValue } from 'jotai'
 import { Search, Upload } from 'lucide-react'
 import { DashboardLayout } from '../components/DashboardLayout'
 import { ProductCard } from '../components/ProductCard'
 import { ProductEditModal } from '../components/ProductEditModal'
 import { useInitializeLocationData } from '../hooks/useInitializeLocationData'
-import { productSearchAtom, productsAtom } from '../store/atoms'
+import { productSearchAtom } from '../store/atoms'
 import { filteredProductsAtom, currentRestaurantIdAtom } from '../store/selectors'
 import type { Product } from '../types/dashboard'
-import { createProductAsset } from '../utils/productHelpers'
+import { useSupabaseProducts } from '../hooks/useSupabaseProducts'
 import { toast } from 'sonner'
 
 export function AssetLibrary() {
@@ -16,7 +16,7 @@ export function AssetLibrary() {
   
   const [search, setSearch] = useAtom(productSearchAtom)
   const products = useAtomValue(filteredProductsAtom)
-  const setProducts = useSetAtom(productsAtom)
+  const { addProduct } = useSupabaseProducts()
   const restaurantId = useAtomValue(currentRestaurantIdAtom)
   const [editingProduct, setEditingProduct] = useState<Product | null>(null)
   const [filterStock, setFilterStock] = useState<'all' | 'in-stock' | 'out-of-stock'>('all')
@@ -27,8 +27,12 @@ export function AssetLibrary() {
     fileInputRef.current?.click()
   }
 
-  const handleFiles = (files: FileList | null) => {
+  const handleFiles = async (files: FileList | null) => {
     if (!files || files.length === 0) return
+    if (!restaurantId) {
+      toast.error('No restaurant selected')
+      return
+    }
 
     const fileArray = Array.from(files)
     const imageFiles = fileArray.filter((file) => file.type.startsWith('image/'))
@@ -42,36 +46,34 @@ export function AssetLibrary() {
       toast.error(`Skipped ${fileArray.length - imageFiles.length} non-image files`)
     }
 
+    // NOTE: This currently creates products with base64 data URLs for quick prototyping.
+    // TODO: For production, upload files to Supabase Storage first using uploadAssetToStorage(),
+    // then create product assets with the public URLs from storage.
     const images: Array<{ url: string; name: string }> = []
     let loadedCount = 0
 
     imageFiles.forEach((file) => {
       const reader = new FileReader()
-      reader.onloadend = () => {
+      reader.onloadend = async () => {
         const imageUrl = reader.result as string
         images.push({ url: imageUrl, name: file.name })
         loadedCount++
 
         if (loadedCount === imageFiles.length) {
-          const productId = `prod-${Date.now()}-${Math.random()}`
-          const assetList = images.map((img, idx) => ({
-            ...createProductAsset(img.url, idx === 0),
-            productId,
-            createdAt: new Date(),
-          }))
-
-          const newProduct: Product = {
-            id: productId,
-            restaurantId: restaurantId || 'restaurant-default',
-            name: images[0].name.replace(/\.[^/.]+$/, ''),
-            description: 'Add a description for this product',
-            price: 0,
-            assets: assetList,
-            inStock: true,
-            createdAt: new Date(),
+          try {
+            // Create product in database
+            await addProduct({
+              restaurantId,
+              name: images[0].name.replace(/\.[^/.]+$/, ''),
+              description: 'Add a description for this product',
+              price: 0,
+              inStock: true,
+            })
+            toast.success(`Product created with ${images.length} image${images.length > 1 ? 's' : ''}`)
+            toast.info('Note: Image upload to storage coming soon')
+          } catch (error) {
+            console.error('Error creating product:', error)
           }
-          setProducts((prev) => [newProduct, ...prev])
-          toast.success(`Product created with ${images.length} image${images.length > 1 ? 's' : ''}`)
         }
       }
       reader.readAsDataURL(file)

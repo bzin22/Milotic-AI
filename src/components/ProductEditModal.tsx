@@ -1,10 +1,9 @@
 import { useState, useRef } from 'react'
-import { useSetAtom } from 'jotai'
 import { X, Upload, Star, Trash2 } from 'lucide-react'
 import type { Product } from '../types/dashboard'
-import { productsAtom } from '../store/atoms'
 import { Button } from './ui/button'
 import { createProductAsset } from '../utils/productHelpers'
+import { useSupabaseProducts } from '../hooks/useSupabaseProducts'
 import { toast } from 'sonner'
 
 interface ProductEditModalProps {
@@ -13,8 +12,9 @@ interface ProductEditModalProps {
 }
 
 export function ProductEditModal({ product, onClose }: ProductEditModalProps) {
-  const setProducts = useSetAtom(productsAtom)
+  const { updateProduct } = useSupabaseProducts()
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const [isSaving, setIsSaving] = useState(false)
   const [formData, setFormData] = useState({
     name: product?.name || '',
     description: product?.description || '',
@@ -25,24 +25,27 @@ export function ProductEditModal({ product, onClose }: ProductEditModalProps) {
 
   if (!product) return null
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (formData.assets.length === 0) {
       toast.error('Product must have at least one image')
       return
     }
     
-    setProducts((prev) =>
-      prev.map((p) =>
-        p.id === product.id
-          ? {
-              ...p,
-              ...formData,
-            }
-          : p
-      )
-    )
-    toast.success(`${formData.name} updated successfully`)
-    onClose()
+    setIsSaving(true)
+    try {
+      await updateProduct(product.id, {
+        name: formData.name,
+        description: formData.description,
+        price: formData.price,
+        inStock: formData.inStock,
+      })
+      toast.success(`${formData.name} updated successfully`)
+      onClose()
+    } catch (error) {
+      console.error('Error saving product:', error)
+    } finally {
+      setIsSaving(false)
+    }
   }
 
   const handleUploadImages = () => {
@@ -251,9 +254,10 @@ export function ProductEditModal({ product, onClose }: ProductEditModalProps) {
           </Button>
           <Button
             onClick={handleSave}
+            disabled={isSaving}
             className="flex-1 rounded-full"
           >
-            Save Changes
+            {isSaving ? 'Saving...' : 'Save Changes'}
           </Button>
         </div>
       </div>

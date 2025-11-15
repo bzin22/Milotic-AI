@@ -5,6 +5,11 @@ import type { Database } from '../../integrations/supabase/types';
 type ProductRow = Database['public']['Tables']['products']['Row'];
 type ProductInsert = Database['public']['Tables']['products']['Insert'];
 
+/**
+ * Fetch all products across all restaurants.
+ * @deprecated Use fetchProductsByRestaurant() instead for better scoping.
+ * This function is kept for potential admin/reporting features.
+ */
 export async function fetchProducts(): Promise<Product[]> {
   const { data: productsData, error: productsError } = await supabase
     .from('products')

@@ -9,6 +9,9 @@ import { Analytics } from './pages/Analytics'
 import { LocationsMap } from './pages/LocationsMap'
 import { LocationDashboard } from './pages/LocationDashboard'
 import { Settings } from './pages/Settings'
+import { RestaurantManager } from './pages/RestaurantManager'
+import { LocationManager } from './pages/LocationManager'
+import { EventManager } from './pages/EventManager'
 import DeviceManager from './pages/DeviceManager'
 import DeviceDetail from './pages/DeviceDetail'
 import LiveStats from './pages/LiveStats'
@@ -21,6 +24,9 @@ function App() {
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin/restaurants" element={<RestaurantManager />} />
+          <Route path="/admin/locations-manager" element={<LocationManager />} />
+          <Route path="/admin/events" element={<EventManager />} />
           <Route path="/admin/assets" element={<AssetLibrary />} />
           <Route path="/admin/variants" element={<VariantManager />} />
           <Route path="/admin/analytics" element={<Analytics />} />

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useAtom, useAtomValue, useSetAtom } from 'jotai'
+import { useAtom, useAtomValue } from 'jotai'
 import { Sparkles } from 'lucide-react'
 import { DashboardLayout } from '../components/DashboardLayout'
 import { AdVariantCard } from '../components/AdVariantCard'
@@ -7,19 +7,20 @@ import { AdVariantPreviewModal } from '../components/AdVariantPreviewModal'
 import { ProductSelectorModal } from '../components/ProductSelectorModal'
 import { VariantOptionsModal } from '../components/VariantOptionsModal'
 import { useInitializeLocationData } from '../hooks/useInitializeLocationData'
-import { variantFilterAtom, adVariantsAtom } from '../store/atoms'
+import { variantFilterAtom } from '../store/atoms'
 import { filteredAdVariantsAtom } from '../store/selectors'
 import type { AdVariant, AdVariantStatus, Product } from '../types/dashboard'
 import { toast } from 'sonner'
 import { isGeminiConfigured } from '../services/geminiService'
 import { generateVariantOptions, isOpenAIConfigured, type VariantOption } from '../services/openaiService'
+import { useSupabaseAdVariants } from '../hooks/useSupabaseAdVariants'
 
 export function VariantManager() {
   useInitializeLocationData()
   
   const [filters, setFilters] = useAtom(variantFilterAtom)
   const variants = useAtomValue(filteredAdVariantsAtom)
-  const setAllVariants = useSetAtom(adVariantsAtom)
+  const { addVariant } = useSupabaseAdVariants()
   const [previewVariant, setPreviewVariant] = useState<AdVariant | null>(null)
   const [showProductSelector, setShowProductSelector] = useState(false)
   const [showVariantOptions, setShowVariantOptions] = useState(false)
@@ -82,28 +83,26 @@ export function VariantManager() {
     }
   }
 
-  const handleVariantsCreated = (variants: Omit<AdVariant, 'id' | 'createdAt'>[]) => {
-    // Add IDs and timestamps
-    const completeVariants = variants.map(v => ({
-      ...v,
-      id: `ad-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
-      createdAt: new Date(),
-    }))
-    
-    // Add to state
-    setAllVariants((prev) => [...completeVariants, ...prev])
+  const handleVariantsCreated = async (variants: Omit<AdVariant, 'id' | 'createdAt'>[]) => {
+    // Save all variants to database
+    try {
+      await Promise.all(variants.map(variant => addVariant(variant)))
+      
+      toast.success(
+        `Created ${variants.length} ad${variants.length > 1 ? 's' : ''}!`,
+        {
+          description: 'Review them in the draft section.',
+        }
+      )
 
-    toast.success(
-      `Created ${variants.length} ad${variants.length > 1 ? 's' : ''}!`,
-      {
-        description: 'Review them in the draft section.',
-      }
-    )
-
-    // Close modal and reset state
-    setShowVariantOptions(false)
-    setVariantOptions([])
-    setSelectedProduct(null)
+      // Close modal and reset state
+      setShowVariantOptions(false)
+      setVariantOptions([])
+      setSelectedProduct(null)
+    } catch (error) {
+      console.error('Error saving variants:', error)
+      // Individual errors are already shown by addVariant via toast
+    }
   }
 
   const handleBackToProductSelection = () => {
