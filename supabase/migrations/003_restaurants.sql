@@ -1,7 +1,7 @@
--- Migration 007: Restaurants table
+-- Migration 003: Restaurants table
 -- Restaurant/brand information
 
-CREATE TABLE IF NOT EXISTS restaurants (
+CREATE TABLE restaurants (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   name TEXT NOT NULL,
   brand_name TEXT NOT NULL,
@@ -35,4 +35,45 @@ ALTER TABLE users
 COMMENT ON TABLE restaurants IS 'Restaurant brands and their settings';
 COMMENT ON COLUMN restaurants.brand_name IS 'Public-facing brand name';
 COMMENT ON COLUMN restaurants.settings IS 'Restaurant settings (primaryColor, timezone, currency)';
+
+-- ============================================================================
+-- ROW LEVEL SECURITY POLICIES
+-- ============================================================================
+
+ALTER TABLE restaurants ENABLE ROW LEVEL SECURITY;
+
+-- Policy: Users can read their own restaurant
+CREATE POLICY "Users can read own restaurant"
+  ON restaurants
+  FOR SELECT
+  USING (
+    current_user_restaurant_id() = id
+    OR is_super_admin()
+  );
+
+-- Policy: Restaurant admins can update their restaurant
+CREATE POLICY "Restaurant admins can update own restaurant"
+  ON restaurants
+  FOR UPDATE
+  USING (
+    current_user_restaurant_id() = id
+    OR is_super_admin()
+  );
+
+-- Policy: Restaurant admins can create restaurants
+CREATE POLICY "Restaurant admins can create restaurants"
+  ON restaurants
+  FOR INSERT
+  WITH CHECK (
+    auth.uid() IS NOT NULL
+    AND (
+      (SELECT role FROM users WHERE id = auth.uid()) IN ('restaurant-admin', 'super-admin')
+    )
+  );
+
+-- Policy: Super admins can delete restaurants
+CREATE POLICY "Super admins can delete restaurants"
+  ON restaurants
+  FOR DELETE
+  USING (is_super_admin());
 

@@ -1,7 +1,7 @@
--- Migration 013: Location Deployments table
+-- Migration 009: Location Deployments
 -- Ad deployment tracking per location
 
-CREATE TABLE IF NOT EXISTS location_deployments (
+CREATE TABLE location_deployments (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   location_id UUID REFERENCES locations(id) ON DELETE CASCADE NOT NULL,
   ad_variant_id UUID REFERENCES ad_variants(id) ON DELETE CASCADE NOT NULL,
@@ -29,4 +29,41 @@ CREATE TRIGGER update_location_deployments_updated_at
 COMMENT ON TABLE location_deployments IS 'Ad variant deployments to specific locations';
 COMMENT ON COLUMN location_deployments.performance IS 'Deployment-specific performance metrics (views, scans, conversions, dwellTime, deviceCount)';
 COMMENT ON COLUMN location_deployments.is_active IS 'Whether this deployment is currently active';
+
+-- ============================================================================
+-- ROW LEVEL SECURITY POLICIES
+-- ============================================================================
+
+ALTER TABLE location_deployments ENABLE ROW LEVEL SECURITY;
+
+-- Policy: Users can read deployments for their restaurant locations
+CREATE POLICY "Users can read restaurant deployments"
+  ON location_deployments
+  FOR SELECT
+  USING (
+    EXISTS (
+      SELECT 1 FROM locations
+      WHERE locations.id = location_deployments.location_id
+      AND (current_user_restaurant_id() = locations.restaurant_id OR is_super_admin())
+    )
+  );
+
+-- Policy: Users can manage deployments for their restaurant locations
+CREATE POLICY "Users can manage restaurant deployments"
+  ON location_deployments
+  FOR ALL
+  USING (
+    EXISTS (
+      SELECT 1 FROM locations
+      WHERE locations.id = location_deployments.location_id
+      AND (current_user_restaurant_id() = locations.restaurant_id OR is_super_admin())
+    )
+  )
+  WITH CHECK (
+    EXISTS (
+      SELECT 1 FROM locations
+      WHERE locations.id = location_deployments.location_id
+      AND (current_user_restaurant_id() = locations.restaurant_id OR is_super_admin())
+    )
+  );
 

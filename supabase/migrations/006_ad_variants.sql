@@ -1,7 +1,7 @@
--- Migration 011: Ad Variants table
+-- Migration 006: Ad Variants
 -- Generated ad content with contextual triggers
 
-CREATE TABLE IF NOT EXISTS ad_variants (
+CREATE TABLE ad_variants (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   restaurant_id UUID REFERENCES restaurants(id) ON DELETE CASCADE NOT NULL,
   product_id UUID REFERENCES products(id) ON DELETE CASCADE NOT NULL,
@@ -43,4 +43,32 @@ COMMENT ON COLUMN ad_variants.triggers IS 'Contextual triggers (weather, tempera
 COMMENT ON COLUMN ad_variants.performance IS 'Performance metrics (views, scans, conversions, dwellTime)';
 COMMENT ON COLUMN ad_variants.status IS 'Variant status: draft, published, live, scheduled, or archived';
 COMMENT ON COLUMN ad_variants.priority IS 'Priority for display (higher = more important)';
+
+-- ============================================================================
+-- ROW LEVEL SECURITY POLICIES
+-- ============================================================================
+
+ALTER TABLE ad_variants ENABLE ROW LEVEL SECURITY;
+
+-- Policy: Users can read ad variants from their restaurant
+CREATE POLICY "Users can read restaurant ad variants"
+  ON ad_variants
+  FOR SELECT
+  USING (
+    current_user_restaurant_id() = restaurant_id
+    OR is_super_admin()
+  );
+
+-- Policy: Users can manage ad variants from their restaurant
+CREATE POLICY "Users can manage restaurant ad variants"
+  ON ad_variants
+  FOR ALL
+  USING (
+    current_user_restaurant_id() = restaurant_id
+    OR is_super_admin()
+  )
+  WITH CHECK (
+    current_user_restaurant_id() = restaurant_id
+    OR is_super_admin()
+  );
 

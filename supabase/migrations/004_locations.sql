@@ -1,7 +1,7 @@
--- Migration 008: Locations table
+-- Migration 004: Locations table
 -- Physical restaurant locations
 
-CREATE TABLE IF NOT EXISTS locations (
+CREATE TABLE locations (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   restaurant_id UUID REFERENCES restaurants(id) ON DELETE CASCADE NOT NULL,
   name TEXT NOT NULL,
@@ -26,18 +26,37 @@ CREATE TRIGGER update_locations_updated_at
   FOR EACH ROW
   EXECUTE FUNCTION update_updated_at_column();
 
--- Update devices table to add foreign key to locations
-ALTER TABLE devices
-  DROP COLUMN IF EXISTS location_id;
-
-ALTER TABLE devices
-  ADD COLUMN location_id UUID REFERENCES locations(id) ON DELETE SET NULL;
-
-CREATE INDEX IF NOT EXISTS idx_devices_location ON devices(location_id);
-
 -- Comments
 COMMENT ON TABLE locations IS 'Physical restaurant locations';
 COMMENT ON COLUMN locations.display_id IS 'Human-readable location identifier (e.g., BBL-MSG-01)';
 COMMENT ON COLUMN locations.latitude IS 'Location latitude coordinate';
 COMMENT ON COLUMN locations.longitude IS 'Location longitude coordinate';
+
+-- ============================================================================
+-- ROW LEVEL SECURITY POLICIES
+-- ============================================================================
+
+ALTER TABLE locations ENABLE ROW LEVEL SECURITY;
+
+-- Policy: Users can read locations from their restaurant
+CREATE POLICY "Users can read restaurant locations"
+  ON locations
+  FOR SELECT
+  USING (
+    current_user_restaurant_id() = restaurant_id
+    OR is_super_admin()
+  );
+
+-- Policy: Users can manage locations from their restaurant
+CREATE POLICY "Users can manage restaurant locations"
+  ON locations
+  FOR ALL
+  USING (
+    current_user_restaurant_id() = restaurant_id
+    OR is_super_admin()
+  )
+  WITH CHECK (
+    current_user_restaurant_id() = restaurant_id
+    OR is_super_admin()
+  );
 
