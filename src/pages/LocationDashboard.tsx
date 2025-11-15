@@ -3,7 +3,6 @@ import { MapPin, TrendingUp, Eye, Target, Zap } from 'lucide-react';
 import { DashboardLayout } from '../components/DashboardLayout';
 import { SignFaceManager } from '../components/SignFaceManager';
 import { NearbyEvents } from '../components/NearbyEvents';
-import { useInitializeMockData } from '../hooks/useInitializeMockData';
 import { useInitializeLocationData } from '../hooks/useInitializeLocationData';
 import { selectedLocationAtom, currentContextAtom } from '../store/atoms';
 import { locationStatsAtom } from '../store/selectors';
@@ -13,7 +12,6 @@ import { locationStatsAtom } from '../store/selectors';
  * Example: Blue Bottle @ Madison Square Garden with Knicks game context
  */
 export function LocationDashboard() {
-  useInitializeMockData();
   useInitializeLocationData();
 
   const location = useAtomValue(selectedLocationAtom);

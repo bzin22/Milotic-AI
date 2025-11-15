@@ -3,7 +3,6 @@ import { MapPin, Navigation, CheckCircle2 } from 'lucide-react';
 import { useState } from 'react';
 import { DashboardLayout } from '../components/DashboardLayout';
 import { MapboxMap } from '../components/MapboxMap';
-import { useInitializeMockData } from '../hooks/useInitializeMockData';
 import { useInitializeLocationData } from '../hooks/useInitializeLocationData';
 import { currentRestaurantLocationsAtom } from '../store/selectors';
 import { selectedLocationAtom, locationDeploymentsAtom } from '../store/atoms';
@@ -15,7 +14,6 @@ import { useNavigate } from 'react-router-dom';
  * Interactive Mapbox map with hover states and location cards
  */
 export function LocationsMap() {
-  useInitializeMockData();
   useInitializeLocationData();
 
   const locations = useAtomValue(currentRestaurantLocationsAtom);

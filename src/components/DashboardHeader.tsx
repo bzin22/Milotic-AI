@@ -1,6 +1,6 @@
 import { Sparkles, User } from 'lucide-react'
 import { LocationSelector } from './LocationSelector'
-import { DataThemeSelector } from './DataThemeSelector'
+import { RestaurantSelector } from './RestaurantSelector'
 
 interface DashboardHeaderProps {
   title?: string
@@ -23,7 +23,7 @@ export function DashboardHeader({
       </div>
 
       <div className="flex items-center gap-4">
-        <DataThemeSelector />
+        <RestaurantSelector />
         
         {showLocationSelector && <LocationSelector />}
         

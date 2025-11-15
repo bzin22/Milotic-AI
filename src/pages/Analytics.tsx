@@ -2,7 +2,7 @@ import { useAtomValue } from 'jotai'
 import { TrendingUp, Download } from 'lucide-react'
 import { DashboardLayout } from '../components/DashboardLayout'
 import { QuickStats } from '../components/QuickStats'
-import { useInitializeMockData } from '../hooks/useInitializeMockData'
+import { useInitializeLocationData } from '../hooks/useInitializeLocationData'
 import { topPerformingAdsAtom } from '../store/selectors'
 import { productsAtom } from '../store/atoms'
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts'
@@ -36,7 +36,7 @@ const audienceData = [
 const COLORS = ['#FF9D15', '#111112', '#1A1A1E', '#FFB347']
 
 export function Analytics() {
-  useInitializeMockData()
+  useInitializeLocationData()
   
   const topAds = useAtomValue(topPerformingAdsAtom)
   const products = useAtomValue(productsAtom)

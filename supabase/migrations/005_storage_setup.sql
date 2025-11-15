@@ -29,6 +29,6 @@
 -- 3. Set public to true
 -- 4. Add RLS policies as shown above
 
--- Comments
-COMMENT ON SCHEMA storage IS 'Supabase storage schema for media files';
+-- Note: Cannot add schema comments without owner permissions
+-- COMMENT ON SCHEMA storage IS 'Supabase storage schema for media files';
 

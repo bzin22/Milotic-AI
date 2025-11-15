@@ -27,7 +27,7 @@ export function useSignFaces() {
       //   .select('*')
       //   .eq('location_id', locationId);
       
-      // For now, using mock data loaded from useInitializeMockData
+      // Using data loaded from Supabase via useSupabaseData
       console.log('Devices loaded from mock data', locationId ?? 'all');
     } catch (error) {
       console.error('Error loading devices:', error);

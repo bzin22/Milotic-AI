@@ -15,6 +15,7 @@ import type {
   AdVariant,
 } from '../types/dashboard';
 
+// Internal types for mock data (will be normalized by mockDataNormalizer)
 interface ProductImage {
   id: string;
   url: string;

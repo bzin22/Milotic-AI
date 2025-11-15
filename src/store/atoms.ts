@@ -17,7 +17,6 @@ import type {
   DeviceAdAssignment,
   AdVariantStatus,
 } from '../types/dashboard';
-import type { DataTheme } from '../utils/dataThemeManager';
 
 // Helper to create an atom backed by localStorage
 function atomWithStorage<T>(key: string, initialValue: T) {
@@ -117,16 +116,11 @@ export const variantFilterAtom = atom<{
   product: null,
 });
 
-// Data theme selector (for switching between different mock data sets)
-// Backed by localStorage to persist user's selection across page refreshes
-export const dataThemeAtom = atomWithStorage<DataTheme>('reframe-data-theme', 'bluebottle');
-
 // Device management (Raspberry Pi integration)
 export const devicesAtom = atom<Device[]>([]);
 export const engagementEventsAtom = atom<EngagementEvent[]>([]);
 export const deviceStatsAtom = atom<DeviceStats[]>([]);
 export const selectedDeviceAtom = atom<Device | null>(null);
-export const supabaseModeAtom = atom<boolean>(false); // Toggle mock/real data
 export const deviceAdAssignmentsAtom = atom<DeviceAdAssignment[]>([]); // Device-to-ad mappings
 
 // API Keys (stored in localStorage)

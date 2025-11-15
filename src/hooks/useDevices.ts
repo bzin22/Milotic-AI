@@ -1,6 +1,6 @@
 import { useAtom, useAtomValue } from 'jotai';
 import { useCallback, useEffect } from 'react';
-import { devicesAtom, deviceStatsAtom, engagementEventsAtom, supabaseModeAtom } from '@/store/atoms';
+import { devicesAtom, deviceStatsAtom, engagementEventsAtom } from '@/store/atoms';
 import { currentRestaurantIdAtom } from '@/store/selectors';
 import type { Device } from '@/types/dashboard';
 
@@ -15,159 +15,104 @@ const assignAdToDeviceAPI = async (_deviceId: string, _adId: string) => {};
 const subscribeToDevices = (_restaurantId: string, _callback: (device: Device) => void) => ({ unsubscribe: () => {} });
 const subscribeToDeviceEvents = (_deviceId: string, _callback: (event: any) => void) => ({ unsubscribe: () => {} });
 
-const mockDevices: Device[] = [];
-const mockDeviceStats: any[] = [];
-const mockEngagementEvents: any[] = [];
-
 /**
- * Hook for managing devices with mock/Supabase mode toggle
+ * Hook for managing devices (Supabase-only)
  */
 export function useDevices() {
   const [devices, setDevices] = useAtom(devicesAtom);
   const [stats, setStats] = useAtom(deviceStatsAtom);
-  const supabaseMode = useAtomValue(supabaseModeAtom);
   const restaurantId = useAtomValue(currentRestaurantIdAtom);
 
   /**
-   * Load devices from mock or Supabase
+   * Load devices from Supabase
    */
   const loadDevices = useCallback(async () => {
     if (!restaurantId) return;
 
-    if (supabaseMode) {
-      try {
-        const data = await fetchDevices(restaurantId);
-        setDevices(data);
-      } catch (error) {
-        console.error('Failed to load devices:', error);
-      }
-    } else {
-      // Load mock data
-      const mockData = mockDevices.filter((d: Device) => d.restaurantId === restaurantId);
-      setDevices(mockData);
+    try {
+      const data = await fetchDevices(restaurantId);
+      setDevices(data);
+    } catch (error) {
+      console.error('Failed to load devices:', error);
     }
-  }, [restaurantId, supabaseMode, setDevices]);
+  }, [restaurantId, setDevices]);
 
   /**
-   * Load device stats from mock or Supabase
+   * Load device stats from Supabase
    */
   const loadStats = useCallback(async () => {
     if (!restaurantId) return;
 
-    if (supabaseMode) {
-      try {
-        const data = await fetchDeviceStats(restaurantId);
-        setStats(data);
-      } catch (error) {
-        console.error('Failed to load device stats:', error);
-      }
-    } else {
-      // Load mock stats
-      setStats(mockDeviceStats);
+    try {
+      const data = await fetchDeviceStats(restaurantId);
+      setStats(data);
+    } catch (error) {
+      console.error('Failed to load device stats:', error);
     }
-  }, [restaurantId, supabaseMode, setStats]);
+  }, [restaurantId, setStats]);
 
   /**
    * Register a new device
    */
   const registerDevice = useCallback(async (device: Partial<Device>) => {
-    if (supabaseMode) {
-      try {
-        const newDevice = await registerDeviceAPI(device);
-        setDevices((prev: Device[]) => [...prev, newDevice]);
-        return newDevice;
-      } catch (error) {
-        console.error('Failed to register device:', error);
-        throw error;
-      }
-    } else {
-      // Mock registration
-      const newDevice: Device = {
-        id: `device-${Date.now()}`,
-        deviceId: device.deviceId || '',
-        name: device.name || '',
-        description: device.description,
-        leaderSideName: device.leaderSideName || 'Leader Display',
-        followerSideName: device.followerSideName || 'Follower Display',
-        locationId: device.locationId || '',
-        restaurantId: device.restaurantId || '',
-        isActive: true,
-        lastHeartbeat: new Date(),
-        config: device.config || { cameraIndex: 0, targetFps: 5, inputSize: 320 },
-        createdAt: new Date()
-      };
+    try {
+      const newDevice = await registerDeviceAPI(device);
       setDevices((prev: Device[]) => [...prev, newDevice]);
       return newDevice;
+    } catch (error) {
+      console.error('Failed to register device:', error);
+      throw error;
     }
-  }, [supabaseMode, setDevices]);
+  }, [setDevices]);
 
   /**
    * Update a device
    */
   const updateDevice = useCallback(async (deviceId: string, updates: Partial<Device>) => {
-    if (supabaseMode) {
-      try {
-        const updated = await updateDeviceAPI(deviceId, updates);
-        setDevices((prev: Device[]) => prev.map((d: Device) => d.id === deviceId ? updated : d));
-        return updated;
-      } catch (error) {
-        console.error('Failed to update device:', error);
-        throw error;
-      }
-    } else {
-      // Mock update
-      setDevices((prev: Device[]) => prev.map((d: Device) => 
-        d.id === deviceId ? { ...d, ...updates } : d
-      ));
+    try {
+      const updated = await updateDeviceAPI(deviceId, updates);
+      setDevices((prev: Device[]) => prev.map((d: Device) => d.id === deviceId ? updated : d));
+      return updated;
+    } catch (error) {
+      console.error('Failed to update device:', error);
+      throw error;
     }
-  }, [supabaseMode, setDevices]);
+  }, [setDevices]);
 
   /**
    * Delete a device
    */
   const deleteDevice = useCallback(async (deviceId: string) => {
-    if (supabaseMode) {
-      try {
-        await deleteDeviceAPI(deviceId);
-        setDevices((prev: Device[]) => prev.filter((d: Device) => d.id !== deviceId));
-      } catch (error) {
-        console.error('Failed to delete device:', error);
-        throw error;
-      }
-    } else {
-      // Mock delete
+    try {
+      await deleteDeviceAPI(deviceId);
       setDevices((prev: Device[]) => prev.filter((d: Device) => d.id !== deviceId));
+    } catch (error) {
+      console.error('Failed to delete device:', error);
+      throw error;
     }
-  }, [supabaseMode, setDevices]);
+  }, [setDevices]);
 
   /**
    * Assign an ad to a device
    */
   const assignAdToDevice = useCallback(async (deviceId: string, adVariantId: string) => {
-    if (supabaseMode) {
-      try {
-        await assignAdToDeviceAPI(deviceId, adVariantId);
-        // Update local state
-        setDevices((prev: Device[]) => prev.map((d: Device) => 
-          d.id === deviceId ? { ...d, currentAdId: adVariantId } : d
-        ));
-      } catch (error) {
-        console.error('Failed to assign ad to device:', error);
-        throw error;
-      }
-    } else {
-      // Mock assignment
+    try {
+      await assignAdToDeviceAPI(deviceId, adVariantId);
+      // Update local state
       setDevices((prev: Device[]) => prev.map((d: Device) => 
         d.id === deviceId ? { ...d, currentAdId: adVariantId } : d
       ));
+    } catch (error) {
+      console.error('Failed to assign ad to device:', error);
+      throw error;
     }
-  }, [supabaseMode, setDevices]);
+  }, [setDevices]);
 
   /**
    * Subscribe to real-time device updates
    */
   useEffect(() => {
-    if (!supabaseMode || !restaurantId) return;
+    if (!restaurantId) return;
 
     const channel = subscribeToDevices(restaurantId, (device: Device) => {
       setDevices((prev: Device[]) => {
@@ -187,7 +132,7 @@ export function useDevices() {
     return () => {
       channel.unsubscribe();
     };
-  }, [supabaseMode, restaurantId, setDevices]);
+  }, [restaurantId, setDevices]);
 
   return {
     devices,
@@ -206,33 +151,26 @@ export function useDevices() {
  */
 export function useDeviceEvents(deviceId: string | null) {
   const [events, setEvents] = useAtom(engagementEventsAtom);
-  const supabaseMode = useAtomValue(supabaseModeAtom);
 
   /**
-   * Load events for device
+   * Load events for device from Supabase
    */
   const loadEvents = useCallback(async () => {
     if (!deviceId) return;
 
-    if (supabaseMode) {
-      try {
-        const data = await fetchDeviceEvents(deviceId);
-        setEvents(data);
-      } catch (error) {
-        console.error('Failed to load device events:', error);
-      }
-    } else {
-      // Load mock events
-      const mockData = mockEngagementEvents.filter((e: any) => e.deviceId === deviceId);
-      setEvents(mockData);
+    try {
+      const data = await fetchDeviceEvents(deviceId);
+      setEvents(data);
+    } catch (error) {
+      console.error('Failed to load device events:', error);
     }
-  }, [deviceId, supabaseMode, setEvents]);
+  }, [deviceId, setEvents]);
 
   /**
    * Subscribe to real-time events
    */
   useEffect(() => {
-    if (!supabaseMode || !deviceId) return;
+    if (!deviceId) return;
 
     const channel = subscribeToDeviceEvents(deviceId, (event: any) => {
       setEvents((prev: any[]) => [event, ...prev]);
@@ -241,7 +179,7 @@ export function useDeviceEvents(deviceId: string | null) {
     return () => {
       channel.unsubscribe();
     };
-  }, [supabaseMode, deviceId, setEvents]);
+  }, [deviceId, setEvents]);
 
   return {
     events,
