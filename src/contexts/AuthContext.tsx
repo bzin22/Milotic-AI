@@ -35,23 +35,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const fetchUserProfile = useCallback(async (authUser: SupabaseUser): Promise<User> => {
     const metadata = authUser.user_metadata || {}
     
-    // Fetch user's store_brand_id from database with timeout
-    const timeoutPromise = new Promise<null>((_, reject) => 
+    // Fetch user's store_brand_id and role from database with 2s timeout
+    const timeout = new Promise<null>((_, reject) => 
       setTimeout(() => reject(new Error('Query timeout')), 2000)
     )
     
-    const queryPromise = supabase
-      .from('users')
-      .select('store_brand_id, role')
-      .eq('id', authUser.id)
-      .maybeSingle()
-    
     let userData = null
     try {
-      const result = await Promise.race([queryPromise, timeoutPromise])
+      const query = supabase
+        .from('users')
+        .select('store_brand_id, role')
+        .eq('id', authUser.id)
+        .maybeSingle()
+      
+      const result = await Promise.race([query, timeout])
       userData = result?.data || null
-    } catch (error) {
-      console.warn('Failed to fetch user data from database, using defaults:', error)
+    } catch {
+      // Use defaults if query fails or times out
     }
     
     return {
@@ -64,97 +64,56 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
-  useEffect(() => {
-    // Set up auth state listener FIRST
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (_event, currentSession) => {
-      console.log('[AuthContext] Auth state changed:', _event)
-      
-      // Skip during initial load - getSession will handle it
-      if (!initialLoadComplete.current) {
-        console.log('[AuthContext] Skipping auth state change during initial load')
-        return
-      }
-      
-      setSession(currentSession)
-      setUser(currentSession?.user ?? null)
-      
-      if (currentSession?.user) {
-        try {
-          const profile = await fetchUserProfile(currentSession.user)
-          setCurrentUser(profile)
-        } catch (error) {
-          console.error('Error fetching user profile in auth state change:', error)
-          setCurrentUser(null)
-        }
-      } else {
+  const updateAuthState = useCallback(async (currentSession: Session | null) => {
+    setSession(currentSession)
+    setUser(currentSession?.user ?? null)
+    
+    if (currentSession?.user) {
+      try {
+        const profile = await fetchUserProfile(currentSession.user)
+        setCurrentUser(profile)
+      } catch {
         setCurrentUser(null)
       }
+    } else {
+      setCurrentUser(null)
+    }
+  }, [fetchUserProfile, setCurrentUser])
+
+  useEffect(() => {
+    // Set up auth state listener FIRST
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, session) => {
+      // Skip during initial load - getSession will handle it
+      if (!initialLoadComplete.current) return
+      await updateAuthState(session)
     })
 
     // THEN check for existing session
-    supabase.auth.getSession().then(async ({ data: { session: currentSession } }) => {
-      console.log('[AuthContext] Initial session check:', currentSession?.user?.email)
-      setSession(currentSession)
-      setUser(currentSession?.user ?? null)
-      
-      if (currentSession?.user) {
-        try {
-          const profile = await fetchUserProfile(currentSession.user)
-          setCurrentUser(profile)
-        } catch (error) {
-          console.error('Error fetching user profile:', error)
-          setCurrentUser(null)
-        }
-      } else {
-        setCurrentUser(null)
-      }
-      
-      initialLoadComplete.current = true
-      setLoading(false)
-    }).catch((error) => {
-      console.error('Error getting session:', error)
-      setCurrentUser(null)
-      initialLoadComplete.current = true
-      setLoading(false)
-    })
+    supabase.auth.getSession()
+      .then(({ data: { session } }) => updateAuthState(session))
+      .finally(() => {
+        initialLoadComplete.current = true
+        setLoading(false)
+      })
 
     return () => subscription.unsubscribe()
-  }, [fetchUserProfile, setCurrentUser])
+  }, [updateAuthState])
 
-  const signIn = async (email: string, password: string) => {
-    const { error } = await supabase.auth.signInWithPassword({
+  const signIn = async (email: string, password: string) => 
+    supabase.auth.signInWithPassword({ email, password })
+
+  const signUp = async (email: string, password: string, name: string) => 
+    supabase.auth.signUp({
       email,
       password,
-    })
-    return { error }
-  }
-
-  const signUp = async (email: string, password: string, name: string) => {
-    const { error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: {
-          name,
-          role: DEFAULT_ROLE,
-        },
-      },
+      options: { data: { name, role: DEFAULT_ROLE } },
     })
 
-    return { error }
-  }
-
-  const signInWithGoogle = async () => {
-    const { error } = await supabase.auth.signInWithOAuth({
+  const signInWithGoogle = async () => 
+    supabase.auth.signInWithOAuth({
       provider: 'google',
-      options: {
-        redirectTo: `${window.location.origin}/admin`,
-      },
+      options: { redirectTo: `${window.location.origin}/admin` },
     })
-    return { error }
-  }
 
   const signOut = useCallback(async () => {
     await supabase.auth.signOut()

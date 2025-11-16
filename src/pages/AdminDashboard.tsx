@@ -94,7 +94,7 @@ export function AdminDashboard() {
                 <Building2 className="h-6 w-6 text-blue-600" />
               </div>
               <div>
-                <p className="text-sm text-black/60">Total StoreBrands</p>
+                <p className="text-sm text-black/60">Total Locations</p>
                 <p className="text-2xl font-bold text-charcoal">{storeBrands.length}</p>
               </div>
             </div>
@@ -154,7 +154,7 @@ export function AdminDashboard() {
               <p className="text-3xl font-bold text-charcoal">{totalEngagements.toLocaleString()}</p>
             </div>
             <div>
-              <p className="text-sm text-black/60 mb-1">Active StoreBrands</p>
+              <p className="text-sm text-black/60 mb-1">Active Locations</p>
               <p className="text-3xl font-bold text-charcoal">
                 {storeBrands.filter((r) => r.isActive).length}
               </p>
@@ -201,11 +201,11 @@ export function AdminDashboard() {
           </div>
         </div>
 
-        {/* StoreBrand Comparison */}
+        {/* Location Comparison */}
         <div className="rounded-2xl border border-black/10 bg-white p-6">
           <div className="flex items-center justify-between mb-6">
             <h3 className="font-display text-xl font-semibold text-charcoal">
-              StoreBrand Comparison
+              Location Comparison
             </h3>
             <div className="flex gap-2">
               <ExportButton
@@ -218,7 +218,7 @@ export function AdminDashboard() {
             <table className="w-full">
               <thead>
                 <tr className="border-b border-black/10">
-                  <th className="text-left py-3 px-4 text-sm font-medium text-black/60">StoreBrand</th>
+                  <th className="text-left py-3 px-4 text-sm font-medium text-black/60">Location</th>
                   <th className="text-right py-3 px-4 text-sm font-medium text-black/60">Products</th>
                   <th className="text-right py-3 px-4 text-sm font-medium text-black/60">Ad Variants</th>
                   <th className="text-right py-3 px-4 text-sm font-medium text-black/60">Impressions</th>
