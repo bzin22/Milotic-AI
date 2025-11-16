@@ -166,8 +166,11 @@ Style: Modern, clean, commercial advertising aesthetic optimized for ${aspectRat
     const requestBody = {
       contents: [{ parts }],
       generationConfig: {
-        // Request image output from Gemini; aspect ratio guidance is provided in the prompt
+        // Explicitly request image output and aspect ratio, mirroring the local Gemini client config
         responseModalities: ['IMAGE'],
+        imageConfig: {
+          aspectRatio,
+        },
       },
     };
 
