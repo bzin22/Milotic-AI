@@ -4,6 +4,15 @@ import { LogOut } from 'lucide-react'
 import { useAtom } from 'jotai'
 import { currentUserAtom } from '../store/atoms'
 
+const getRoleDisplayName = (role: string): string => {
+  const roleMap: Record<string, string> = {
+    'super-admin': 'Super Admin',
+    'store-brand-admin': 'Brand Admin',
+    'location-manager': 'Location Manager',
+  }
+  return roleMap[role] || role
+}
+
 export function ProfileMenu() {
   const [currentUser] = useAtom(currentUserAtom)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -37,8 +46,8 @@ export function ProfileMenu() {
             <p className="font-medium text-charcoal">{currentUser.name}</p>
             <p className="text-sm text-black/60 mt-0.5">{currentUser.email}</p>
             {currentUser.role && (
-              <p className="text-xs text-black/40 mt-1 capitalize">
-                {currentUser.role.replace(/-/g, ' ')}
+              <p className="text-xs text-black/40 mt-1">
+                {getRoleDisplayName(currentUser.role)}
               </p>
             )}
           </div>
