@@ -1,61 +1,112 @@
 import { useState, useEffect } from 'react';
-import { TrendingUp, Package, Sparkles, Building2 } from 'lucide-react';
+import { TrendingUp, Package, Sparkles, MapPin } from 'lucide-react';
 import { DashboardLayout } from '../components/DashboardLayout';
 import { ExportButton } from '../components/ExportButton';
 import { useExport } from '../hooks/useExport';
 import { fetchProducts } from '../services/supabase/productService';
 import { fetchAdVariants } from '../services/supabase/adVariantService';
 import { fetchStoreBrands } from '../services/supabase/storeBrandService';
-import type { Product, AdVariant, StoreBrand } from '../types/dashboard';
+import { fetchLocationsByStoreBrand } from '../services/supabase/locationService';
+import { fetchDeployments } from '../services/supabase/deploymentService';
+import type { Product, AdVariant, Location, LocationDeployment } from '../types/dashboard';
+import { useSetAtom, useAtom, useAtomValue } from 'jotai';
+import { allStoreBrandsAtom, currentStoreBrandAtom, currentStoreBrandIdAtom } from '../store/atoms';
 
 export function AdminDashboard() {
   const [loading, setLoading] = useState(true);
-  const [storeBrands, setStoreBrands] = useState<StoreBrand[]>([]);
+  const [locations, setLocations] = useState<Location[]>([]);
   const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [allVariants, setAllVariants] = useState<AdVariant[]>([]);
+  const [deployments, setDeployments] = useState<LocationDeployment[]>([]);
+  const [currentStoreBrand, setCurrentStoreBrand] = useAtom(currentStoreBrandAtom);
+  const persistedBrandId = useAtomValue(currentStoreBrandIdAtom);
+  const setAllStoreBrands = useSetAtom(allStoreBrandsAtom);
 
-  const { exportToCSV: exportProductsCSV, exportToJSON: exportProductsJSON } = useExport<Product>('all-products');
   const { exportToCSV: exportVariantsCSV, exportToJSON: exportVariantsJSON } = useExport<AdVariant>('all-ad-variants');
+  const { exportToCSV: exportLocationsCSV, exportToJSON: exportLocationsJSON } = useExport<Location>('locations');
 
+  // Effect 1: Load all store brands and set initial selection (runs once on mount)
   useEffect(() => {
-    async function loadData() {
+    async function loadStoreBrands() {
+      try {
+        const storeBrandsData = await fetchStoreBrands();
+        setAllStoreBrands(storeBrandsData);
+        
+        // Only auto-select the first brand if there's no persisted selection
+        if (!persistedBrandId && storeBrandsData.length > 0) {
+          setCurrentStoreBrand(storeBrandsData[0]);
+        }
+      } catch (error) {
+        console.error('Error loading store brands:', error);
+      }
+    }
+    loadStoreBrands();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // Only run once on mount
+
+  // Effect 2: Load data for the selected store brand (runs when selection changes)
+  useEffect(() => {
+    async function loadBrandData() {
+      if (!currentStoreBrand) {
+        setLoading(false);
+        return;
+      }
+
       try {
         setLoading(true);
-        const [storeBrandsData, productsData, variantsData] = await Promise.all([
-          fetchStoreBrands(),
+        
+        // Fetch locations, products, variants, and deployments for the selected store brand
+        const [locationsData, productsData, variantsData, deploymentsData] = await Promise.all([
+          fetchLocationsByStoreBrand(currentStoreBrand.id),
           fetchProducts(),
           fetchAdVariants(),
+          fetchDeployments(),
         ]);
-        setStoreBrands(storeBrandsData);
-        setAllProducts(productsData);
-        setAllVariants(variantsData);
+        
+        // Filter products and variants by selected store brand
+        const brandProducts = productsData.filter(p => p.storeBrandId === currentStoreBrand.id);
+        const brandVariants = variantsData.filter(v => v.storeBrandId === currentStoreBrand.id);
+        
+        // Filter deployments by locations in current store brand
+        const locationIds = new Set(locationsData.map(l => l.id));
+        const brandDeployments = deploymentsData.filter(d => locationIds.has(d.locationId));
+        
+        setLocations(locationsData);
+        setAllProducts(brandProducts);
+        setAllVariants(brandVariants);
+        setDeployments(brandDeployments);
       } catch (error) {
         console.error('Error loading admin data:', error);
       } finally {
         setLoading(false);
       }
     }
-    loadData();
-  }, []);
+    loadBrandData();
+  }, [currentStoreBrand]);
 
-  const getStoreBrandStats = (storeBrandId: string) => {
-    const products = allProducts.filter((p) => p.storeBrandId === storeBrandId);
-    const variants = allVariants.filter((v) => v.storeBrandId === storeBrandId);
-    const totalImpressions = variants.reduce((sum, v) => sum + (v.performance?.views || 0), 0);
-    const totalEngagements = variants.reduce((sum, v) => sum + (v.performance?.scans || 0), 0);
+  const getLocationStats = (locationId: string) => {
+    // Get deployments for this location
+    const locationDeployments = deployments.filter((d) => d.locationId === locationId);
+    
+    // Get unique ad variants deployed at this location
+    const deployedVariantIds = new Set(locationDeployments.map(d => d.adVariantId));
+    
+    // Calculate impressions and engagements from deployment performance
+    const totalImpressions = locationDeployments.reduce((sum, d) => sum + (d.performance?.views || 0), 0);
+    const totalEngagements = locationDeployments.reduce((sum, d) => sum + (d.performance?.scans || 0), 0);
     const avgEngagement = totalImpressions > 0 ? (totalEngagements / totalImpressions) * 100 : 0;
 
     return {
-      products: products.length,
-      variants: variants.length,
+      products: allProducts.length, // All brand products are available at all locations
+      variants: deployedVariantIds.size,
       impressions: totalImpressions,
       engagements: totalEngagements,
       avgEngagement,
     };
   };
 
-  const totalImpressions = allVariants.reduce((sum, v) => sum + (v.performance?.views || 0), 0);
-  const totalEngagements = allVariants.reduce((sum, v) => sum + (v.performance?.scans || 0), 0);
+  const totalImpressions = deployments.reduce((sum, d) => sum + (d.performance?.views || 0), 0);
+  const totalEngagements = deployments.reduce((sum, d) => sum + (d.performance?.scans || 0), 0);
   const avgEngagementRate = totalImpressions > 0 ? (totalEngagements / totalImpressions) * 100 : 0;
 
   const topVariants = [...allVariants]
@@ -66,7 +117,7 @@ export function AdminDashboard() {
     return (
       <DashboardLayout
         title="Admin Dashboard"
-        subtitle="Cross-storeBrand analytics and insights"
+        subtitle={currentStoreBrand ? `${currentStoreBrand.brandName} - Location performance` : "Loading..."}
         showAutoMode={false}
       >
         <div className="flex items-center justify-center h-96">
@@ -79,10 +130,27 @@ export function AdminDashboard() {
     );
   }
 
+  if (!currentStoreBrand) {
+    return (
+      <DashboardLayout
+        title="Admin Dashboard"
+        subtitle="Select a store brand to view location analytics"
+        showAutoMode={false}
+      >
+        <div className="flex items-center justify-center h-96">
+          <div className="text-center">
+            <MapPin className="h-16 w-16 text-black/20 mx-auto mb-4" />
+            <p className="text-black/60">Please select a store brand from the dropdown above</p>
+          </div>
+        </div>
+      </DashboardLayout>
+    );
+  }
+
   return (
     <DashboardLayout
       title="Admin Dashboard"
-      subtitle="Cross-storeBrand analytics and insights"
+      subtitle={`${currentStoreBrand.brandName} - Location performance`}
       showAutoMode={false}
     >
       <div className="p-8 space-y-8">
@@ -91,11 +159,11 @@ export function AdminDashboard() {
           <div className="rounded-2xl border border-black/10 bg-white p-6">
             <div className="flex items-center gap-4">
               <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100">
-                <Building2 className="h-6 w-6 text-blue-600" />
+                <MapPin className="h-6 w-6 text-blue-600" />
               </div>
               <div>
                 <p className="text-sm text-black/60">Total Locations</p>
-                <p className="text-2xl font-bold text-charcoal">{storeBrands.length}</p>
+                <p className="text-2xl font-bold text-charcoal">{locations.length}</p>
               </div>
             </div>
           </div>
@@ -141,7 +209,7 @@ export function AdminDashboard() {
         <div className="rounded-2xl border border-black/10 bg-white p-6">
           <div className="flex items-center justify-between mb-6">
             <h3 className="font-display text-xl font-semibold text-charcoal">
-              Global Performance Metrics
+              Brand Performance Metrics
             </h3>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
@@ -156,7 +224,7 @@ export function AdminDashboard() {
             <div>
               <p className="text-sm text-black/60 mb-1">Active Locations</p>
               <p className="text-3xl font-bold text-charcoal">
-                {storeBrands.filter((r) => r.isActive).length}
+                {locations.filter((l) => l.isActive).length}
               </p>
             </div>
           </div>
@@ -166,7 +234,7 @@ export function AdminDashboard() {
         <div className="rounded-2xl border border-black/10 bg-white p-6">
           <div className="flex items-center justify-between mb-6">
             <h3 className="font-display text-xl font-semibold text-charcoal">
-              Top Performing Ads (Global)
+              Top Performing Ads
             </h3>
             <div className="flex gap-2">
               <ExportButton
@@ -209,8 +277,8 @@ export function AdminDashboard() {
             </h3>
             <div className="flex gap-2">
               <ExportButton
-                onExportCSV={() => exportProductsCSV(allProducts)}
-                onExportJSON={() => exportProductsJSON(allProducts)}
+                onExportCSV={() => exportLocationsCSV(locations)}
+                onExportJSON={() => exportLocationsJSON(locations)}
               />
             </div>
           </div>
@@ -227,13 +295,13 @@ export function AdminDashboard() {
                 </tr>
               </thead>
               <tbody>
-                {storeBrands.map((storeBrand) => {
-                  const stats = getStoreBrandStats(storeBrand.id);
+                {locations.map((location) => {
+                  const stats = getLocationStats(location.id);
                   return (
-                    <tr key={storeBrand.id} className="border-b border-black/10 last:border-0">
+                    <tr key={location.id} className="border-b border-black/10 last:border-0">
                       <td className="py-3 px-4">
-                        <p className="font-medium text-charcoal">{storeBrand.brandName}</p>
-                        <p className="text-xs text-black/60">{storeBrand.name}</p>
+                        <p className="font-medium text-charcoal">{location.name}</p>
+                        <p className="text-xs text-black/60">{location.address}</p>
                       </td>
                       <td className="text-right py-3 px-4 text-sm text-charcoal">{stats.products}</td>
                       <td className="text-right py-3 px-4 text-sm text-charcoal">{stats.variants}</td>
@@ -246,12 +314,12 @@ export function AdminDashboard() {
                       <td className="text-center py-3 px-4">
                         <span
                           className={`inline-flex items-center rounded-full px-2 py-1 text-xs font-medium ${
-                            storeBrand.isActive
+                            location.isActive
                               ? 'bg-green-100 text-green-700'
                               : 'bg-gray-100 text-gray-700'
                           }`}
                         >
-                          {storeBrand.isActive ? 'Active' : 'Inactive'}
+                          {location.isActive ? 'Active' : 'Inactive'}
                         </span>
                       </td>
                     </tr>

@@ -27,7 +27,6 @@ export function StoreBrandSelector() {
     if (storeBrand) {
       setCurrentStoreBrand(storeBrand);
       setIsOpen(false);
-      window.location.reload();
     }
   };
 
@@ -48,7 +47,7 @@ export function StoreBrandSelector() {
               backgroundColor: currentStoreBrand?.settings?.primaryColor || '#0066cc',
             }}
           />
-          <span>{currentStoreBrand?.brandName || 'Select StoreBrand'}</span>
+          <span>{currentStoreBrand?.brandName || 'Select Brand'}</span>
         </div>
         <ChevronDown
           className={`h-4 w-4 text-black/40 transition-transform ${isOpen ? 'rotate-180' : ''}`}

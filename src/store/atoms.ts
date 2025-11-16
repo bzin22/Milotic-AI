@@ -51,7 +51,22 @@ export const currentUserAtom = atom<User | null>(null);
 
 // StoreBrand management
 export const allStoreBrandsAtom = atom<StoreBrand[]>([]);
-export const currentStoreBrandAtom = atom<StoreBrand | null>(null);
+
+// Store the selected brand ID in localStorage (exported so we can check if there's a persisted value)
+export const currentStoreBrandIdAtom = atomWithStorage<string | null>('reframe-current-store-brand-id', null);
+
+// Derive the full StoreBrand object from the ID
+export const currentStoreBrandAtom = atom(
+  (get) => {
+    const brandId = get(currentStoreBrandIdAtom);
+    const allBrands = get(allStoreBrandsAtom);
+    if (!brandId) return null;
+    return allBrands.find(b => b.id === brandId) || null;
+  },
+  (_get, set, update: StoreBrand | null) => {
+    set(currentStoreBrandIdAtom, update?.id || null);
+  }
+);
 
 // Location management
 export const allLocationsAtom = atom<Location[]>([]);
