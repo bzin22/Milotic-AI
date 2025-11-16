@@ -19,9 +19,7 @@ import { ContactForm } from '../components/ContactForm'
 import { WaitlistModal } from '../components/WaitlistModal'
 
 const navLinks = [
-  { label: 'Platform', href: '#platform' },
   { label: 'Features', href: '#features' },
-  { label: 'Daily rhythm', href: '#daily-rhythm' },
   { label: 'Pricing', href: '#pricing' },
   { label: 'Contact', href: '#contact' },
 ]
