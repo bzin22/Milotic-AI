@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { LayoutDashboard, Image, Layers, BarChart3, Map, MapPin, Settings, Building2, Navigation, Calendar, LogOut } from 'lucide-react'
+import { LayoutDashboard, Image, Layers, BarChart3, Map, MapPin, Settings, Building2, Navigation, Calendar } from 'lucide-react'
 import { useAtom } from 'jotai'
 import { currentUserAtom } from '../store/atoms'
 
@@ -16,7 +16,7 @@ const commonNavItems = [
 
 // Super admin only tabs
 const superAdminNavItems = [
-  { label: 'Restaurants', icon: Building2, path: '/admin/restaurants' },
+  { label: 'StoreBrands', icon: Building2, path: '/admin/storeBrands' },
   { label: 'Locations', icon: Navigation, path: '/admin/locations-manager' },
   { label: 'Events', icon: Calendar, path: '/admin/events' },
 ]
@@ -73,30 +73,6 @@ export function Sidebar() {
         {/* Super admin only navigation items */}
         {isSuperAdmin && superAdminNavItems.map(renderNavItem)}
       </nav>
-
-      {/* User info and sign out button */}
-      <div className="w-full px-3 flex flex-col gap-3 border-t border-black/10 pt-4">
-        {currentUser && (
-          <div className="group relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gray-100 text-charcoal text-xs font-medium">
-            {currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)}
-            <span className="absolute left-full ml-3 px-3 py-1.5 bg-charcoal text-white text-sm rounded-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg z-50">
-              {currentUser.name}<br/>
-              <span className="text-xs text-gray-400">{currentUser.email}</span>
-            </span>
-          </div>
-        )}
-        
-        <Link
-          to="/logout"
-          className="group relative flex h-14 w-14 items-center justify-center rounded-2xl text-red-500 hover:bg-red-50 transition-all"
-          title="Sign out"
-        >
-          <LogOut className="h-6 w-6" />
-          <span className="absolute left-full ml-3 px-3 py-1.5 bg-charcoal text-white text-sm rounded-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg z-50">
-            Sign out
-          </span>
-        </Link>
-      </div>
     </aside>
   )
 }

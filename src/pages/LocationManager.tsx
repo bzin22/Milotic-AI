@@ -6,7 +6,7 @@ import { LocationEditModal } from '../components/LocationEditModal';
 import { useInitializeLocationData } from '../hooks/useInitializeLocationData';
 import { useSupabaseLocations } from '../hooks/useSupabaseLocations';
 import { useSupabaseDeployments } from '../hooks/useSupabaseDeployments';
-import { currentRestaurantIdAtom } from '../store/selectors';
+import { currentStoreBrandIdAtom } from '../store/selectors';
 import type { Location } from '../types/dashboard';
 
 export function LocationManager() {
@@ -14,7 +14,7 @@ export function LocationManager() {
   
   const { locations, addLocation, updateLocation, deleteLocation, selectLocation } = useSupabaseLocations();
   const { getDeploymentsByLocation } = useSupabaseDeployments();
-  const restaurantId = useAtomValue(currentRestaurantIdAtom);
+  const storeBrandId = useAtomValue(currentStoreBrandIdAtom);
   
   const [editingLocation, setEditingLocation] = useState<Location | null>(null);
   const [isAddingNew, setIsAddingNew] = useState(false);
@@ -228,10 +228,10 @@ export function LocationManager() {
         )}
       </div>
 
-      {(editingLocation || isAddingNew) && restaurantId && (
+      {(editingLocation || isAddingNew) && storeBrandId && (
         <LocationEditModal
           location={editingLocation}
-          restaurantId={restaurantId}
+          storeBrandId={storeBrandId}
           onSave={handleSave}
           onClose={handleClose}
           isNew={isAddingNew}

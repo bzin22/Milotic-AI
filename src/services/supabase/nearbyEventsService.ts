@@ -1,5 +1,5 @@
 import { supabase } from '../../integrations/supabase/client';
-import type { NearbyEvent } from '../../types/dashboard';
+import type { NearbyEvent, EventType } from '../../types/dashboard';
 import type { Database } from '../../integrations/supabase/types';
 
 type NearbyEventRow = Database['public']['Tables']['nearby_events']['Row'];
@@ -10,13 +10,13 @@ function mapRowToNearbyEvent(row: NearbyEventRow): NearbyEvent {
     id: row.id,
     title: row.title,
     description: row.description || undefined,
-    type: row.event_type,
+    type: row.event_type as EventType,
     venue: row.venue,
-    startsAt: new Date(row.starts_at),
+    startsAt: new Date(row.starts_at ?? Date.now()),
     endsAt: row.ends_at ? new Date(row.ends_at) : undefined,
     location: {
-      lat: row.latitude,
-      lng: row.longitude,
+      lat: row.latitude ?? 0,
+      lng: row.longitude ?? 0,
     },
     distanceMiles: row.distance_miles || undefined,
     source: row.source as 'manual' | 'ticketmaster' | 'eventbrite' | 'other',
@@ -173,4 +173,3 @@ function calculateDistance(lat1: number, lng1: number, lat2: number, lng2: numbe
 function toRad(degrees: number): number {
   return (degrees * Math.PI) / 180;
 }
-

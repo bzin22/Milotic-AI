@@ -1,18 +1,18 @@
 import { useAtom, useAtomValue } from 'jotai';
 import { useCallback, useEffect } from 'react';
 import { devicesAtom, deviceStatsAtom, engagementEventsAtom } from '@/store/atoms';
-import { currentRestaurantIdAtom } from '@/store/selectors';
+import { currentStoreBrandIdAtom } from '@/store/selectors';
 import type { Device } from '@/types/dashboard';
 
 // Placeholder functions until proper Supabase integration
-const fetchDevices = async (_restaurantId: string): Promise<Device[]> => [];
-const fetchDeviceStats = async (_restaurantId: string) => [];
+const fetchDevices = async (_storeBrandId: string): Promise<Device[]> => [];
+const fetchDeviceStats = async (_storeBrandId: string) => [];
 const fetchDeviceEvents = async (_deviceId: string) => [];
 const registerDeviceAPI = async (device: Partial<Device>): Promise<Device> => device as Device;
 const updateDeviceAPI = async (_id: string, device: Partial<Device>): Promise<Device> => device as Device;
 const deleteDeviceAPI = async (_id: string) => {};
 const assignAdToDeviceAPI = async (_deviceId: string, _adId: string) => {};
-const subscribeToDevices = (_restaurantId: string, _callback: (device: Device) => void) => ({ unsubscribe: () => {} });
+const subscribeToDevices = (_storeBrandId: string, _callback: (device: Device) => void) => ({ unsubscribe: () => {} });
 const subscribeToDeviceEvents = (_deviceId: string, _callback: (event: any) => void) => ({ unsubscribe: () => {} });
 
 /**
@@ -21,35 +21,35 @@ const subscribeToDeviceEvents = (_deviceId: string, _callback: (event: any) => v
 export function useDevices() {
   const [devices, setDevices] = useAtom(devicesAtom);
   const [stats, setStats] = useAtom(deviceStatsAtom);
-  const restaurantId = useAtomValue(currentRestaurantIdAtom);
+  const storeBrandId = useAtomValue(currentStoreBrandIdAtom);
 
   /**
    * Load devices from Supabase
    */
   const loadDevices = useCallback(async () => {
-    if (!restaurantId) return;
+    if (!storeBrandId) return;
 
     try {
-      const data = await fetchDevices(restaurantId);
+      const data = await fetchDevices(storeBrandId);
       setDevices(data);
     } catch (error) {
       console.error('Failed to load devices:', error);
     }
-  }, [restaurantId, setDevices]);
+  }, [storeBrandId, setDevices]);
 
   /**
    * Load device stats from Supabase
    */
   const loadStats = useCallback(async () => {
-    if (!restaurantId) return;
+    if (!storeBrandId) return;
 
     try {
-      const data = await fetchDeviceStats(restaurantId);
+      const data = await fetchDeviceStats(storeBrandId);
       setStats(data);
     } catch (error) {
       console.error('Failed to load device stats:', error);
     }
-  }, [restaurantId, setStats]);
+  }, [storeBrandId, setStats]);
 
   /**
    * Register a new device
@@ -112,9 +112,9 @@ export function useDevices() {
    * Subscribe to real-time device updates
    */
   useEffect(() => {
-    if (!restaurantId) return;
+    if (!storeBrandId) return;
 
-    const channel = subscribeToDevices(restaurantId, (device: Device) => {
+    const channel = subscribeToDevices(storeBrandId, (device: Device) => {
       setDevices((prev: Device[]) => {
         const index = prev.findIndex((d: Device) => d.id === device.id);
         if (index >= 0) {
@@ -132,7 +132,7 @@ export function useDevices() {
     return () => {
       channel.unsubscribe();
     };
-  }, [restaurantId, setDevices]);
+  }, [storeBrandId, setDevices]);
 
   return {
     devices,

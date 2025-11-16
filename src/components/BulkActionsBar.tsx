@@ -1,11 +1,11 @@
-import { X, Trash2 } from 'lucide-react';
+import { X } from 'lucide-react';
 import { Button } from './ui/button';
 
 interface BulkAction {
   label: string;
   icon?: React.ReactNode;
   onClick: () => void;
-  variant?: 'default' | 'destructive' | 'secondary';
+  variant?: 'default' | 'secondary' | 'ghost' | 'destructive';
 }
 
 interface BulkActionsBarProps {
@@ -57,4 +57,3 @@ export function BulkActionsBar({ selectedCount, onClear, actions }: BulkActionsB
     </div>
   );
 }
-

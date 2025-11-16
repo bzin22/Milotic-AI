@@ -23,7 +23,7 @@ export function NotFound() {
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button
             onClick={() => navigate(-1)}
-            variant="outline"
+            variant="secondary"
             className="gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -41,4 +41,6 @@ export function NotFound() {
     </div>
   )
 }
+
+
 

@@ -203,7 +203,7 @@ class SupabaseClient:
                 'device_id': self.device_id,
                 'name': device_info.get('name'),
                 'location_id': device_info.get('location_id'),
-                'restaurant_id': device_info.get('restaurant_id'),
+                'store_brand_id': device_info.get('store_brand_id'),
                 'is_active': True,
                 'config': device_info.get('config', {}),
                 'last_heartbeat': datetime.utcnow().isoformat() + 'Z'

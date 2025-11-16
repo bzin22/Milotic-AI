@@ -22,7 +22,7 @@ export function SignUp() {
   useEffect(() => {
     // Redirect if user is already logged in
     if (currentUser) {
-      if (currentUser.restaurantId || currentUser.role === 'super-admin') {
+      if (currentUser.storeBrandId || currentUser.role === 'super-admin') {
         navigate('/admin')
       } else {
         navigate('/onboarding')

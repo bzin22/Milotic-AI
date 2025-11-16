@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 import { useAtomValue, useSetAtom } from 'jotai';
 import {
   currentUserAtom,
-  currentRestaurantAtom,
-  allRestaurantsAtom,
+  currentStoreBrandAtom,
+  allStoreBrandsAtom,
   allLocationsAtom,
   selectedLocationAtom,
   nearbyEventsAtom,
@@ -14,23 +14,23 @@ import {
 } from '../store/atoms';
 import { isLoadingDataAtom, dataErrorAtom, dataLoadedAtom } from '../store/loadingAtoms';
 import {
-  fetchRestaurants,
-  fetchRestaurantById,
-} from '../services/supabase/restaurantService';
-import { fetchLocationsByRestaurant } from '../services/supabase/locationService';
-import { fetchProductsByRestaurant } from '../services/supabase/productService';
-import { fetchAdVariantsByRestaurant } from '../services/supabase/adVariantService';
+  fetchStoreBrands,
+  fetchStoreBrandById,
+} from '../services/supabase/storeBrandService';
+import { fetchLocationsByStoreBrand } from '../services/supabase/locationService';
+import { fetchProductsByStoreBrand } from '../services/supabase/productService';
+import { fetchAdVariantsByStoreBrand } from '../services/supabase/adVariantService';
 import { fetchNearbyEvents } from '../services/supabase/nearbyEventsService';
 import { fetchDeployments } from '../services/supabase/deploymentService';
 
 /**
  * Initialize data from Supabase
- * Loads all restaurant data on mount
+ * Loads all storeBrand data on mount
  */
-export function useSupabaseData(restaurantId?: string | null) {
+export function useSupabaseData(storeBrandId?: string | null) {
   const currentUser = useAtomValue(currentUserAtom);
-  const setCurrentRestaurant = useSetAtom(currentRestaurantAtom);
-  const setAllRestaurants = useSetAtom(allRestaurantsAtom);
+  const setCurrentStoreBrand = useSetAtom(currentStoreBrandAtom);
+  const setAllStoreBrands = useSetAtom(allStoreBrandsAtom);
   const setAllLocations = useSetAtom(allLocationsAtom);
   const setSelectedLocation = useSetAtom(selectedLocationAtom);
   const setNearbyEvents = useSetAtom(nearbyEventsAtom);
@@ -42,8 +42,8 @@ export function useSupabaseData(restaurantId?: string | null) {
   const setDataError = useSetAtom(dataErrorAtom);
   const setDataLoaded = useSetAtom(dataLoadedAtom);
 
-  const clearRestaurantData = () => {
-    setCurrentRestaurant(null);
+  const clearStoreBrandData = () => {
+    setCurrentStoreBrand(null);
     setAllLocations([]);
     setSelectedLocation(null);
     setProducts([]);
@@ -55,8 +55,8 @@ export function useSupabaseData(restaurantId?: string | null) {
   };
 
   const clearAllData = () => {
-    setAllRestaurants([]);
-    clearRestaurantData();
+    setAllStoreBrands([]);
+    clearStoreBrandData();
   };
 
   useEffect(() => {
@@ -72,10 +72,10 @@ export function useSupabaseData(restaurantId?: string | null) {
       }
 
       const isSuperAdmin = currentUser.role === 'super-admin';
-      const userRestaurantId = currentUser.restaurantId || null;
+      const userStoreBrandId = currentUser.storeBrandId || null;
 
-      // Restaurant-admins without an assigned restaurant shouldn't trigger data fetching yet
-      if (!isSuperAdmin && !userRestaurantId) {
+      // StoreBrand-admins without an assigned storeBrand shouldn't trigger data fetching yet
+      if (!isSuperAdmin && !userStoreBrandId) {
         clearAllData();
         setIsLoading(false);
         return;
@@ -87,46 +87,46 @@ export function useSupabaseData(restaurantId?: string | null) {
       try {
         console.log('📡 Loading data from Supabase...');
 
-        let restaurants: Awaited<ReturnType<typeof fetchRestaurants>> = [];
+        let storeBrands: Awaited<ReturnType<typeof fetchStoreBrands>> = [];
         if (isSuperAdmin) {
-          restaurants = await fetchRestaurants();
-        } else if (userRestaurantId) {
-          const restaurant = await fetchRestaurantById(userRestaurantId);
-          if (restaurant) {
-            restaurants = [restaurant];
+          storeBrands = await fetchStoreBrands();
+        } else if (userStoreBrandId) {
+          const storeBrand = await fetchStoreBrandById(userStoreBrandId);
+          if (storeBrand) {
+            storeBrands = [storeBrand];
           }
         }
 
         if (!isMounted) return;
 
-        setAllRestaurants(restaurants);
-        console.log(`✅ Loaded ${restaurants.length} restaurants`);
+        setAllStoreBrands(storeBrands);
+        console.log(`✅ Loaded ${storeBrands.length} storeBrands`);
 
-        const targetRestaurantId =
-          restaurantId || (isSuperAdmin ? restaurants[0]?.id : userRestaurantId);
+        const targetStoreBrandId =
+          storeBrandId || (isSuperAdmin ? storeBrands[0]?.id : userStoreBrandId);
 
-        if (!targetRestaurantId) {
-          clearRestaurantData();
+        if (!targetStoreBrandId) {
+          clearStoreBrandData();
           setIsLoading(false);
           return;
         }
 
-        const restaurant =
-          restaurants.find((r) => r.id === targetRestaurantId) ||
-          (await fetchRestaurantById(targetRestaurantId));
+        const storeBrand =
+          storeBrands.find((r) => r.id === targetStoreBrandId) ||
+          (await fetchStoreBrandById(targetStoreBrandId));
         if (!isMounted) return;
 
-        if (!restaurant) {
-          throw new Error(`Restaurant not found: ${targetRestaurantId}`);
+        if (!storeBrand) {
+          throw new Error(`StoreBrand not found: ${targetStoreBrandId}`);
         }
 
-        setCurrentRestaurant(restaurant);
-        console.log(`✅ Current restaurant: ${restaurant.brandName}`);
+        setCurrentStoreBrand(storeBrand);
+        console.log(`✅ Current storeBrand: ${storeBrand.brandName}`);
 
         const [locations, products, adVariants, nearbyEvents, deployments] = await Promise.all([
-          fetchLocationsByRestaurant(targetRestaurantId),
-          fetchProductsByRestaurant(targetRestaurantId),
-          fetchAdVariantsByRestaurant(targetRestaurantId),
+          fetchLocationsByStoreBrand(targetStoreBrandId),
+          fetchProductsByStoreBrand(targetStoreBrandId),
+          fetchAdVariantsByStoreBrand(targetStoreBrandId),
           fetchNearbyEvents(),
           fetchDeployments(),
         ]);
@@ -172,12 +172,12 @@ export function useSupabaseData(restaurantId?: string | null) {
       isMounted = false;
     };
   }, [
-    restaurantId,
+    storeBrandId,
     currentUser?.id,
     currentUser?.role,
-    currentUser?.restaurantId,
-    setCurrentRestaurant,
-    setAllRestaurants,
+    currentUser?.storeBrandId,
+    setCurrentStoreBrand,
+    setAllStoreBrands,
     setAllLocations,
     setSelectedLocation,
     setNearbyEvents,

@@ -7,7 +7,7 @@ interface LegacyProductImage {
 
 interface LegacyProduct {
   id: string;
-  restaurantId: string;
+  storeBrandId: string;
   name: string;
   description: string;
   price: number;
@@ -46,7 +46,7 @@ interface LegacyPerformanceMetrics {
 
 interface LegacyAdVariant {
   id: string;
-  restaurantId: string;
+  storeBrandId: string;
   headline: string;
   bodyText: string;
   cta: string;
@@ -101,7 +101,7 @@ interface LegacyDeviceAdAssignment {
 
 interface LegacyMockDataSet {
   user: import('../types/dashboard').User;
-  restaurant: import('../types/dashboard').Restaurant;
+  storeBrand: import('../types/dashboard').StoreBrand;
   locations: import('../types/dashboard').Location[];
   nearbyEvents: LegacyNearbyEvent[];
   products: LegacyProduct[];
@@ -292,7 +292,7 @@ export function normalizeMockDataSet(legacy: LegacyMockDataSet): DashboardDataSe
 
   const dataset: DashboardDataSet = {
     user: legacy.user,
-    restaurant: legacy.restaurant,
+    storeBrand: legacy.storeBrand,
     locations: legacy.locations,
     nearbyEvents,
     products,

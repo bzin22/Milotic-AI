@@ -30,7 +30,7 @@ function withDates(array, startDate) {
 function buildLocations(rawLocations) {
   return rawLocations.map((location, index) => ({
     id: location.id,
-    restaurantId: 'restaurant-cava-1',
+    storeBrandId: 'restaurant-cava-1',
     name: location.name.replace(/ New York$| Brooklyn$/i, ''),
     address: location.address,
     coordinates: location.coordinates,
@@ -62,7 +62,7 @@ function buildAdVariants(productsById) {
   const variants = [
     {
       id: 'variant-cava-power-lunch',
-      restaurantId: 'restaurant-cava-1',
+      storeBrandId: 'restaurant-cava-1',
       headline: 'Power Through Your Day',
       bodyText: 'Harissa Honey Chicken Bowl — protein-packed with hummus, pickled onions, and SuperGreens.',
       cta: 'Order for quick pickup',
@@ -89,7 +89,7 @@ function buildAdVariants(productsById) {
     },
     {
       id: 'variant-cava-clix-game-night',
-      restaurantId: 'restaurant-cava-1',
+      storeBrandId: 'restaurant-cava-1',
       headline: 'Knicks Night Fuel 🏀',
       bodyText: 'Clix Chicken Shawarma — stacked with tzatziki, hummus, and fire-roasted corn.',
       cta: 'Order before tip-off',
@@ -117,7 +117,7 @@ function buildAdVariants(productsById) {
     },
     {
       id: 'variant-cava-garlicky-noon',
-      restaurantId: 'restaurant-cava-1',
+      storeBrandId: 'restaurant-cava-1',
       headline: 'Lunch in 5 Minutes',
       bodyText: 'Garlicky Chicken Shawarma with Crazy Feta and roasted corn — made for Midtown sprints.',
       cta: 'Skip the line',
@@ -143,7 +143,7 @@ function buildAdVariants(productsById) {
     },
     {
       id: 'variant-cava-spicy-weather',
-      restaurantId: 'restaurant-cava-1',
+      storeBrandId: 'restaurant-cava-1',
       headline: 'Heat Meets Comfort 🌶️',
       bodyText: 'Spicy Lamb + Avocado bowl keeps you warm when the weather turns.',
       cta: "Order while it's hot",
@@ -171,7 +171,7 @@ function buildAdVariants(productsById) {
     },
     {
       id: 'variant-cava-greek-fresh',
-      restaurantId: 'restaurant-cava-1',
+      storeBrandId: 'restaurant-cava-1',
       headline: 'Market-Fresh Greens',
       bodyText: 'Greek Salad with Kalamata olives, feta, and house-made tzatziki.',
       cta: 'Order for pickup',
@@ -199,7 +199,7 @@ function buildAdVariants(productsById) {
     },
     {
       id: 'variant-cava-pita-crunch',
-      restaurantId: 'restaurant-cava-1',
+      storeBrandId: 'restaurant-cava-1',
       headline: 'Sweet Crunch Break',
       bodyText: 'Cinnamon Sugar Pita Chips with honey dip — limited reward pricing today.',
       cta: 'Redeem 300 points',
@@ -225,7 +225,7 @@ function buildAdVariants(productsById) {
     },
     {
       id: 'variant-cava-pineapple-refresh',
-      restaurantId: 'restaurant-cava-1',
+      storeBrandId: 'restaurant-cava-1',
       headline: 'Sip Pineapple Apple Mint',
       bodyText: 'House-made juice with fresh mint — brighten the mid-day slump.',
       cta: 'Add a drink',
@@ -252,7 +252,7 @@ function buildAdVariants(productsById) {
     },
     {
       id: 'variant-cava-harissa-evening',
-      restaurantId: 'restaurant-cava-1',
+      storeBrandId: 'restaurant-cava-1',
       headline: 'Harissa Honey Heat',
       bodyText: 'Harissa Avocado bowl — sweet heat with creamy feta and corn.',
       cta: 'Try tonight',
@@ -279,7 +279,7 @@ function buildAdVariants(productsById) {
     },
     {
       id: 'variant-cava-kids-family',
-      restaurantId: 'restaurant-cava-1',
+      storeBrandId: 'restaurant-cava-1',
       headline: 'Family Night, Sorted',
       bodyText: 'Kids Pita with sides — little handhelds, big smiles.',
       cta: 'Bundle with bowls',
@@ -444,7 +444,7 @@ function buildDataset(products, locations) {
       email: 'owner@cava.com',
       name: 'Maria Rodriguez',
       role: 'restaurant-owner',
-      restaurantId: 'restaurant-cava-1',
+      storeBrandId: 'restaurant-cava-1',
       createdAt: '2024-01-15T09:00:00Z',
     },
     restaurant: {

@@ -1,15 +1,15 @@
 import { useAtom, useAtomValue } from 'jotai';
 import { MapPin, ChevronDown } from 'lucide-react';
-import { currentRestaurantLocationsAtom } from '../store/selectors';
+import { currentStoreBrandLocationsAtom } from '../store/selectors';
 import { selectedLocationAtom } from '../store/atoms';
 
 /**
- * Location selector dropdown for switching between restaurant locations
- * Shows all locations for the current restaurant
+ * Location selector dropdown for switching between storeBrand locations
+ * Shows all locations for the current storeBrand
  */
 export function LocationSelector() {
   const [selectedLocation, setSelectedLocation] = useAtom(selectedLocationAtom);
-  const locations = useAtomValue(currentRestaurantLocationsAtom);
+  const locations = useAtomValue(currentStoreBrandLocationsAtom);
 
   if (locations.length === 0) {
     return null;

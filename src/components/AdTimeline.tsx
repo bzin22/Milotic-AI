@@ -1,7 +1,7 @@
 import { useAtomValue } from 'jotai'
 import { Clock, RadioTower, MapPin } from 'lucide-react'
 import { productsAtom, adVariantsAtom, locationDeploymentsAtom, allLocationsAtom } from '../store/atoms'
-import { currentRestaurantIdAtom } from '../store/selectors'
+import { currentStoreBrandIdAtom } from '../store/selectors'
 import { AiSuggestedAdsTimeline } from './AiSuggestedAdsTimeline'
 
 function formatScheduledTime(date: Date | undefined) {
@@ -19,9 +19,9 @@ export function AdTimeline() {
   const adVariants = useAtomValue(adVariantsAtom)
   const deployments = useAtomValue(locationDeploymentsAtom)
   const locations = useAtomValue(allLocationsAtom)
-  const restaurantId = useAtomValue(currentRestaurantIdAtom)
+  const storeBrandId = useAtomValue(currentStoreBrandIdAtom)
 
-  // Get active deployments for current restaurant
+  // Get active deployments for current storeBrand
   const activeDeployments = deployments
     .filter(d => d.isActive)
     .slice(0, 3) // Show top 3
@@ -34,8 +34,8 @@ export function AdTimeline() {
   const now = new Date()
   const scheduledAds = adVariants
     .filter(v => {
-      const isRestaurant = !restaurantId || v.restaurantId === restaurantId
-      return isRestaurant && v.status === 'scheduled' && v.scheduledFor && v.scheduledFor > now
+      const isStoreBrand = !storeBrandId || v.storeBrandId === storeBrandId
+      return isStoreBrand && v.status === 'scheduled' && v.scheduledFor && v.scheduledFor > now
     })
     .sort((a, b) => {
       if (!a.scheduledFor || !b.scheduledFor) return 0

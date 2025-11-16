@@ -4,7 +4,6 @@ import { useAtomValue } from 'jotai';
 import { Button } from './ui/button';
 import { useSupabaseDeployments } from '../hooks/useSupabaseDeployments';
 import { filteredAdVariantsAtom } from '../store/selectors';
-import type { AdVariant } from '../types/dashboard';
 import { toast } from 'sonner';
 
 interface DeploymentModalProps {
@@ -45,12 +44,13 @@ export function DeploymentModal({ locationId, locationName, onClose }: Deploymen
         await createDeployment({
           locationId,
           adVariantId: variantId,
-          scheduledStart: null,
-          scheduledEnd: null,
+          undeployedAt: undefined,
           performance: {
-            impressions: 0,
-            engagements: 0,
+            views: 0,
+            scans: 0,
             conversions: 0,
+            dwellTime: 0,
+            lastUpdated: new Date(),
           },
         });
       }
@@ -107,7 +107,7 @@ export function DeploymentModal({ locationId, locationName, onClose }: Deploymen
                   <div className="aspect-[4/5] bg-gradient-to-br from-black/5 to-black/10">
                     <img
                       src={variant.imageUrl}
-                      alt={variant.name}
+                      alt={variant.headline}
                       className="h-full w-full object-cover"
                       onError={(e) => {
                         const img = e.currentTarget;
@@ -117,7 +117,9 @@ export function DeploymentModal({ locationId, locationName, onClose }: Deploymen
                     />
                   </div>
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3">
-                    <p className="text-xs font-medium text-white truncate">{variant.name}</p>
+                    <p className="text-xs font-medium text-white truncate">
+                      {variant.headline || 'Untitled Variant'}
+                    </p>
                   </div>
                   {selectedVariants.has(variant.id) && (
                     <div className="absolute top-2 right-2 rounded-full bg-amber px-2 py-0.5 text-[10px] font-semibold text-white shadow-lg">
@@ -146,4 +148,3 @@ export function DeploymentModal({ locationId, locationName, onClose }: Deploymen
     </div>
   );
 }
-

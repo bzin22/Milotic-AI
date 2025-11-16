@@ -36,7 +36,7 @@ const mockData = getMockDataForTheme(dataTheme);
 #### After
 ```typescript
 // Loaded from Supabase database
-useSupabaseData(restaurantId);
+useSupabaseData(storeBrandId);
 ```
 
 ### Database Schema Created
@@ -375,4 +375,7 @@ The foundation is solid. With the action plan above, this migration can be compl
 4. Run the seeding scripts
 
 Let me know if you'd like me to start with Phase 1 fixes!
+
+
+
 

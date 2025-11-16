@@ -72,10 +72,8 @@ export interface User {
   email: string;
   name: string;
   role: UserRole;
-  storeBrandId?: string; // Only set for store-brand-admin and location-manager
-  storeBrand?: StoreBrand; // Optional populated store brand data
-  restaurantId?: string; // Legacy alias for store brands (to maintain compatibility)
-  restaurant?: StoreBrand;
+  storeBrandId?: string;
+  storeBrand?: StoreBrand;
   createdAt?: Date;
 }
 
@@ -85,7 +83,7 @@ export interface StoreBrand {
   name: string;
   brandName: string;
   logoUrl: string;
-  ownerId: string; // User ID of the restaurant owner
+  ownerId: string; // User ID of the store brand owner
   isActive: boolean;
   createdAt: Date;
   settings?: {
@@ -103,11 +101,9 @@ export interface StoreBrand {
   };
 }
 
-export type Restaurant = StoreBrand;
-
 export interface Location {
   id: string;
-  restaurantId: string;
+  storeBrandId: string;
   name: string;
   address: string;
   coordinates: GeoPoint;
@@ -152,6 +148,7 @@ export interface LocationDeployment {
   undeployedAt?: Date;
   isActive: boolean;
   performance?: DeploymentPerformance;
+  deviceIds?: string[];
 }
 
 export type ProductAssetKind = 'hero' | 'lifestyle' | 'ingredient' | 'packaging' | 'logo';
@@ -168,13 +165,20 @@ export interface ProductAsset {
   createdAt: Date;
 }
 
+export interface LegacyProductImage {
+  id: string;
+  url: string;
+  isPrimary?: boolean;
+}
+
 export interface Product {
   id: string;
-  restaurantId: string;
+  storeBrandId: string;
   name: string;
   description: string;
   price: number;
   assets: ProductAsset[];
+  images?: LegacyProductImage[];
   inStock: boolean;
   category?: string;
   tags?: string[];
@@ -185,7 +189,7 @@ export type AdVariantStatus = 'draft' | 'published' | 'live' | 'scheduled' | 'ar
 
 export interface AdVariant {
   id: string;
-  restaurantId: string;
+  storeBrandId: string;
   headline: string;
   bodyText: string;
   cta: string;
@@ -250,7 +254,7 @@ export interface Device {
   leaderSideName: string; // Customizable name for leader display
   followerSideName: string; // Customizable name for follower display
   locationId: string;
-  restaurantId: string;
+  storeBrandId: string;
   isActive: boolean;
   lastHeartbeat: Date | null;
   config: DeviceConfig;
@@ -263,7 +267,9 @@ export type EngagementEventType =
   | 'impression_end'
   | 'gaze_event'
   | 'heartbeat'
-  | 'context_update';
+  | 'context_update'
+  | 'interaction'
+  | 'qr_scan';
 
 export interface EngagementEvent {
   id: string;
@@ -302,7 +308,7 @@ export interface DeviceAdAssignment {
 
 export interface StyleReference {
   id: string;
-  restaurantId: string;
+  storeBrandId: string;
   name: string;
   description?: string;
   imageUrl: string;
@@ -313,7 +319,7 @@ export interface StyleReference {
 
 export interface DashboardDataSet {
   user: User;
-  restaurant: Restaurant;
+  storeBrand: StoreBrand;
   locations: Location[];
   nearbyEvents: NearbyEvent[];
   products: Product[];

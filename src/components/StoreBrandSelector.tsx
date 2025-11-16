@@ -1,11 +1,11 @@
 import { useAtom, useAtomValue } from 'jotai';
 import { ChevronDown } from 'lucide-react';
-import { allRestaurantsAtom, currentRestaurantAtom } from '../store/atoms';
+import { allStoreBrandsAtom, currentStoreBrandAtom } from '../store/atoms';
 import { useState, useRef, useEffect } from 'react';
 
-export function RestaurantSelector() {
-  const [currentRestaurant, setCurrentRestaurant] = useAtom(currentRestaurantAtom);
-  const allRestaurants = useAtomValue(allRestaurantsAtom);
+export function StoreBrandSelector() {
+  const [currentStoreBrand, setCurrentStoreBrand] = useAtom(currentStoreBrandAtom);
+  const allStoreBrands = useAtomValue(allStoreBrandsAtom);
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -22,16 +22,16 @@ export function RestaurantSelector() {
     };
   }, []);
 
-  const handleRestaurantChange = (restaurantId: string) => {
-    const restaurant = allRestaurants.find((r) => r.id === restaurantId);
-    if (restaurant) {
-      setCurrentRestaurant(restaurant);
+  const handleStoreBrandChange = (storeBrandId: string) => {
+    const storeBrand = allStoreBrands.find((r) => r.id === storeBrandId);
+    if (storeBrand) {
+      setCurrentStoreBrand(storeBrand);
       setIsOpen(false);
       window.location.reload();
     }
   };
 
-  if (allRestaurants.length <= 1) {
+  if (allStoreBrands.length <= 1) {
     return null;
   }
 
@@ -45,10 +45,10 @@ export function RestaurantSelector() {
           <div
             className="h-3 w-3 rounded-full"
             style={{
-              backgroundColor: currentRestaurant?.settings?.primaryColor || '#0066cc',
+              backgroundColor: currentStoreBrand?.settings?.primaryColor || '#0066cc',
             }}
           />
-          <span>{currentRestaurant?.brandName || 'Select Restaurant'}</span>
+          <span>{currentStoreBrand?.brandName || 'Select StoreBrand'}</span>
         </div>
         <ChevronDown
           className={`h-4 w-4 text-black/40 transition-transform ${isOpen ? 'rotate-180' : ''}`}
@@ -58,12 +58,12 @@ export function RestaurantSelector() {
       {isOpen && (
         <div className="absolute right-0 mt-2 w-72 rounded-xl border border-black/10 bg-white shadow-lg">
           <div className="p-2">
-            {allRestaurants.map((restaurant) => (
+            {allStoreBrands.map((storeBrand) => (
               <button
-                key={restaurant.id}
-                onClick={() => handleRestaurantChange(restaurant.id)}
+                key={storeBrand.id}
+                onClick={() => handleStoreBrandChange(storeBrand.id)}
                 className={`w-full rounded-lg px-4 py-3 text-left transition-colors ${
-                  currentRestaurant?.id === restaurant.id
+                  currentStoreBrand?.id === storeBrand.id
                     ? 'bg-charcoal text-white'
                     : 'hover:bg-black/5'
                 }`}
@@ -72,17 +72,17 @@ export function RestaurantSelector() {
                   <div
                     className="h-4 w-4 rounded-full flex-shrink-0"
                     style={{
-                      backgroundColor: restaurant.settings?.primaryColor || '#0066cc',
+                      backgroundColor: storeBrand.settings?.primaryColor || '#0066cc',
                     }}
                   />
                   <div className="flex-1 min-w-0">
-                    <div className="font-medium truncate">{restaurant.brandName}</div>
+                    <div className="font-medium truncate">{storeBrand.brandName}</div>
                     <div
                       className={`text-xs truncate ${
-                        currentRestaurant?.id === restaurant.id ? 'text-white/70' : 'text-black/50'
+                        currentStoreBrand?.id === storeBrand.id ? 'text-white/70' : 'text-black/50'
                       }`}
                     >
-                      {restaurant.name}
+                      {storeBrand.name}
                     </div>
                   </div>
                 </div>

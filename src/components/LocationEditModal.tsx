@@ -7,7 +7,7 @@ import { Label } from './ui/label';
 
 interface LocationEditModalProps {
   location: Location | null;
-  restaurantId: string;
+  storeBrandId: string;
   onSave: (data: Omit<Location, 'id' | 'createdAt'>) => Promise<void>;
   onClose: () => void;
   isNew?: boolean;
@@ -15,14 +15,14 @@ interface LocationEditModalProps {
 
 export function LocationEditModal({
   location,
-  restaurantId,
+  storeBrandId,
   onSave,
   onClose,
   isNew = false,
 }: LocationEditModalProps) {
   const [isSaving, setIsSaving] = useState(false);
   const [formData, setFormData] = useState({
-    restaurantId: location?.restaurantId || restaurantId,
+    storeBrandId: location?.storeBrandId || storeBrandId,
     name: location?.name || '',
     address: location?.address || '',
     coordinates: location?.coordinates || { lat: 40.7128, lng: -74.0060 },

@@ -6,7 +6,7 @@ import { ProductCard } from '../components/ProductCard'
 import { ProductEditModal } from '../components/ProductEditModal'
 import { useInitializeLocationData } from '../hooks/useInitializeLocationData'
 import { productSearchAtom } from '../store/atoms'
-import { filteredProductsAtom, currentRestaurantIdAtom } from '../store/selectors'
+import { filteredProductsAtom, currentStoreBrandIdAtom } from '../store/selectors'
 import type { Product } from '../types/dashboard'
 import { useSupabaseProducts } from '../hooks/useSupabaseProducts'
 import { toast } from 'sonner'
@@ -17,7 +17,7 @@ export function AssetLibrary() {
   const [search, setSearch] = useAtom(productSearchAtom)
   const products = useAtomValue(filteredProductsAtom)
   const { addProduct, uploadProductImage } = useSupabaseProducts()
-  const restaurantId = useAtomValue(currentRestaurantIdAtom)
+  const storeBrandId = useAtomValue(currentStoreBrandIdAtom)
   const [editingProduct, setEditingProduct] = useState<Product | null>(null)
   const [filterStock, setFilterStock] = useState<'all' | 'in-stock' | 'out-of-stock'>('all')
   const [isDragging, setIsDragging] = useState(false)
@@ -29,8 +29,8 @@ export function AssetLibrary() {
 
   const handleFiles = async (files: FileList | null) => {
     if (!files || files.length === 0) return
-    if (!restaurantId) {
-      toast.error('No restaurant selected')
+    if (!storeBrandId) {
+      toast.error('No storeBrand selected')
       return
     }
 
@@ -51,7 +51,7 @@ export function AssetLibrary() {
         const productName = file.name.replace(/\.[^/.]+$/, '')
         
         const newProduct = await addProduct({
-          restaurantId,
+          storeBrandId,
           name: productName,
           description: 'Add a description for this product',
           price: 0,

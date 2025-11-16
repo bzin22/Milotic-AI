@@ -4,7 +4,8 @@ import type { User as SupabaseUser, Session, AuthError } from '@supabase/supabas
 import { supabase } from '../integrations/supabase/client'
 import { useAtom } from 'jotai'
 import { currentUserAtom } from '../store/atoms'
-import type { User, UserRole } from '../types/dashboard'
+import type { User, UserRole, StoreBrand } from '../types/dashboard'
+import type { Database } from '../integrations/supabase/types'
 
 interface AuthContextType {
   user: SupabaseUser | null
@@ -116,7 +117,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             .from('users')
             .insert({
               id: authUser.id,
-              email: authUser.email,
+              email: authUser.email ?? '',
               name: authUser.user_metadata?.name || authUser.email?.split('@')[0] || 'User',
               role: DEFAULT_ROLE
             })
@@ -128,12 +129,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             throw insertError
           }
           
+          const newUserStoreBrandId = (newUserData as { store_brand_id?: string | null }).store_brand_id
           console.log('✅ [AuthContext] Created user profile:', {
             id: newUserData.id,
             email: newUserData.email,
             role: newUserData.role,
-            store_brand_id: newUserData.store_brand_id,
-            restaurant_id: newUserData.restaurant_id,
+            store_brand_id: newUserStoreBrandId ?? null,
           })
           
           const userProfile: User = {
@@ -141,10 +142,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             name: newUserData.name,
             email: newUserData.email,
             role: newUserData.role as UserRole,
-            storeBrandId: newUserData.store_brand_id || newUserData.restaurant_id || undefined,
+            storeBrandId: newUserStoreBrandId || undefined,
             storeBrand: undefined,
-            restaurantId: newUserData.store_brand_id || newUserData.restaurant_id || undefined,
-            restaurant: undefined,
           }
           
           console.log('✅ [AuthContext] Set current user:', {
@@ -163,54 +162,49 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return
       }
 
+      const userStoreBrandId = (userData as { store_brand_id?: string | null }).store_brand_id
       console.log('✅ [AuthContext] User profile data:', {
         id: userData.id,
         email: userData.email,
         role: userData.role,
-        store_brand_id: userData.store_brand_id,
-        restaurant_id: userData.restaurant_id,
+        store_brand_id: userStoreBrandId ?? null,
       })
 
       // Test get_user_role() function to verify RLS policy check
-      const { data: roleTest, error: roleError } = await supabase.rpc('get_user_role')
+      const { data: roleTest, error: roleError } = await supabase.rpc('get_user_role' as never)
       console.log('🔍 [AuthContext] get_user_role() test:', roleTest)
       if (roleError) {
         console.error('❌ [AuthContext] get_user_role() error:', roleError)
       }
 
       // Then fetch store brand separately if user has one
-      const normalizedStoreBrandId = userData.store_brand_id || userData.restaurant_id || null
-      let storeBrandRecord = undefined
+      const normalizedStoreBrandId = userStoreBrandId || null
+      let storeBrandRecord: StoreBrand | undefined
+
+      const mapStoreBrandRow = (row: Database['public']['Tables']['store_brands']['Row']): StoreBrand => ({
+        id: row.id,
+        name: row.name,
+        brandName: row.brand_name,
+        logoUrl: row.logo_url || '',
+        ownerId: row.owner_id || '',
+        isActive: row.is_active ?? true,
+        createdAt: new Date(row.created_at ?? Date.now()),
+        settings: (row.settings as StoreBrand['settings']) || undefined,
+      })
+
       if (normalizedStoreBrandId) {
         console.log('🔍 [AuthContext] Fetching store brand:', normalizedStoreBrandId)
         const { data: storeBrandData, error: storeBrandError } = await supabase
           .from('store_brands')
           .select('*')
           .eq('id', normalizedStoreBrandId)
-          .maybeSingle()
+          .maybeSingle<Database['public']['Tables']['store_brands']['Row']>()
 
         if (storeBrandError) {
           console.error('❌ [AuthContext] Error fetching store brand:', storeBrandError)
         } else if (storeBrandData) {
-          storeBrandRecord = storeBrandData
+          storeBrandRecord = mapStoreBrandRow(storeBrandData)
           console.log('✅ [AuthContext] Loaded store brand:', storeBrandData.brand_name)
-        }
-
-        // Fallback to legacy restaurants table if needed
-        if (!storeBrandRecord && userData.restaurant_id) {
-          console.log('🔁 [AuthContext] Falling back to restaurants table for:', userData.restaurant_id)
-          const { data: restaurantData, error: restaurantError } = await supabase
-            .from('restaurants')
-            .select('*')
-            .eq('id', userData.restaurant_id)
-            .maybeSingle()
-
-          if (restaurantError) {
-            console.error('❌ [AuthContext] Error fetching legacy restaurant:', restaurantError)
-          } else if (restaurantData) {
-            storeBrandRecord = restaurantData
-            console.log('✅ [AuthContext] Loaded legacy restaurant:', restaurantData.brand_name)
-          }
         }
       }
 
@@ -221,8 +215,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         role: userData.role as UserRole,
         storeBrandId: normalizedStoreBrandId || undefined,
         storeBrand: storeBrandRecord || undefined,
-        restaurantId: normalizedStoreBrandId || undefined,
-        restaurant: storeBrandRecord || undefined,
       }
       
       console.log('✅ [AuthContext] Set current user with role:', userProfile.role)

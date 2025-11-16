@@ -1,5 +1,5 @@
 import { useAtom, useSetAtom, useAtomValue } from 'jotai';
-import { productsAtom, productAssetsAtom, selectedProductAtom, currentRestaurantAtom } from '../store/atoms';
+import { productsAtom, productAssetsAtom, selectedProductAtom, currentStoreBrandAtom } from '../store/atoms';
 import type { Product } from '../types/dashboard';
 import { toast } from 'sonner';
 import {
@@ -18,7 +18,7 @@ export function useSupabaseProducts() {
   const [products, setProducts] = useAtom(productsAtom);
   const setProductAssets = useSetAtom(productAssetsAtom);
   const setSelectedProduct = useSetAtom(selectedProductAtom);
-  const currentRestaurant = useAtomValue(currentRestaurantAtom);
+  const currentStoreBrand = useAtomValue(currentStoreBrandAtom);
 
   const addProduct = async (product: Omit<Product, 'id' | 'createdAt' | 'assets'>): Promise<Product> => {
     try {
@@ -95,13 +95,13 @@ export function useSupabaseProducts() {
   };
 
   const uploadProductImage = async (productId: string, file: File): Promise<string> => {
-    if (!currentRestaurant) {
-      throw new Error('No restaurant selected');
+    if (!currentStoreBrand) {
+      throw new Error('No storeBrand selected');
     }
 
     try {
-      const restaurantSlug = currentRestaurant.brandName.toLowerCase().replace(/\s+/g, '');
-      const publicUrl = await uploadAssetToStorage(file, restaurantSlug);
+      const storeBrandSlug = currentStoreBrand.brandName.toLowerCase().replace(/\s+/g, '');
+      const publicUrl = await uploadAssetToStorage(file, storeBrandSlug);
 
       const asset = await createProductAsset({
         productId,

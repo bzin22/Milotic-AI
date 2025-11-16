@@ -208,3 +208,6 @@ UPDATE users SET role = 'super-admin' WHERE email = 'your-email@example.com';
 
 **Questions?** Check the `AUTH_SETUP.md` file for more detailed information.
 
+
+
+

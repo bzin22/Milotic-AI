@@ -1,6 +1,7 @@
-import { Sparkles, User } from 'lucide-react'
+import { Sparkles } from 'lucide-react'
 import { LocationSelector } from './LocationSelector'
-import { RestaurantSelector } from './RestaurantSelector'
+import { StoreBrandSelector } from './StoreBrandSelector'
+import { ProfileMenu } from './ProfileMenu'
 
 interface DashboardHeaderProps {
   title?: string
@@ -23,7 +24,7 @@ export function DashboardHeader({
       </div>
 
       <div className="flex items-center gap-4">
-        <RestaurantSelector />
+        <StoreBrandSelector />
         
         {showLocationSelector && <LocationSelector />}
         
@@ -36,13 +37,7 @@ export function DashboardHeader({
           </div>
         )}
         
-        <button
-          type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-charcoal to-black/90 text-white shadow-lg transition-transform hover:scale-105"
-          aria-label="User profile"
-        >
-          <User className="h-5 w-5" />
-        </button>
+        <ProfileMenu />
       </div>
     </header>
   )

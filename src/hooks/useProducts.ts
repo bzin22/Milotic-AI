@@ -8,11 +8,11 @@ export function useProducts() {
   const setSelectedProduct = useSetAtom(selectedProductAtom)
 
   const addProduct = (product: Omit<Product, 'id' | 'createdAt'>) => {
-    const newProduct: Product = {
+    const newProduct = {
       ...product,
       id: `prod-${Date.now()}`,
       createdAt: new Date(),
-    }
+    } as Product
     setProducts((prev) => [newProduct, ...prev])
     toast.success(`${product.name} added`)
     return newProduct
@@ -86,4 +86,3 @@ export function useProducts() {
     uploadProductImage,
   }
 }
-

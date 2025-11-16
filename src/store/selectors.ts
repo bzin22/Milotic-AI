@@ -6,7 +6,7 @@ import {
   variantFilterAtom,
   currentContextAtom,
   currentUserAtom,
-  currentRestaurantAtom,
+  currentStoreBrandAtom,
   selectedLocationAtom,
   locationDeploymentsAtom,
   nearbyEventsAtom,
@@ -19,25 +19,25 @@ import {
 } from './atoms';
 import type { Device, DeviceStats, AdVariant } from '../types/dashboard';
 
-// Get current restaurant ID based on user role
-export const currentRestaurantIdAtom = atom((get) => {
+// Get current storeBrand ID based on user role
+export const currentStoreBrandIdAtom = atom((get) => {
   const user = get(currentUserAtom);
-  const restaurant = get(currentRestaurantAtom);
+  const storeBrand = get(currentStoreBrandAtom);
   
-  // Super-admin can select restaurant, others use their assigned restaurant
+  // Super-admin can select storeBrand, others use their assigned storeBrand
   if (user?.role === 'super-admin') {
-    return restaurant?.id || null;
+    return storeBrand?.id || null;
   }
-  return user?.restaurantId || null;
+  return user?.storeBrandId || null;
 });
 
-// Get locations for current restaurant
-export const currentRestaurantLocationsAtom = atom((get) => {
+// Get locations for current storeBrand
+export const currentStoreBrandLocationsAtom = atom((get) => {
   const locations = get(allLocationsAtom);
-  const restaurantId = get(currentRestaurantIdAtom);
+  const storeBrandId = get(currentStoreBrandIdAtom);
   
-  if (!restaurantId) return locations;
-  return locations.filter(l => l.restaurantId === restaurantId);
+  if (!storeBrandId) return locations;
+  return locations.filter(l => l.storeBrandId === storeBrandId);
 });
 
 // Get events near selected location
@@ -100,17 +100,17 @@ export const locationStatsAtom = atom((get) => {
   };
 });
 
-// Filtered products based on search AND restaurant
+// Filtered products based on search AND storeBrand
 export const filteredProductsAtom = atom((get) => {
   const products = get(productsAtom);
   const search = get(productSearchAtom).toLowerCase();
-  const restaurantId = get(currentRestaurantIdAtom);
+  const storeBrandId = get(currentStoreBrandIdAtom);
   
   let filtered = products;
   
-  // Filter by restaurant
-  if (restaurantId) {
-    filtered = filtered.filter(p => p.restaurantId === restaurantId);
+  // Filter by storeBrand
+  if (storeBrandId) {
+    filtered = filtered.filter(p => p.storeBrandId === storeBrandId);
   }
   
   // Filter by search
@@ -125,17 +125,17 @@ export const filteredProductsAtom = atom((get) => {
   return filtered;
 });
 
-// Filtered ad variants based on filters AND restaurant
+// Filtered ad variants based on filters AND storeBrand
 export const filteredAdVariantsAtom = atom((get) => {
   const variants = get(adVariantsAtom);
   const filters = get(variantFilterAtom);
-  const restaurantId = get(currentRestaurantIdAtom);
+  const storeBrandId = get(currentStoreBrandIdAtom);
   
   let filtered = [...variants];
   
-  // Filter by restaurant
-  if (restaurantId) {
-    filtered = filtered.filter((v) => v.restaurantId === restaurantId);
+  // Filter by storeBrand
+  if (storeBrandId) {
+    filtered = filtered.filter((v) => v.storeBrandId === storeBrandId);
   }
   
   if (filters.status.length > 0) {
@@ -149,7 +149,7 @@ export const filteredAdVariantsAtom = atom((get) => {
   return filtered.sort((a, b) => b.priority - a.priority);
 });
 
-// Dashboard statistics (filtered by restaurant)
+// Dashboard statistics (filtered by storeBrand)
 export const dashboardStatsAtom = atom((get) => {
   const variants = get(filteredAdVariantsAtom); // Use filtered variants
   const liveAd = variants.find((v) => v.status === 'live');
@@ -254,13 +254,13 @@ export const topPerformingAdsAtom = atom((get) => {
 
 // Device selectors (Raspberry Pi integration)
 
-// Get devices for current restaurant
-export const currentRestaurantDevicesAtom = atom((get) => {
+// Get devices for current storeBrand
+export const currentStoreBrandDevicesAtom = atom((get) => {
   const devices = get(devicesAtom);
-  const restaurantId = get(currentRestaurantIdAtom);
+  const storeBrandId = get(currentStoreBrandIdAtom);
   
-  if (!restaurantId) return devices;
-  return devices.filter(d => d.restaurantId === restaurantId);
+  if (!storeBrandId) return devices;
+  return devices.filter(d => d.storeBrandId === storeBrandId);
 });
 
 // Get devices by location
@@ -276,7 +276,7 @@ export const devicesByLocationAtom = atom((get) => {
 export type DeviceWithStats = Device & { stats: DeviceStats };
 
 export const devicesWithStatsAtom = atom((get) => {
-  const devices = get(currentRestaurantDevicesAtom);
+  const devices = get(currentStoreBrandDevicesAtom);
   const stats = get(deviceStatsAtom);
   
   return devices.map(device => {
@@ -299,7 +299,7 @@ export const devicesWithStatsAtom = atom((get) => {
 
 // Get online devices (heartbeat within last 5 minutes)
 export const onlineDevicesAtom = atom((get) => {
-  const devices = get(currentRestaurantDevicesAtom);
+  const devices = get(currentStoreBrandDevicesAtom);
   const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000);
   
   return devices.filter(d => 

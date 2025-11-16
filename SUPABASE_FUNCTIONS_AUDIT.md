@@ -34,7 +34,7 @@ This audit reviews all Supabase service functions to identify which are being us
 ## 2. Location Service (`locationService.ts`)
 
 ### ✅ Used (1/6)
-- `fetchLocationsByRestaurant(restaurantId)` - Called by `useSupabaseData`
+- `fetchLocationsByRestaurant(storeBrandId)` - Called by `useSupabaseData`
 
 ### ❌ Unused (5/6)
 - `fetchLocations()` - **NOT USED**
@@ -50,7 +50,7 @@ This audit reviews all Supabase service functions to identify which are being us
 ## 3. Product Service (`productService.ts`)
 
 ### ✅ Used (4/6)
-- `fetchProductsByRestaurant(restaurantId)` - Called by `useSupabaseData`
+- `fetchProductsByRestaurant(storeBrandId)` - Called by `useSupabaseData`
 - `createProduct(product)` - Called by `useSupabaseProducts`
 - `updateProduct(id, updates)` - Called by `useSupabaseProducts`
 - `deleteProduct(id)` - Called by `useSupabaseProducts`
@@ -81,7 +81,7 @@ This audit reviews all Supabase service functions to identify which are being us
 ## 5. Ad Variant Service (`adVariantService.ts`)
 
 ### ✅ Used (5/8)
-- `fetchAdVariantsByRestaurant(restaurantId)` - Called by `useSupabaseData`
+- `fetchAdVariantsByRestaurant(storeBrandId)` - Called by `useSupabaseData`
 - `createAdVariant(variant)` - Called by `useSupabaseAdVariants` ✅ **NOW USED**
 - `updateAdVariant(id, updates)` - Called by `useSupabaseAdVariants`
 - `updateAdVariantStatus(id, status)` - Called by `useSupabaseAdVariants`

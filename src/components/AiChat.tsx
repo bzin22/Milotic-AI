@@ -199,11 +199,11 @@ export function AiChat() {
 
   const handleVariantsCreated = (variants: Omit<AdVariant, 'id' | 'createdAt'>[]) => {
     // Add IDs and timestamps
-    const completeVariants = variants.map(v => ({
+    const completeVariants: AdVariant[] = variants.map((v) => ({
       ...v,
       id: `ad-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
       createdAt: new Date(),
-    }))
+    })) as AdVariant[]
     
     // Add to state
     setAllVariants((prev) => [...completeVariants, ...prev])

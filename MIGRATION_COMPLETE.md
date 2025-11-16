@@ -141,7 +141,7 @@ const mockData = getMockDataForTheme(dataTheme);
 **After:**
 ```typescript
 // Loaded from Supabase database
-useSupabaseData(restaurantId);
+useSupabaseData(storeBrandId);
 ```
 
 ### Product Operations

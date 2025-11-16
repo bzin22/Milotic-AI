@@ -6,7 +6,7 @@ import App from './App.tsx'
 // Load diagnostic utilities in development
 if (import.meta.env.DEV) {
   import('./utils/diagnostics').then(() => {
-    console.log('🔍 Diagnostic utilities loaded. Use window.diagnoseRestaurantCreation() or window.quickUserCheck()');
+    console.log('🔍 Diagnostic utilities loaded. Use window.diagnoseStoreBrandCreation() or window.quickUserCheck()');
   });
 }
 

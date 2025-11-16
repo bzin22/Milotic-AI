@@ -30,7 +30,7 @@ export type Database = {
           priority: number | null
           product_id: string
           rationale: string
-          restaurant_id: string
+          store_brand_id: string
           scheduled_for: string | null
           status: string
           triggers: Json | null
@@ -51,7 +51,7 @@ export type Database = {
           priority?: number | null
           product_id: string
           rationale: string
-          restaurant_id: string
+          store_brand_id: string
           scheduled_for?: string | null
           status: string
           triggers?: Json | null
@@ -72,7 +72,7 @@ export type Database = {
           priority?: number | null
           product_id?: string
           rationale?: string
-          restaurant_id?: string
+          store_brand_id?: string
           scheduled_for?: string | null
           status?: string
           triggers?: Json | null
@@ -94,10 +94,10 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "ad_variants_restaurant_id_fkey"
-            columns: ["restaurant_id"]
+            foreignKeyName: "ad_variants_store_brand_id_fkey"
+            columns: ["store_brand_id"]
             isOneToOne: false
-            referencedRelation: "restaurants"
+            referencedRelation: "store_brands"
             referencedColumns: ["id"]
           },
         ]
@@ -170,7 +170,7 @@ export type Database = {
           leader_side_name: string | null
           location_id: string | null
           name: string
-          restaurant_id: string | null
+          store_brand_id: string | null
           updated_at: string | null
         }
         Insert: {
@@ -185,7 +185,7 @@ export type Database = {
           leader_side_name?: string | null
           location_id?: string | null
           name: string
-          restaurant_id?: string | null
+          store_brand_id?: string | null
           updated_at?: string | null
         }
         Update: {
@@ -200,7 +200,7 @@ export type Database = {
           leader_side_name?: string | null
           location_id?: string | null
           name?: string
-          restaurant_id?: string | null
+          store_brand_id?: string | null
           updated_at?: string | null
         }
         Relationships: [
@@ -345,7 +345,7 @@ export type Database = {
           latitude: number
           longitude: number
           name: string
-          restaurant_id: string
+          store_brand_id: string
           updated_at: string | null
         }
         Insert: {
@@ -357,7 +357,7 @@ export type Database = {
           latitude: number
           longitude: number
           name: string
-          restaurant_id: string
+          store_brand_id: string
           updated_at?: string | null
         }
         Update: {
@@ -369,15 +369,15 @@ export type Database = {
           latitude?: number
           longitude?: number
           name?: string
-          restaurant_id?: string
+          store_brand_id?: string
           updated_at?: string | null
         }
         Relationships: [
           {
-            foreignKeyName: "locations_restaurant_id_fkey"
-            columns: ["restaurant_id"]
+            foreignKeyName: "locations_store_brand_id_fkey"
+            columns: ["store_brand_id"]
             isOneToOne: false
-            referencedRelation: "restaurants"
+            referencedRelation: "store_brands"
             referencedColumns: ["id"]
           },
         ]
@@ -489,7 +489,7 @@ export type Database = {
           in_stock: boolean | null
           name: string
           price: number
-          restaurant_id: string
+          store_brand_id: string
           tags: string[] | null
           updated_at: string | null
         }
@@ -501,7 +501,7 @@ export type Database = {
           in_stock?: boolean | null
           name: string
           price: number
-          restaurant_id: string
+          store_brand_id: string
           tags?: string[] | null
           updated_at?: string | null
         }
@@ -513,21 +513,21 @@ export type Database = {
           in_stock?: boolean | null
           name?: string
           price?: number
-          restaurant_id?: string
+          store_brand_id?: string
           tags?: string[] | null
           updated_at?: string | null
         }
         Relationships: [
           {
-            foreignKeyName: "products_restaurant_id_fkey"
-            columns: ["restaurant_id"]
+            foreignKeyName: "products_store_brand_id_fkey"
+            columns: ["store_brand_id"]
             isOneToOne: false
-            referencedRelation: "restaurants"
+            referencedRelation: "store_brands"
             referencedColumns: ["id"]
           },
         ]
       }
-      restaurants: {
+      store_brands: {
         Row: {
           brand_name: string
           created_at: string | null
@@ -563,7 +563,7 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: "restaurants_owner_id_fkey"
+            foreignKeyName: "store_brands_owner_id_fkey"
             columns: ["owner_id"]
             isOneToOne: false
             referencedRelation: "users"
@@ -621,7 +621,7 @@ export type Database = {
           email: string
           id: string
           name: string
-          restaurant_id: string | null
+          store_brand_id: string | null
           role: string
           updated_at: string | null
         }
@@ -630,7 +630,7 @@ export type Database = {
           email: string
           id: string
           name: string
-          restaurant_id?: string | null
+          store_brand_id?: string | null
           role: string
           updated_at?: string | null
         }
@@ -639,16 +639,16 @@ export type Database = {
           email?: string
           id?: string
           name?: string
-          restaurant_id?: string | null
+          store_brand_id?: string | null
           role?: string
           updated_at?: string | null
         }
         Relationships: [
           {
-            foreignKeyName: "fk_users_restaurant"
-            columns: ["restaurant_id"]
+            foreignKeyName: "fk_users_store_brand"
+            columns: ["store_brand_id"]
             isOneToOne: false
-            referencedRelation: "restaurants"
+            referencedRelation: "store_brands"
             referencedColumns: ["id"]
           },
         ]
@@ -676,6 +676,50 @@ export type Database = {
           name?: string | null
         }
         Relationships: []
+      }
+      style_references: {
+        Row: {
+          id: string
+          store_brand_id: string
+          name: string
+          description: string | null
+          image_url: string
+          thumbnail_url: string | null
+          tags: string[]
+          created_at: string
+          updated_at: string | null
+        }
+        Insert: {
+          id?: string
+          store_brand_id: string
+          name: string
+          description?: string | null
+          image_url: string
+          thumbnail_url?: string | null
+          tags?: string[]
+          created_at?: string
+          updated_at?: string | null
+        }
+        Update: {
+          id?: string
+          store_brand_id?: string
+          name?: string
+          description?: string | null
+          image_url?: string
+          thumbnail_url?: string | null
+          tags?: string[]
+          created_at?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "style_references_store_brand_id_fkey"
+            columns: ["store_brand_id"]
+            isOneToOne: false
+            referencedRelation: "store_brands"
+            referencedColumns: ["id"]
+          }
+        ]
       }
     }
     Views: {

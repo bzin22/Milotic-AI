@@ -117,16 +117,16 @@ async function checkRestaurantExists(email: string, brandName: string): Promise<
   // Check if user exists by email
   const { data: existingUser } = await supabase
     .from('users')
-    .select('id, restaurant_id')
+    .select('id, store_brand_id')
     .eq('email', email)
     .single();
 
-  if (existingUser?.restaurant_id) {
+  if (existingUser?.store_brand_id) {
     // Verify restaurant still exists
     const { data: existingRestaurant } = await supabase
       .from('restaurants')
       .select('id, brand_name')
-      .eq('id', existingUser.restaurant_id)
+      .eq('id', existingUser.store_brand_id)
       .single();
     
     if (existingRestaurant) {
@@ -179,7 +179,7 @@ async function seedDataSet(dataSet: DashboardDataSet, themeLabel: string, skipIf
     .update({
       name: dataSet.user.name,
       role: dataSet.user.role,
-      restaurant_id: null, // Will update after restaurant is created
+      store_brand_id: null, // Will update after restaurant is created
     })
     .eq('id', authUserData.user.id)
     .select()
@@ -211,17 +211,17 @@ async function seedDataSet(dataSet: DashboardDataSet, themeLabel: string, skipIf
   }
   console.log(`✅ Restaurant created: ${restaurantData.brand_name}`);
 
-  // Update user with restaurant_id
+  // Update user with store_brand_id
   await supabase
     .from('users')
-    .update({ restaurant_id: restaurantData.id })
+    .update({ store_brand_id: restaurantData.id })
     .eq('id', userData.id);
 
   console.log(`  → Inserting ${dataSet.locations.length} locations...`);
   const locationIdMap = new Map<string, string>();
   for (const location of dataSet.locations) {
     const { data: locationData, error: locationError } = await supabase.from('locations').insert({
-      restaurant_id: restaurantData.id,
+      store_brand_id: restaurantData.id,
       name: location.name,
       address: location.address,
       latitude: location.coordinates.lat,
@@ -242,7 +242,7 @@ async function seedDataSet(dataSet: DashboardDataSet, themeLabel: string, skipIf
   const productIdMap = new Map<string, string>();
   for (const product of dataSet.products) {
     const { data: productData, error: productError } = await supabase.from('products').insert({
-      restaurant_id: restaurantData.id,
+      store_brand_id: restaurantData.id,
       name: product.name,
       description: product.description,
       price: product.price,
@@ -303,7 +303,7 @@ async function seedDataSet(dataSet: DashboardDataSet, themeLabel: string, skipIf
   const variantIdMap = new Map<string, string>();
   for (const variant of dataSet.adVariants) {
     const { data: variantData, error: variantError } = await supabase.from('ad_variants').insert({
-      restaurant_id: restaurantData.id,
+      store_brand_id: restaurantData.id,
       product_id: productIdMap.get(variant.productId) || null,
       headline: variant.headline,
       body_text: variant.bodyText,

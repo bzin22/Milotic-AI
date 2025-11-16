@@ -4,19 +4,19 @@ import { useState } from 'react';
 import { DashboardLayout } from '../components/DashboardLayout';
 import { MapboxMap } from '../components/MapboxMap';
 import { useInitializeLocationData } from '../hooks/useInitializeLocationData';
-import { currentRestaurantLocationsAtom } from '../store/selectors';
+import { currentStoreBrandLocationsAtom } from '../store/selectors';
 import { selectedLocationAtom, locationDeploymentsAtom } from '../store/atoms';
 import type { Location } from '../types/dashboard';
 import { useNavigate } from 'react-router-dom';
 
 /**
- * Locations map view showing all restaurant locations
+ * Locations map view showing all storeBrand locations
  * Interactive Mapbox map with hover states and location cards
  */
 export function LocationsMap() {
   useInitializeLocationData();
 
-  const locations = useAtomValue(currentRestaurantLocationsAtom);
+  const locations = useAtomValue(currentStoreBrandLocationsAtom);
   const [selectedLocation, setSelectedLocation] = useAtom(selectedLocationAtom);
   const allDeployments = useAtomValue(locationDeploymentsAtom);
   const navigate = useNavigate();
@@ -56,7 +56,7 @@ export function LocationsMap() {
     return (
       <DashboardLayout 
         title="Locations" 
-        subtitle="Manage your restaurant locations"
+        subtitle="Manage your storeBrand locations"
       >
         <div className="flex items-center justify-center h-96">
           <div className="text-center">
@@ -71,7 +71,7 @@ export function LocationsMap() {
   return (
     <DashboardLayout 
       title="Locations" 
-      subtitle="View and manage all restaurant locations"
+      subtitle="View and manage all storeBrand locations"
       showAutoMode={false}
     >
       <div className="p-8 space-y-6">

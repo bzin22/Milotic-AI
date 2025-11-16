@@ -22,7 +22,7 @@ function normalizeProduct(product, index) {
   const createdAt = addDays(baseDate, index);
   return {
     id: product.id,
-    restaurantId: 'restaurant-cava-1',
+    storeBrandId: 'restaurant-cava-1',
     name: product.name,
     description: product.description,
     price: Number(product.price.toFixed(2)),

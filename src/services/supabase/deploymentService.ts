@@ -6,26 +6,25 @@ type LocationDeploymentRow = Database['public']['Tables']['location_deployments'
 type LocationDeploymentInsert = Database['public']['Tables']['location_deployments']['Insert'];
 
 function mapRowToLocationDeployment(row: LocationDeploymentRow): LocationDeployment {
-  const performance = (row.performance as DeploymentPerformance) || {
-    views: 0,
-    scans: 0,
-    conversions: 0,
-    dwellTime: 0,
-    lastUpdated: new Date(),
-  };
+  const performanceData = (row.performance as Partial<DeploymentPerformance> | null) || undefined
+  const performance: DeploymentPerformance = {
+    views: performanceData?.views ?? 0,
+    scans: performanceData?.scans ?? 0,
+    conversions: performanceData?.conversions ?? 0,
+    dwellTime: performanceData?.dwellTime ?? 0,
+    lastUpdated: performanceData?.lastUpdated ? new Date(performanceData.lastUpdated) : new Date(),
+    deviceCount: performanceData?.deviceCount,
+  }
 
   return {
     id: row.id,
     locationId: row.location_id,
     adVariantId: row.ad_variant_id,
-    deployedAt: new Date(row.deployed_at),
+    deployedAt: new Date(row.deployed_at ?? Date.now()),
     undeployedAt: row.undeployed_at ? new Date(row.undeployed_at) : undefined,
-    isActive: row.is_active,
-    performance: {
-      ...performance,
-      lastUpdated: performance.lastUpdated ? new Date(performance.lastUpdated) : new Date(),
-    },
-  };
+    isActive: row.is_active ?? false,
+    performance,
+  }
 }
 
 export async function fetchDeployments(): Promise<LocationDeployment[]> {
@@ -163,4 +162,3 @@ export async function deleteDeployment(id: string): Promise<void> {
     throw new Error(`Failed to delete deployment: ${error.message}`);
   }
 }
-

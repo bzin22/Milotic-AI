@@ -1,5 +1,5 @@
 import { useAtom, useAtomValue } from 'jotai';
-import { styleReferencesAtom, currentRestaurantAtom } from '../store/atoms';
+import { styleReferencesAtom, currentStoreBrandAtom } from '../store/atoms';
 import type { StyleReference } from '../types/dashboard';
 import { toast } from 'sonner';
 import {
@@ -12,7 +12,7 @@ import {
 
 export function useSupabaseStyleReferences() {
   const [styleReferences, setStyleReferences] = useAtom(styleReferencesAtom);
-  const currentRestaurant = useAtomValue(currentRestaurantAtom);
+  const currentStoreBrand = useAtomValue(currentStoreBrandAtom);
 
   const addStyleReference = async (
     file: File,
@@ -20,17 +20,17 @@ export function useSupabaseStyleReferences() {
     description?: string,
     tags: string[] = []
   ): Promise<StyleReference> => {
-    if (!currentRestaurant) {
-      throw new Error('No restaurant selected');
+    if (!currentStoreBrand) {
+      throw new Error('No storeBrand selected');
     }
 
     try {
       // Upload image to storage
-      const imageUrl = await uploadStyleReferenceToStorage(file, currentRestaurant.brandName.toLowerCase().replace(/\s+/g, '-'));
+      const imageUrl = await uploadStyleReferenceToStorage(file, currentStoreBrand.brandName.toLowerCase().replace(/\s+/g, '-'));
 
       // Create database record
       const styleReference = await createStyleReferenceService({
-        restaurantId: currentRestaurant.id,
+        storeBrandId: currentStoreBrand.id,
         name,
         description,
         imageUrl,
@@ -49,7 +49,7 @@ export function useSupabaseStyleReferences() {
 
   const updateStyleReference = async (
     id: string,
-    updates: Partial<Omit<StyleReference, 'id' | 'createdAt' | 'restaurantId'>>
+    updates: Partial<Omit<StyleReference, 'id' | 'createdAt' | 'storeBrandId'>>
   ): Promise<void> => {
     try {
       const updated = await updateStyleReferenceService(id, updates);
@@ -75,9 +75,9 @@ export function useSupabaseStyleReferences() {
     }
   };
 
-  const loadStyleReferences = async (restaurantId: string): Promise<void> => {
+  const loadStyleReferences = async (storeBrandId: string): Promise<void> => {
     try {
-      const refs = await fetchStyleReferences(restaurantId);
+      const refs = await fetchStyleReferences(storeBrandId);
       setStyleReferences(refs);
     } catch (error) {
       console.error('Error loading style references:', error);

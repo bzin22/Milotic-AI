@@ -107,7 +107,7 @@ export function VariantOptionsModal({
       .map(opt => {
         const current = getCurrentValues(opt);
         return {
-          restaurantId: product.restaurantId,
+          storeBrandId: product.storeBrandId,
           headline: current.headline,
           bodyText: current.bodyText,
           cta: 'Learn More',

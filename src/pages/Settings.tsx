@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useAtom, useAtomValue } from 'jotai';
 import { DashboardLayout } from '../components/DashboardLayout';
-import { geminiApiKeyAtom, openaiApiKeyAtom, mapboxApiKeyAtom, developerModeAtom, currentRestaurantAtom } from '../store/atoms';
+import { geminiApiKeyAtom, openaiApiKeyAtom, mapboxApiKeyAtom, developerModeAtom, currentStoreBrandAtom } from '../store/atoms';
 import { Eye, EyeOff, Key, Check, X, Code, Palette } from 'lucide-react';
 import { toast } from 'sonner';
 import { Switch } from '../components/ui/switch';
-import { updateRestaurantSettings } from '../services/supabase/restaurantService';
+import { updateStoreBrandSettings } from '../services/supabase/storeBrandService';
 
 const AVAILABLE_FONTS = [
   'Inter',
@@ -25,7 +25,7 @@ export function Settings() {
   const [openaiKey, setOpenaiKey] = useAtom(openaiApiKeyAtom);
   const [mapboxKey, setMapboxKey] = useAtom(mapboxApiKeyAtom);
   const [developerMode, setDeveloperMode] = useAtom(developerModeAtom);
-  const currentRestaurant = useAtomValue(currentRestaurantAtom);
+  const currentStoreBrand = useAtomValue(currentStoreBrandAtom);
 
   const [showGemini, setShowGemini] = useState(false);
   const [showOpenai, setShowOpenai] = useState(false);
@@ -41,14 +41,14 @@ export function Settings() {
   const [bodyFont, setBodyFont] = useState('Inter');
   const [isSavingBrand, setIsSavingBrand] = useState(false);
 
-  // Load brand settings from restaurant
+  // Load brand settings from storeBrand
   useEffect(() => {
-    if (currentRestaurant?.settings) {
-      setThemeDescription(currentRestaurant.settings.themeDescription || '');
-      setTitleFont(currentRestaurant.settings.titleFont || 'Inter');
-      setBodyFont(currentRestaurant.settings.bodyFont || 'Inter');
+    if (currentStoreBrand?.settings) {
+      setThemeDescription(currentStoreBrand.settings.themeDescription || '');
+      setTitleFont(currentStoreBrand.settings.titleFont || 'Inter');
+      setBodyFont(currentStoreBrand.settings.bodyFont || 'Inter');
     }
-  }, [currentRestaurant]);
+  }, [currentStoreBrand]);
 
   const envGeminiKey = import.meta.env.VITE_GEMINI_API_KEY;
   const envOpenaiKey = import.meta.env.VITE_OPENAI_API_KEY;
@@ -76,19 +76,19 @@ export function Settings() {
     tempGemini !== geminiKey || tempOpenai !== openaiKey || tempMapbox !== mapboxKey;
 
   const hasBrandChanges =
-    themeDescription !== (currentRestaurant?.settings?.themeDescription || '') ||
-    titleFont !== (currentRestaurant?.settings?.titleFont || 'Inter') ||
-    bodyFont !== (currentRestaurant?.settings?.bodyFont || 'Inter');
+    themeDescription !== (currentStoreBrand?.settings?.themeDescription || '') ||
+    titleFont !== (currentStoreBrand?.settings?.titleFont || 'Inter') ||
+    bodyFont !== (currentStoreBrand?.settings?.bodyFont || 'Inter');
 
   const handleSaveBrandSettings = async () => {
-    if (!currentRestaurant) {
-      toast.error('No restaurant selected');
+    if (!currentStoreBrand) {
+      toast.error('No storeBrand selected');
       return;
     }
 
     setIsSavingBrand(true);
     try {
-      await updateRestaurantSettings(currentRestaurant.id, {
+      await updateStoreBrandSettings(currentStoreBrand.id, {
         themeDescription,
         titleFont,
         bodyFont,
@@ -270,9 +270,9 @@ export function Settings() {
               Configure your brand's visual identity and typography for generated ads
             </p>
 
-            {!currentRestaurant ? (
+            {!currentStoreBrand ? (
               <div className="border border-black/10 rounded-2xl p-6 bg-white/50 text-center">
-                <p className="text-black/60">Please select a restaurant to configure brand settings</p>
+                <p className="text-black/60">Please select a storeBrand to configure brand settings</p>
               </div>
             ) : (
               <div className="space-y-6">

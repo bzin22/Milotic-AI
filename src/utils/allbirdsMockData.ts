@@ -1,7 +1,7 @@
 import rawDataset from '../data/allbirdsSfMockData.json' assert { type: 'json' };
 import type {
   User,
-  Restaurant,
+  StoreBrand,
   Location,
   Device,
   DeviceStats,
@@ -20,7 +20,7 @@ interface ProductImage {
 
 interface Product {
   id: string;
-  restaurantId: string;
+  storeBrandId: string;
   name: string;
   description: string;
   price: number;
@@ -33,7 +33,7 @@ interface Product {
 
 interface AdVariant {
   id: string;
-  restaurantId: string;
+  storeBrandId: string;
   headline: string;
   bodyText: string;
   cta: string;
@@ -97,7 +97,7 @@ interface NearbyEvent {
 
 interface MockDataSet {
   user: User;
-  restaurant: Restaurant;
+  storeBrand: StoreBrand;
   locations: Location[];
   nearbyEvents: NearbyEvent[];
   products: Product[];
@@ -133,7 +133,7 @@ type EventTypeKeyword = {
   eventType: EventType;
 };
 
-const RESTAURANT_ID = 'restaurant-allbirds-sf';
+const RESTAURANT_ID = 'storeBrand-allbirds-sf';
 const OWNER_ID = 'user-owner-allbirds-sf';
 const RAW_DATA = rawDataset as RawAllbirdsData;
 const BASE_DATE = new Date(RAW_DATA.retrievedAt ?? '2025-11-10T17:05:00Z');
@@ -151,12 +151,12 @@ const defaultUser: User = {
   id: OWNER_ID,
   email: 'sf-store-ops@allbirds.com',
   name: 'Allbirds Store Ops',
-  role: 'restaurant-admin',
-  restaurantId: RESTAURANT_ID,
+  role: 'store-brand-admin',
+  storeBrandId: RESTAURANT_ID,
   createdAt: BASE_DATE,
 };
 
-const defaultRestaurant: Restaurant = {
+const defaultStoreBrand: StoreBrand = {
   id: RESTAURANT_ID,
   name: 'Allbirds SF Collective',
   brandName: RAW_DATA.brand?.name ?? 'Allbirds',
@@ -173,7 +173,7 @@ const defaultRestaurant: Restaurant = {
 
 const mockLocations: Location[] = (RAW_DATA.locations ?? []).map((location: RawLocation, index) => ({
   id: location.id,
-  restaurantId: RESTAURANT_ID,
+  storeBrandId: RESTAURANT_ID,
   name: location.name,
   address: `${location.address.street}, ${location.address.city}, ${location.address.state} ${location.address.postalCode}`,
   coordinates: location.coordinates,
@@ -211,7 +211,7 @@ const nearbyEvents: NearbyEvent[] = mockLocations.map((location, index) => {
 
 const products: Product[] = (RAW_DATA.products ?? []).map((product: RawProduct, index) => ({
   id: product.id,
-  restaurantId: RESTAURANT_ID,
+  storeBrandId: RESTAURANT_ID,
   name: product.name,
   description: product.description,
   price: product.priceUSD,
@@ -344,7 +344,7 @@ const adVariants: AdVariant[] = variantBlueprints.map((variant, index) => {
   const product = findProduct(variant.productId);
   return {
     id: variant.id,
-    restaurantId: RESTAURANT_ID,
+    storeBrandId: RESTAURANT_ID,
     headline: variant.headline,
     bodyText: variant.bodyText,
     cta: variant.cta,
@@ -376,7 +376,7 @@ const devices: Device[] = mockLocations.map((location, index) => ({
   leaderSideName: 'Street-facing',
   followerSideName: 'Window-facing',
   locationId: location.id,
-  restaurantId: RESTAURANT_ID,
+  storeBrandId: RESTAURANT_ID,
   isActive: true,
   lastHeartbeat: new Date(BASE_DATE.getTime() - index * 600000),
   config: {
@@ -432,7 +432,7 @@ const deviceAds: DeviceAdAssignment[] = devices.map((device, index) => ({
 
 const dataset: MockDataSet = {
   user: defaultUser,
-  restaurant: defaultRestaurant,
+  storeBrand: defaultStoreBrand,
   locations: mockLocations,
   nearbyEvents,
   products,

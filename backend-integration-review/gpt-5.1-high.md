@@ -16,7 +16,7 @@
 **Data loading into the dashboard**
 - `useSupabaseData` (`src/hooks/useSupabaseData.ts`) is the main initializer:
   - Loads all active restaurants (`restaurantService`).
-  - Selects a target restaurant (either passed `restaurantId` or the first active restaurant).
+  - Selects a target restaurant (either passed `storeBrandId` or the first active restaurant).
   - Loads:
     - Locations via `locationService.fetchLocationsByRestaurant`.
     - Products (+ assets) via `productService.fetchProductsByRestaurant`.
@@ -257,7 +257,7 @@ Given the decisions (no in-app mock mode, devices must be Supabase-backed), the 
 
 **New backend service modules**
 - Add `src/services/supabase/deviceService.ts`:
-  - `fetchDevices(restaurantId?: string)`.
+  - `fetchDevices(storeBrandId?: string)`.
   - `fetchDevicesByLocation(locationId: string)`.
   - `createDevice(device: Partial<Device>)`.
   - `updateDevice(id: string, updates: Partial<Device>)`.
@@ -273,7 +273,7 @@ Given the decisions (no in-app mock mode, devices must be Supabase-backed), the 
   - `fetchRecentEvents(deviceId: string, limit: number)`.
   - Optional: helper to append events (if the Pi ever writes through this client).
 - Add `src/services/supabase/deviceStatsService.ts` (optional thin wrapper):
-  - `fetchDeviceStats(restaurantId?: string)`, mapping `device_stats` view rows to `DeviceStats`.
+  - `fetchDeviceStats(storeBrandId?: string)`, mapping `device_stats` view rows to `DeviceStats`.
 
 **Refactor `useDevices` to Supabase-only**
 - In `src/hooks/useDevices.ts`:

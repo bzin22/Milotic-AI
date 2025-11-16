@@ -12,7 +12,7 @@ export function downloadFile(content: string, filename: string, mimeType: string
 
 export function generateCSV<T extends Record<string, unknown>>(
   data: T[],
-  headers?: Record<keyof T, string>
+  headers?: Partial<Record<keyof T, string>>
 ): string {
   if (data.length === 0) return '';
 
@@ -48,4 +48,3 @@ export function getTimestamp(): string {
   const now = new Date();
   return now.toISOString().replace(/[:.]/g, '-').slice(0, -5);
 }
-

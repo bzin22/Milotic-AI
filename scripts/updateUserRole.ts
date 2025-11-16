@@ -44,7 +44,7 @@ async function listUsers(): Promise<void> {
 
   const { data: users, error } = await supabase
     .from('users')
-    .select('id, email, name, role, restaurant_id')
+    .select('id, email, name, role, store_brand_id')
     .order('created_at', { ascending: false });
 
   if (error) {
@@ -66,8 +66,8 @@ async function listUsers(): Promise<void> {
     const email = user.email.padEnd(35);
     const name = (user.name || '').substring(0, 24).padEnd(24);
     const role = user.role.padEnd(19);
-    const restaurantId = (user.restaurant_id || 'N/A').substring(0, 16).padEnd(16);
-    console.log(`│ ${email} │ ${name} │ ${role} │ ${restaurantId} │`);
+    const storeBrandId = (user.store_brand_id || 'N/A').substring(0, 16).padEnd(16);
+    console.log(`│ ${email} │ ${name} │ ${role} │ ${storeBrandId} │`);
   }
   
   console.log('└─────────────────────────────────────┴──────────────────────────┴─────────────────────┴──────────────────┘');
@@ -79,7 +79,7 @@ async function updateUserRole(email: string, newRole: UserRole): Promise<void> {
   // First, fetch the user
   const { data: user, error: fetchError } = await supabase
     .from('users')
-    .select('id, email, name, role, restaurant_id')
+    .select('id, email, name, role, store_brand_id')
     .eq('email', email)
     .single();
 
@@ -94,7 +94,7 @@ async function updateUserRole(email: string, newRole: UserRole): Promise<void> {
   console.log(`   Email: ${user.email}`);
   console.log(`   Name: ${user.name}`);
   console.log(`   Current Role: ${user.role}`);
-  console.log(`   Restaurant ID: ${user.restaurant_id || 'None'}\n`);
+  console.log(`   Restaurant ID: ${user.store_brand_id || 'None'}\n`);
 
   if (user.role === newRole) {
     console.log(`✅ User already has role: ${newRole}`);
@@ -180,4 +180,7 @@ async function main() {
 }
 
 main();
+
+
+
 

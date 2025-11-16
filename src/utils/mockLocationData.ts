@@ -11,7 +11,7 @@ import type {
   TimeOfDay,
   User,
   WeatherCondition,
-  Restaurant,
+  StoreBrand,
   AdVariant,
 } from '../types/dashboard';
 
@@ -34,7 +34,7 @@ interface DeviceAdAssignment {
 
 interface MockDataSet {
   user: User;
-  restaurant: Restaurant;
+  storeBrand: StoreBrand;
   locations: Location[];
   nearbyEvents: NearbyEvent[];
   products: Product[];
@@ -92,7 +92,7 @@ interface DoorDashMenu {
 const rawMenu = blueBottleMenu as DoorDashMenu;
 
 const BASE_DATE = new Date('2025-11-10T09:00:00Z');
-const RESTAURANT_ID = 'restaurant-bluebottle-1';
+const RESTAURANT_ID = 'storeBrand-bluebottle-1';
 const OWNER_ID = 'user-owner-bluebottle-1';
 const DEFAULT_IMAGE =
   'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80';
@@ -141,7 +141,7 @@ const menuItems = Array.from(seenItems.values());
 
 const products: Product[] = menuItems.map((item, index) => ({
   id: item.id,
-  restaurantId: RESTAURANT_ID,
+  storeBrandId: RESTAURANT_ID,
   name: item.name,
   description: item.description ?? `${item.categoryName} favorite.`,
   price: item.price,
@@ -152,6 +152,7 @@ const products: Product[] = menuItems.map((item, index) => ({
       isPrimary: true,
     },
   ] as ProductImage[],
+  assets: [],
   inStock: true,
   createdAt: new Date(BASE_DATE.getTime() - index * 60 * 60 * 1000),
   category: item.categoryName,
@@ -159,7 +160,7 @@ const products: Product[] = menuItems.map((item, index) => ({
 }));
 
 const productImageMap: Record<string, string[]> = Object.fromEntries(
-  products.map((product) => [product.id, product.images.map((image) => image.url)]),
+  products.map((product) => [product.id, (product.images ?? []).map((image) => image.url)]),
 );
 
 const normalizeName = (value: string) => normalizeText(value);
@@ -180,12 +181,12 @@ export const mockUser: User = {
   id: OWNER_ID,
   email: 'sf-ops@bluebottlecoffee.com',
   name: 'Blue Bottle SF Ops',
-  role: 'restaurant-admin',
-  restaurantId: RESTAURANT_ID,
+  role: 'store-brand-admin',
+  storeBrandId: RESTAURANT_ID,
   createdAt: BASE_DATE,
 };
 
-export const mockRestaurant: Restaurant = {
+export const mockStoreBrand: StoreBrand = {
   id: RESTAURANT_ID,
   name: rawMenu.store?.name ?? 'Blue Bottle Coffee',
   brandName: 'Blue Bottle Coffee',
@@ -226,7 +227,7 @@ const locationDefinitions = [
 
 export const mockLocations: Location[] = locationDefinitions.map((location, index) => ({
   id: location.id,
-  restaurantId: RESTAURANT_ID,
+  storeBrandId: RESTAURANT_ID,
   name: location.name,
   address: location.address,
   coordinates: location.coordinates,
@@ -385,12 +386,12 @@ const adVariants: AdVariant[] = variantBlueprints.map((variant, index) => {
   const product = findProductByName(variant.productName);
   return {
     id: variant.id,
-    restaurantId: RESTAURANT_ID,
+    storeBrandId: RESTAURANT_ID,
     headline: variant.headline,
     bodyText: variant.bodyText,
     cta: variant.cta,
     productId: product.id,
-    imageUrl: productImageMap[product.id]?.[0] ?? product.images[0]?.url ?? DEFAULT_IMAGE,
+    imageUrl: productImageMap[product.id]?.[0] ?? product.images?.[0]?.url ?? DEFAULT_IMAGE,
     imageDescription: variant.imageDescription,
     backgroundColor: variant.backgroundColor,
     fontColor: variant.fontColor,
@@ -424,7 +425,7 @@ export const mockDevices: Device[] = [
     leaderSideName: 'Street-facing',
     followerSideName: 'Bar-facing',
     locationId: 'location-bluebottle-fillmore',
-    restaurantId: RESTAURANT_ID,
+    storeBrandId: RESTAURANT_ID,
     isActive: true,
     lastHeartbeat: new Date(BASE_DATE.getTime() - 2 * 60 * 1000),
     config: { cameraIndex: 0, targetFps: 5, inputSize: 416 },
@@ -439,7 +440,7 @@ export const mockDevices: Device[] = [
     leaderSideName: 'Plaza-facing',
     followerSideName: 'Cafe-facing',
     locationId: 'location-bluebottle-ferry',
-    restaurantId: RESTAURANT_ID,
+    storeBrandId: RESTAURANT_ID,
     isActive: true,
     lastHeartbeat: new Date(BASE_DATE.getTime() - 4 * 60 * 1000),
     config: { cameraIndex: 0, targetFps: 5, inputSize: 416 },
@@ -454,7 +455,7 @@ export const mockDevices: Device[] = [
     leaderSideName: 'Lobby',
     followerSideName: 'Barista line',
     locationId: 'location-bluebottle-jackson',
-    restaurantId: RESTAURANT_ID,
+    storeBrandId: RESTAURANT_ID,
     isActive: true,
     lastHeartbeat: new Date(BASE_DATE.getTime() - 5 * 60 * 1000),
     config: { cameraIndex: 0, targetFps: 5, inputSize: 416 },
@@ -517,7 +518,7 @@ export const mockLocationDeployments: LocationDeployment[] = [
     deviceIds: ['device-bluebottle-fillmore-window'],
     isActive: true,
     deployedAt: new Date(BASE_DATE.getTime() - 6 * 60 * 60 * 1000),
-    performanceMetrics: {
+    performance: {
       views: 1820,
       scans: 355,
       conversions: 248,
@@ -532,7 +533,7 @@ export const mockLocationDeployments: LocationDeployment[] = [
     deviceIds: ['device-bluebottle-ferry-plaza'],
     isActive: true,
     deployedAt: new Date(BASE_DATE.getTime() - 5 * 60 * 60 * 1000),
-    performanceMetrics: {
+    performance: {
       views: 1640,
       scans: 298,
       conversions: 210,
@@ -547,7 +548,7 @@ export const mockLocationDeployments: LocationDeployment[] = [
     deviceIds: ['device-bluebottle-jackson-lobby'],
     isActive: true,
     deployedAt: new Date(BASE_DATE.getTime() - 4 * 60 * 60 * 1000),
-    performanceMetrics: {
+    performance: {
       views: 1425,
       scans: 265,
       conversions: 185,
@@ -592,7 +593,7 @@ export const mockEngagementEvents: EngagementEvent[] = [
 
 const dataset: MockDataSet = {
   user: mockUser,
-  restaurant: mockRestaurant,
+  storeBrand: mockStoreBrand,
   locations: mockLocations,
   nearbyEvents: mockNearbyEvents,
   products,

@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
-import type { Restaurant } from '../types/dashboard';
+import type { StoreBrand } from '../types/dashboard';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
 import { ColorPicker } from './ColorPicker';
 
-interface RestaurantEditModalProps {
-  restaurant: Restaurant | null;
-  onSave: (data: Partial<Restaurant>) => Promise<void>;
+interface StoreBrandEditModalProps {
+  storeBrand: StoreBrand | null;
+  onSave: (data: Partial<StoreBrand>) => Promise<void>;
   onClose: () => void;
   isNew?: boolean;
 }
@@ -25,20 +25,20 @@ const TIMEZONES = [
 
 const CURRENCIES = ['USD', 'CAD', 'EUR', 'GBP'];
 
-export function RestaurantEditModal({
-  restaurant,
+export function StoreBrandEditModal({
+  storeBrand,
   onSave,
   onClose,
   isNew = false,
-}: RestaurantEditModalProps) {
+}: StoreBrandEditModalProps) {
   const [isSaving, setIsSaving] = useState(false);
   const [formData, setFormData] = useState({
-    name: restaurant?.name || '',
-    brandName: restaurant?.brandName || '',
-    logoUrl: restaurant?.logoUrl || '',
-    ownerId: restaurant?.ownerId || '',
-    isActive: restaurant?.isActive ?? true,
-    settings: restaurant?.settings || {
+    name: storeBrand?.name || '',
+    brandName: storeBrand?.brandName || '',
+    logoUrl: storeBrand?.logoUrl || '',
+    ownerId: storeBrand?.ownerId || '',
+    isActive: storeBrand?.isActive ?? true,
+    settings: storeBrand?.settings || {
       primaryColor: '#0066cc',
       timezone: 'America/New_York',
       currency: 'USD',
@@ -57,7 +57,7 @@ export function RestaurantEditModal({
       await onSave(formData);
       onClose();
     } catch (error) {
-      console.error('Error saving restaurant:', error);
+      console.error('Error saving storeBrand:', error);
     } finally {
       setIsSaving(false);
     }
@@ -68,7 +68,7 @@ export function RestaurantEditModal({
       <div className="relative w-full max-w-2xl rounded-2xl bg-white p-6 shadow-2xl">
         <div className="mb-6 flex items-center justify-between">
           <h2 className="font-display text-2xl font-semibold text-charcoal">
-            {isNew ? 'Add Restaurant' : 'Edit Restaurant'}
+            {isNew ? 'Add StoreBrand' : 'Edit StoreBrand'}
           </h2>
           <button
             onClick={onClose}
@@ -214,7 +214,7 @@ export function RestaurantEditModal({
               disabled={isSaving || !formData.name.trim() || !formData.brandName.trim()}
               className="bg-amber hover:bg-amber/90"
             >
-              {isSaving ? 'Saving...' : isNew ? 'Add Restaurant' : 'Save Changes'}
+              {isSaving ? 'Saving...' : isNew ? 'Add StoreBrand' : 'Save Changes'}
             </Button>
           </div>
         </form>

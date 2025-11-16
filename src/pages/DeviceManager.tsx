@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { useAtomValue } from 'jotai';
-import { Monitor, Wifi, WifiOff, MapPin, Trash2, Play, StopCircle, Search } from 'lucide-react';
+import { Monitor, Wifi, WifiOff, MapPin, Play, StopCircle, Search } from 'lucide-react';
 import { DashboardLayout } from '../components/DashboardLayout';
 import { DeploymentModal } from '../components/DeploymentModal';
 import { useInitializeLocationData } from '../hooks/useInitializeLocationData';
 import { useSupabaseDeployments } from '../hooks/useSupabaseDeployments';
 import { devicesAtom, allLocationsAtom } from '../store/atoms';
 import type { Device } from '../types/dashboard';
-import { toast } from 'sonner';
 
 export default function DeviceManager() {
   useInitializeLocationData();
@@ -212,7 +211,7 @@ export default function DeviceManager() {
                                   Ad Variant
                                 </p>
                                 <p className="text-xs text-black/60">
-                                  {deployment.performance?.impressions || 0} impressions
+                                  {deployment.performance?.views || 0} impressions
                                 </p>
                               </div>
                               <button

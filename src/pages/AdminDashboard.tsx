@@ -1,16 +1,16 @@
 import { useState, useEffect } from 'react';
-import { BarChart3, TrendingUp, Users, Package, Sparkles, Building2 } from 'lucide-react';
+import { TrendingUp, Package, Sparkles, Building2 } from 'lucide-react';
 import { DashboardLayout } from '../components/DashboardLayout';
 import { ExportButton } from '../components/ExportButton';
 import { useExport } from '../hooks/useExport';
 import { fetchProducts } from '../services/supabase/productService';
 import { fetchAdVariants } from '../services/supabase/adVariantService';
-import { fetchRestaurants } from '../services/supabase/restaurantService';
-import type { Product, AdVariant, Restaurant } from '../types/dashboard';
+import { fetchStoreBrands } from '../services/supabase/storeBrandService';
+import type { Product, AdVariant, StoreBrand } from '../types/dashboard';
 
 export function AdminDashboard() {
   const [loading, setLoading] = useState(true);
-  const [restaurants, setRestaurants] = useState<Restaurant[]>([]);
+  const [storeBrands, setStoreBrands] = useState<StoreBrand[]>([]);
   const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [allVariants, setAllVariants] = useState<AdVariant[]>([]);
 
@@ -21,12 +21,12 @@ export function AdminDashboard() {
     async function loadData() {
       try {
         setLoading(true);
-        const [restaurantsData, productsData, variantsData] = await Promise.all([
-          fetchRestaurants(),
+        const [storeBrandsData, productsData, variantsData] = await Promise.all([
+          fetchStoreBrands(),
           fetchProducts(),
           fetchAdVariants(),
         ]);
-        setRestaurants(restaurantsData);
+        setStoreBrands(storeBrandsData);
         setAllProducts(productsData);
         setAllVariants(variantsData);
       } catch (error) {
@@ -38,11 +38,11 @@ export function AdminDashboard() {
     loadData();
   }, []);
 
-  const getRestaurantStats = (restaurantId: string) => {
-    const products = allProducts.filter((p) => p.restaurantId === restaurantId);
-    const variants = allVariants.filter((v) => v.restaurantId === restaurantId);
-    const totalImpressions = variants.reduce((sum, v) => sum + (v.performance?.totalImpressions || 0), 0);
-    const totalEngagements = variants.reduce((sum, v) => sum + (v.performance?.totalEngagements || 0), 0);
+  const getStoreBrandStats = (storeBrandId: string) => {
+    const products = allProducts.filter((p) => p.storeBrandId === storeBrandId);
+    const variants = allVariants.filter((v) => v.storeBrandId === storeBrandId);
+    const totalImpressions = variants.reduce((sum, v) => sum + (v.performance?.views || 0), 0);
+    const totalEngagements = variants.reduce((sum, v) => sum + (v.performance?.scans || 0), 0);
     const avgEngagement = totalImpressions > 0 ? (totalEngagements / totalImpressions) * 100 : 0;
 
     return {
@@ -54,19 +54,19 @@ export function AdminDashboard() {
     };
   };
 
-  const totalImpressions = allVariants.reduce((sum, v) => sum + (v.performance?.totalImpressions || 0), 0);
-  const totalEngagements = allVariants.reduce((sum, v) => sum + (v.performance?.totalEngagements || 0), 0);
+  const totalImpressions = allVariants.reduce((sum, v) => sum + (v.performance?.views || 0), 0);
+  const totalEngagements = allVariants.reduce((sum, v) => sum + (v.performance?.scans || 0), 0);
   const avgEngagementRate = totalImpressions > 0 ? (totalEngagements / totalImpressions) * 100 : 0;
 
   const topVariants = [...allVariants]
-    .sort((a, b) => (b.performance?.totalImpressions || 0) - (a.performance?.totalImpressions || 0))
+    .sort((a, b) => (b.performance?.views || 0) - (a.performance?.views || 0))
     .slice(0, 5);
 
   if (loading) {
     return (
       <DashboardLayout
         title="Admin Dashboard"
-        subtitle="Cross-restaurant analytics and insights"
+        subtitle="Cross-storeBrand analytics and insights"
         showAutoMode={false}
       >
         <div className="flex items-center justify-center h-96">
@@ -82,7 +82,7 @@ export function AdminDashboard() {
   return (
     <DashboardLayout
       title="Admin Dashboard"
-      subtitle="Cross-restaurant analytics and insights"
+      subtitle="Cross-storeBrand analytics and insights"
       showAutoMode={false}
     >
       <div className="p-8 space-y-8">
@@ -94,8 +94,8 @@ export function AdminDashboard() {
                 <Building2 className="h-6 w-6 text-blue-600" />
               </div>
               <div>
-                <p className="text-sm text-black/60">Total Restaurants</p>
-                <p className="text-2xl font-bold text-charcoal">{restaurants.length}</p>
+                <p className="text-sm text-black/60">Total StoreBrands</p>
+                <p className="text-2xl font-bold text-charcoal">{storeBrands.length}</p>
               </div>
             </div>
           </div>
@@ -154,9 +154,9 @@ export function AdminDashboard() {
               <p className="text-3xl font-bold text-charcoal">{totalEngagements.toLocaleString()}</p>
             </div>
             <div>
-              <p className="text-sm text-black/60 mb-1">Active Restaurants</p>
+              <p className="text-sm text-black/60 mb-1">Active StoreBrands</p>
               <p className="text-3xl font-bold text-charcoal">
-                {restaurants.filter((r) => r.isActive).length}
+                {storeBrands.filter((r) => r.isActive).length}
               </p>
             </div>
           </div>
@@ -185,15 +185,15 @@ export function AdminDashboard() {
                   #{index + 1}
                 </div>
                 <div className="flex-1">
-                  <p className="font-medium text-charcoal">{variant.name}</p>
-                  <p className="text-sm text-black/60">{variant.headline}</p>
+                  <p className="font-medium text-charcoal">{variant.headline}</p>
+                  <p className="text-sm text-black/60">{variant.rationale}</p>
                 </div>
                 <div className="text-right">
                   <p className="text-sm font-medium text-charcoal">
-                    {variant.performance?.totalImpressions?.toLocaleString() || 0} impressions
+                    {variant.performance?.views?.toLocaleString() || 0} impressions
                   </p>
                   <p className="text-xs text-black/60">
-                    {variant.performance?.totalEngagements || 0} engagements
+                    {variant.performance?.scans || 0} engagements
                   </p>
                 </div>
               </div>
@@ -201,11 +201,11 @@ export function AdminDashboard() {
           </div>
         </div>
 
-        {/* Restaurant Comparison */}
+        {/* StoreBrand Comparison */}
         <div className="rounded-2xl border border-black/10 bg-white p-6">
           <div className="flex items-center justify-between mb-6">
             <h3 className="font-display text-xl font-semibold text-charcoal">
-              Restaurant Comparison
+              StoreBrand Comparison
             </h3>
             <div className="flex gap-2">
               <ExportButton
@@ -218,7 +218,7 @@ export function AdminDashboard() {
             <table className="w-full">
               <thead>
                 <tr className="border-b border-black/10">
-                  <th className="text-left py-3 px-4 text-sm font-medium text-black/60">Restaurant</th>
+                  <th className="text-left py-3 px-4 text-sm font-medium text-black/60">StoreBrand</th>
                   <th className="text-right py-3 px-4 text-sm font-medium text-black/60">Products</th>
                   <th className="text-right py-3 px-4 text-sm font-medium text-black/60">Ad Variants</th>
                   <th className="text-right py-3 px-4 text-sm font-medium text-black/60">Impressions</th>
@@ -227,13 +227,13 @@ export function AdminDashboard() {
                 </tr>
               </thead>
               <tbody>
-                {restaurants.map((restaurant) => {
-                  const stats = getRestaurantStats(restaurant.id);
+                {storeBrands.map((storeBrand) => {
+                  const stats = getStoreBrandStats(storeBrand.id);
                   return (
-                    <tr key={restaurant.id} className="border-b border-black/10 last:border-0">
+                    <tr key={storeBrand.id} className="border-b border-black/10 last:border-0">
                       <td className="py-3 px-4">
-                        <p className="font-medium text-charcoal">{restaurant.brandName}</p>
-                        <p className="text-xs text-black/60">{restaurant.name}</p>
+                        <p className="font-medium text-charcoal">{storeBrand.brandName}</p>
+                        <p className="text-xs text-black/60">{storeBrand.name}</p>
                       </td>
                       <td className="text-right py-3 px-4 text-sm text-charcoal">{stats.products}</td>
                       <td className="text-right py-3 px-4 text-sm text-charcoal">{stats.variants}</td>
@@ -246,12 +246,12 @@ export function AdminDashboard() {
                       <td className="text-center py-3 px-4">
                         <span
                           className={`inline-flex items-center rounded-full px-2 py-1 text-xs font-medium ${
-                            restaurant.isActive
+                            storeBrand.isActive
                               ? 'bg-green-100 text-green-700'
                               : 'bg-gray-100 text-gray-700'
                           }`}
                         >
-                          {restaurant.isActive ? 'Active' : 'Inactive'}
+                          {storeBrand.isActive ? 'Active' : 'Inactive'}
                         </span>
                       </td>
                     </tr>

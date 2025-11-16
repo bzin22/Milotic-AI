@@ -3,12 +3,12 @@
     "id": "user-owner-peets-1",
     "email": "maya.chen@peets.com",
     "name": "Maya Chen",
-    "role": "restaurant-admin",
-    "restaurantId": "restaurant-peets-1",
+    "role": "store-brand-admin",
+    "storeBrandId": "storeBrand-peets-1",
     "createdAt": "2024-12-01T09:00:00.000Z"
   },
-  "restaurant": {
-    "id": "restaurant-peets-1",
+  "storeBrand": {
+    "id": "storeBrand-peets-1",
     "name": "Peet's Coffee Polk & Pacific",
     "brandName": "Peet's Coffee",
     "logoUrl": "/assets/peets/logo-9a114d34.webp",
@@ -24,7 +24,7 @@
   "locations": [
     {
       "id": "location-peets-polk",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "name": "Peet's Coffee Polk Street",
       "address": "2139 Polk St, San Francisco, CA 94109",
       "coordinates": {
@@ -37,7 +37,7 @@
     },
     {
       "id": "location-peets-embarcadero",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "name": "Peet's Coffee Embarcadero Center",
       "address": "2 Embarcadero Center, San Francisco, CA 94111",
       "coordinates": {
@@ -50,7 +50,7 @@
     },
     {
       "id": "location-peets-mission-bay",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "name": "Peet's Coffee Mission Bay",
       "address": "727 Nelson Rising Ln, San Francisco, CA 94158",
       "coordinates": {
@@ -106,7 +106,7 @@
   "products": [
     {
       "id": "prod-peets-149654993",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "name": "Caffe Latte",
       "description": "Silky steamed milk poured over hand-pulled espresso, finished with micro-foam art.",
       "price": 6.1,
@@ -123,7 +123,7 @@
     },
     {
       "id": "prod-peets-149655004",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "name": "Iced Caffe Latte",
       "description": "Cold milk, rich espresso, and fresh foam over ice for an afternoon cooldown.",
       "price": 6.1,
@@ -140,7 +140,7 @@
     },
     {
       "id": "prod-peets-140540859",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "name": "Bacon Cheddar Brioche",
       "description": "Buttery brioche with soft egg, double-smoked bacon, and melted cheddar.",
       "price": 6.85,
@@ -157,7 +157,7 @@
     },
     {
       "id": "prod-peets-149654962",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "name": "Baridi Cold Brew",
       "description": "12-hour steeped Baridi Blend for smooth, low-acid cold brew on tap.",
       "price": 5.7,
@@ -174,7 +174,7 @@
     },
     {
       "id": "prod-peets-149654983",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "name": "Vanilla Latte",
       "description": "Espresso with Madagascar vanilla syrup, steamed milk, and soft foam.",
       "price": 6.8,
@@ -191,7 +191,7 @@
     },
     {
       "id": "prod-peets-149658818",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "name": "Matcha Latte",
       "description": "Authentic Japanese matcha whisked with milk for a naturally sweet finish.",
       "price": 6.5,
@@ -208,7 +208,7 @@
     },
     {
       "id": "prod-peets-149654990",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "name": "Featured Dark Roast",
       "description": "Rotating dark roast brewed fresh every thirty minutes for the fullest flavor.",
       "price": 4.3,
@@ -225,7 +225,7 @@
     },
     {
       "id": "prod-peets-149654976",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "name": "Cappuccino",
       "description": "Classic cappuccino with velvety micro-foam and a dusting of cocoa.",
       "price": 6.2,
@@ -242,7 +242,7 @@
     },
     {
       "id": "prod-peets-412754838",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "name": "Single Origin Chocolate Croissant",
       "description": "Flaky pastry layered with single-origin chocolate in the classic pain au chocolat style.",
       "price": 4.8,
@@ -259,7 +259,7 @@
     },
     {
       "id": "prod-peets-142217561",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "name": "Banana Nut Bread",
       "description": "Spruce Confections loaf with toasted walnuts and ripe banana sweetness.",
       "price": 4.8,
@@ -276,7 +276,7 @@
     },
     {
       "id": "prod-peets-34782126753",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "name": "Ginger Spritz",
       "description": "Ginger beer, turmeric-ginger syrup, and chai over ice for a sparkling pick-me-up.",
       "price": 7.1,
@@ -293,7 +293,7 @@
     },
     {
       "id": "prod-peets-34782561381",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "name": "Pistachio Cold Brew Oat Latte",
       "description": "Earthy pistachio syrup blended with cold oat milk and topped with double-strength cold brew.",
       "price": 7.25,
@@ -312,7 +312,7 @@
   "adVariants": [
     {
       "id": "ad-peets-morning-latte",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "headline": "Latte Art for the Commute",
       "bodyText": "Steamed-to-order latt\u00e9s ready when Polk Street commuters hit the corner.",
       "cta": "Order ahead",
@@ -352,7 +352,7 @@
     },
     {
       "id": "ad-peets-baridi-refresh",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "headline": "Baridi Cold Brew on Tap",
       "bodyText": "Slow-steeped Baridi Blend served over pebble ice for waterfront walkers.",
       "cta": "Sip something cold",
@@ -391,7 +391,7 @@
     },
     {
       "id": "ad-peets-brioche-boost",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "headline": "Breakfast Brioche Drop",
       "bodyText": "Buttery croissant bun plus crispy bacon keeps regulars fueled until lunch.",
       "cta": "Grab & go",
@@ -427,7 +427,7 @@
     },
     {
       "id": "ad-peets-seasonal-sparkle",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "headline": "Ginger Spritz is Back",
       "bodyText": "Juicy ginger beer, chai, and turmeric fizz built for holiday strolls.",
       "cta": "Taste the sparkle",
@@ -468,7 +468,7 @@
     },
     {
       "id": "ad-peets-pistachio-oat",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "headline": "Pistachio Cold Brew Oat Latte",
       "bodyText": "Earthy pistachio syrup plus cold brew and oat milk for an indulgent dairy-free sip.",
       "cta": "Try the seasonal",
@@ -604,7 +604,7 @@
       "leaderSideName": "Street",
       "followerSideName": "Bar",
       "locationId": "location-peets-polk",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "isActive": true,
       "lastHeartbeat": "2025-11-10T14:55:00.000Z",
       "config": {
@@ -622,7 +622,7 @@
       "leaderSideName": "Counter",
       "followerSideName": "Queue",
       "locationId": "location-peets-polk",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "isActive": true,
       "lastHeartbeat": "2025-11-10T14:50:00.000Z",
       "config": {
@@ -640,7 +640,7 @@
       "leaderSideName": "Transit",
       "followerSideName": "Interior",
       "locationId": "location-peets-embarcadero",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "isActive": true,
       "lastHeartbeat": "2025-11-10T14:40:00.000Z",
       "config": {
@@ -658,7 +658,7 @@
       "leaderSideName": "Plaza",
       "followerSideName": "Cafe",
       "locationId": "location-peets-embarcadero",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "isActive": true,
       "lastHeartbeat": "2025-11-08T19:10:00.000Z",
       "config": {
@@ -676,7 +676,7 @@
       "leaderSideName": "Quad",
       "followerSideName": "Cafe",
       "locationId": "location-peets-mission-bay",
-      "restaurantId": "restaurant-peets-1",
+      "storeBrandId": "storeBrand-peets-1",
       "isActive": true,
       "lastHeartbeat": "2025-11-10T14:45:00.000Z",
       "config": {

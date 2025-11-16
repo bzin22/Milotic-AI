@@ -1,11 +1,11 @@
 import { useAtomValue } from 'jotai'
 import { TrendingUp, Eye, Scan, MapPin } from 'lucide-react'
 import { locationDeploymentsAtom } from '../store/atoms'
-import { currentRestaurantLocationsAtom } from '../store/selectors'
+import { currentStoreBrandLocationsAtom } from '../store/selectors'
 
 export function QuickStats() {
   const deployments = useAtomValue(locationDeploymentsAtom)
-  const locations = useAtomValue(currentRestaurantLocationsAtom)
+  const locations = useAtomValue(currentStoreBrandLocationsAtom)
   
   // Aggregate stats across all locations
   const activeDeployments = deployments.filter(d => d.isActive)

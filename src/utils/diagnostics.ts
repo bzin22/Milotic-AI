@@ -3,14 +3,15 @@
  * 
  * Usage in browser console:
  * ```
- * import { diagnoseRestaurantCreation } from './src/utils/diagnostics'
- * await diagnoseRestaurantCreation()
+ * import { diagnoseStoreBrandCreation } from './src/utils/diagnostics'
+ * await diagnoseStoreBrandCreation()
  * ```
  */
 
 import { supabase } from '../integrations/supabase/client';
+import type { UserRole } from '../types/dashboard';
 
-export async function diagnoseRestaurantCreation() {
+export async function diagnoseStoreBrandCreation() {
   console.log('🔍 ========================================');
   console.log('🔍 RESTAURANT CREATION DIAGNOSTICS');
   console.log('🔍 ========================================\n');
@@ -84,12 +85,14 @@ export async function diagnoseRestaurantCreation() {
     console.log('   ID:', userProfile.id);
     console.log('   Email:', userProfile.email);
     console.log('   Role:', userProfile.role);
-    console.log('   Restaurant ID:', userProfile.restaurant_id || '(none)');
+    console.log('   StoreBrand ID:', userProfile.store_brand_id || '(none)');
   }
 
   // 3. Test get_user_role() function
   console.log('\n3️⃣ Testing get_user_role() function...');
-  const { data: roleResult, error: roleError } = await supabase.rpc('get_user_role');
+  const roleResponse = await supabase.rpc('get_user_role' as never);
+  const roleResult = (roleResponse.data ?? null) as UserRole | null;
+  const roleError = roleResponse.error;
   
   results.getUserRole = {
     data: roleResult,
@@ -101,16 +104,16 @@ export async function diagnoseRestaurantCreation() {
   } else {
     console.log('✅ get_user_role() returned:', roleResult);
     
-    if (roleResult === 'restaurant-admin' || roleResult === 'super-admin') {
-      console.log('✅ Role allows restaurant creation');
+    if (roleResult === 'store-brand-admin' || roleResult === 'super-admin') {
+      console.log('✅ Role allows storeBrand creation');
     } else {
-      console.log('❌ Role does NOT allow restaurant creation');
+      console.log('❌ Role does NOT allow storeBrand creation');
     }
   }
 
   // 4. Test is_super_admin() function
   console.log('\n4️⃣ Testing is_super_admin() function...');
-  const { data: isSuperAdmin, error: superAdminError } = await supabase.rpc('is_super_admin');
+  const { data: isSuperAdmin, error: superAdminError } = await supabase.rpc('is_super_admin' as never);
   
   results.isSuperAdmin = {
     data: isSuperAdmin,
@@ -120,17 +123,18 @@ export async function diagnoseRestaurantCreation() {
   if (superAdminError) {
     console.log('❌ Error calling is_super_admin():', superAdminError);
   } else {
-    console.log(isSuperAdmin ? '✅ User IS super-admin' : '📋 User is NOT super-admin (this is OK for restaurant-admin)');
+    console.log(isSuperAdmin ? '✅ User IS super-admin' : '📋 User is NOT super-admin (this is OK for store-brand-admin)');
   }
 
   // 5. Test policy conditions manually
   console.log('\n5️⃣ Evaluating policy conditions...');
   const authOk = !!authUser?.id;
-  const roleOk = roleResult === 'restaurant-admin' || roleResult === 'super-admin';
+  const roleValue: UserRole | null = roleResult ?? null;
+  const roleOk = roleValue === 'store-brand-admin' || roleValue === 'super-admin';
   const policyOk = authOk && roleOk;
   
   console.log('   auth.uid() IS NOT NULL:', authOk ? '✅ PASS' : '❌ FAIL');
-  console.log('   get_user_role() IN (\'restaurant-admin\', \'super-admin\'):', roleOk ? '✅ PASS' : '❌ FAIL');
+  console.log('   get_user_role() IN (\'store-brand-admin\', \'super-admin\'):', roleOk ? '✅ PASS' : '❌ FAIL');
   console.log('   Full policy condition:', policyOk ? '✅ PASS' : '❌ FAIL');
   
   results.policyConditions = {
@@ -141,18 +145,18 @@ export async function diagnoseRestaurantCreation() {
 
   // 6. Test a minimal INSERT (without actually inserting)
   console.log('\n6️⃣ Testing INSERT permission (dry run)...');
-  console.log('   Attempting to insert test restaurant...');
+  console.log('   Attempting to insert test storeBrand...');
   
-  const testRestaurant = {
-    name: '_test_diagnostic_restaurant',
-    brand_name: '_test_diagnostic_restaurant',
+  const testStoreBrand = {
+    name: '_test_diagnostic_storeBrand',
+    brand_name: '_test_diagnostic_storeBrand',
     owner_id: authUser.id,
     settings: { _diagnostic_test: true },
   };
   
   const { data: insertTest, error: insertError } = await supabase
-    .from('restaurants')
-    .insert(testRestaurant)
+    .from('store_brands')
+    .insert(testStoreBrand)
     .select()
     .single();
   
@@ -177,13 +181,13 @@ export async function diagnoseRestaurantCreation() {
     }
   } else {
     console.log('✅ INSERT succeeded!');
-    console.log('   Created test restaurant with ID:', insertTest?.id);
+    console.log('   Created test storeBrand with ID:', insertTest?.id);
     
-    // Clean up the test restaurant
+    // Clean up the test storeBrand
     if (insertTest?.id) {
-      console.log('   Cleaning up test restaurant...');
-      await supabase.from('restaurants').delete().eq('id', insertTest.id);
-      console.log('   ✅ Test restaurant deleted');
+      console.log('   Cleaning up test storeBrand...');
+      await supabase.from('store_brands').delete().eq('id', insertTest.id);
+      console.log('   ✅ Test storeBrand deleted');
     }
   }
 
@@ -211,7 +215,7 @@ export async function diagnoseRestaurantCreation() {
   
   console.log('\n');
   if (allPassed) {
-    console.log('✅ ALL CHECKS PASSED - Restaurant creation should work!');
+    console.log('✅ ALL CHECKS PASSED - StoreBrand creation should work!');
   } else {
     console.log('❌ SOME CHECKS FAILED - See details above');
   }
@@ -261,12 +265,12 @@ export async function quickUserCheck() {
     } else {
       console.log('✅ Profile found:');
       console.log('   Role:', profile?.role);
-      console.log('   Restaurant ID:', profile?.restaurant_id || '(none)');
+      console.log('   StoreBrand ID:', profile?.store_brand_id || '(none)');
     }
     
     // Test get_user_role()
     console.log('\nTesting get_user_role()...');
-    const { data: role, error: roleError } = await supabase.rpc('get_user_role');
+    const { data: role, error: roleError } = await supabase.rpc('get_user_role' as never);
     
     if (roleError) {
       console.error('❌ get_user_role() error:', roleError);
@@ -311,7 +315,7 @@ export async function checkSupabaseConnection() {
       .select('count')
       .limit(1);
     
-    const result = await Promise.race([queryPromise, timeoutPromise]);
+    await Promise.race([queryPromise, timeoutPromise]);
     
     console.log('✅ Database connection OK');
     return true;
@@ -359,7 +363,7 @@ export async function checkUserInDatabase() {
     
     const queryPromise = supabase
       .from('users')
-      .select('id, email, role, restaurant_id, created_at')
+      .select('id, email, role, store_brand_id, created_at')
       .eq('id', user.id)
       .maybeSingle();
     
@@ -402,8 +406,8 @@ export async function checkUserInDatabase() {
     console.log('   ID:', dbUser.id);
     console.log('   Email:', dbUser.email);
     console.log('   Role:', dbUser.role);
-    console.log('   Restaurant ID:', dbUser.restaurant_id || '(none)');
-    console.log('   Created:', new Date(dbUser.created_at).toLocaleString());
+    console.log('   StoreBrand ID:', dbUser.store_brand_id || '(none)');
+    console.log('   Created:', new Date(dbUser.created_at ?? Date.now()).toLocaleString());
     
     console.log('\n✅ ALL CHECKS PASSED - User exists in both auth and database');
     
@@ -574,7 +578,7 @@ export function clearSupabaseAuth() {
 
 // Make functions available on window for easy console access
 if (typeof window !== 'undefined') {
-  (window as any).diagnoseRestaurantCreation = diagnoseRestaurantCreation;
+  (window as any).diagnoseStoreBrandCreation = diagnoseStoreBrandCreation;
   (window as any).quickUserCheck = quickUserCheck;
   (window as any).checkSupabaseConnection = checkSupabaseConnection;
   (window as any).checkUserInDatabase = checkUserInDatabase;
@@ -586,9 +590,8 @@ if (typeof window !== 'undefined') {
   console.log('   - window.checkUserInDatabase() - Check if user exists in DB (USE THIS FIRST!)');
   console.log('   - window.quickUserCheck() - Fast check of current user');
   console.log('   - window.checkSupabaseConnection() - Test connection');
-  console.log('   - window.diagnoseRestaurantCreation() - Full diagnostics');
+  console.log('   - window.diagnoseStoreBrandCreation() - Full diagnostics');
   console.log('   - window.clearSupabaseAuth() - Clear ONLY Supabase auth (recommended fix)');
   console.log('   - window.clearAllData() - Clear all auth/cached data and reload');
   console.log('   - window.emergencyReset() - Nuclear option - clear everything');
 }
-

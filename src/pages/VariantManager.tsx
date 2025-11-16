@@ -7,7 +7,7 @@ import { AdVariantPreviewModal } from '../components/AdVariantPreviewModal'
 import { ProductSelectorModal } from '../components/ProductSelectorModal'
 import { VariantOptionsModal } from '../components/VariantOptionsModal'
 import { useInitializeLocationData } from '../hooks/useInitializeLocationData'
-import { variantFilterAtom, currentRestaurantAtom, styleReferencesAtom } from '../store/atoms'
+import { variantFilterAtom, currentStoreBrandAtom, styleReferencesAtom } from '../store/atoms'
 import { filteredAdVariantsAtom } from '../store/selectors'
 import type { AdVariant, AdVariantStatus, Product, StyleReference } from '../types/dashboard'
 import { toast } from 'sonner'
@@ -20,7 +20,7 @@ export function VariantManager() {
   
   const [filters, setFilters] = useAtom(variantFilterAtom)
   const variants = useAtomValue(filteredAdVariantsAtom)
-  const currentRestaurant = useAtomValue(currentRestaurantAtom)
+  const currentStoreBrand = useAtomValue(currentStoreBrandAtom)
   const styleReferences = useAtomValue(styleReferencesAtom)
   const [search, setSearch] = useState('')
   const { addVariant } = useSupabaseAdVariants()
@@ -76,8 +76,8 @@ export function VariantManager() {
     setSelectedStyleRef(styleReference || null)
 
     try {
-      // Extract theme description from restaurant settings
-      const themeDescription = currentRestaurant?.settings?.themeDescription
+      // Extract theme description from storeBrand settings
+      const themeDescription = currentStoreBrand?.settings?.themeDescription
 
       // Step 1: Generate variant options with OpenAI (with theme description)
       const options = await generateVariantOptions(
@@ -104,9 +104,9 @@ export function VariantManager() {
   }
 
   const handleVariantsCreated = async (variants: Omit<AdVariant, 'id' | 'createdAt'>[]) => {
-    // Add font settings from restaurant to each variant
-    const titleFont = currentRestaurant?.settings?.titleFont
-    const bodyFont = currentRestaurant?.settings?.bodyFont
+    // Add font settings from storeBrand to each variant
+    const titleFont = currentStoreBrand?.settings?.titleFont
+    const bodyFont = currentStoreBrand?.settings?.bodyFont
     
     const variantsWithFonts = variants.map(variant => ({
       ...variant,
@@ -143,11 +143,12 @@ export function VariantManager() {
   }
 
   const filteredVariants = variants.filter((variant) => {
-    return search === '' ||
-      variant.name.toLowerCase().includes(search.toLowerCase()) ||
+    return (
+      search === '' ||
       variant.headline.toLowerCase().includes(search.toLowerCase()) ||
-      variant.bodyText.toLowerCase().includes(search.toLowerCase());
-  });
+      variant.bodyText.toLowerCase().includes(search.toLowerCase())
+    )
+  })
 
   return (
     <DashboardLayout 

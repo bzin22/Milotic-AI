@@ -67,7 +67,7 @@ const productAssetSchema = z.object({
 
 const productSchema = z.object({
   id: z.string(),
-  restaurantId: z.string(),
+  storeBrandId: z.string(),
   name: z.string(),
   description: z.string(),
   price: z.number(),
@@ -110,7 +110,7 @@ const performanceSummarySchema = z.object({
 
 const adVariantSchema = z.object({
   id: z.string(),
-  restaurantId: z.string(),
+  storeBrandId: z.string(),
   headline: z.string(),
   bodyText: z.string(),
   cta: z.string(),
@@ -131,7 +131,7 @@ const adVariantSchema = z.object({
 
 const locationSchema = z.object({
   id: z.string(),
-  restaurantId: z.string(),
+  storeBrandId: z.string(),
   name: z.string(),
   address: z.string(),
   coordinates: geoPointSchema,
@@ -181,7 +181,7 @@ const deviceSchema = z.object({
   leaderSideName: z.string(),
   followerSideName: z.string(),
   locationId: z.string(),
-  restaurantId: z.string(),
+  storeBrandId: z.string(),
   isActive: z.boolean(),
   lastHeartbeat: isoDate.nullable(),
   config: deviceConfigSchema.default({}),
@@ -230,10 +230,10 @@ export const dashboardDatasetSchema = z.object({
     email: z.string(),
     name: z.string(),
     role: z.string(),
-    restaurantId: z.string().optional(),
+    storeBrandId: z.string().optional(),
     createdAt: isoDate,
   }),
-  restaurant: z.object({
+  storeBrand: z.object({
     id: z.string(),
     name: z.string(),
     brandName: z.string(),

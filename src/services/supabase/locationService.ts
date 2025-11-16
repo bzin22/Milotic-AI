@@ -8,16 +8,16 @@ type LocationInsert = Database['public']['Tables']['locations']['Insert'];
 function mapRowToLocation(row: LocationRow): Location {
   return {
     id: row.id,
-    restaurantId: row.restaurant_id,
+    storeBrandId: row.store_brand_id,
     name: row.name,
     address: row.address,
     coordinates: {
-      lat: row.latitude,
-      lng: row.longitude,
+      lat: row.latitude ?? 0,
+      lng: row.longitude ?? 0,
     },
     displayId: row.display_id,
-    isActive: row.is_active,
-    createdAt: new Date(row.created_at),
+    isActive: row.is_active ?? false,
+    createdAt: new Date(row.created_at ?? Date.now()),
   };
 }
 
@@ -36,11 +36,11 @@ export async function fetchLocations(): Promise<Location[]> {
   return data.map(mapRowToLocation);
 }
 
-export async function fetchLocationsByRestaurant(restaurantId: string): Promise<Location[]> {
+export async function fetchLocationsByStoreBrand(storeBrandId: string): Promise<Location[]> {
   const { data, error } = await supabase
     .from('locations')
     .select('*')
-    .eq('restaurant_id', restaurantId)
+    .eq('store_brand_id', storeBrandId)
     .eq('is_active', true)
     .order('name');
 
@@ -74,7 +74,7 @@ export async function createLocation(
   location: Omit<Location, 'id' | 'createdAt'>
 ): Promise<Location> {
   const insert: LocationInsert = {
-    restaurant_id: location.restaurantId,
+    store_brand_id: location.storeBrandId,
     name: location.name,
     address: location.address,
     latitude: location.coordinates.lat,
@@ -132,4 +132,3 @@ export async function deleteLocation(id: string): Promise<void> {
     throw new Error(`Failed to delete location: ${error.message}`);
   }
 }
-

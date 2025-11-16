@@ -7,7 +7,7 @@ import type {
   DashboardView,
   CurrentContext,
   User,
-  Restaurant,
+  StoreBrand,
   Location,
   NearbyEvent,
   LocationDeployment,
@@ -49,9 +49,9 @@ function atomWithStorage<T>(key: string, initialValue: T) {
 // User and authentication
 export const currentUserAtom = atom<User | null>(null);
 
-// Restaurant management
-export const allRestaurantsAtom = atom<Restaurant[]>([]);
-export const currentRestaurantAtom = atom<Restaurant | null>(null);
+// StoreBrand management
+export const allStoreBrandsAtom = atom<StoreBrand[]>([]);
+export const currentStoreBrandAtom = atom<StoreBrand | null>(null);
 
 // Location management
 export const allLocationsAtom = atom<Location[]>([]);

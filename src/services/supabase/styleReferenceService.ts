@@ -6,11 +6,11 @@ import type { StyleReference } from '../../types/dashboard';
  */
 export async function uploadStyleReferenceToStorage(
   file: File,
-  restaurantSlug: string
+  storeBrandSlug: string
 ): Promise<string> {
   const fileExt = file.name.split('.').pop();
   const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
-  const filePath = `${restaurantSlug}/style-references/${fileName}`;
+  const filePath = `${storeBrandSlug}/style-references/${fileName}`;
 
   const { data, error } = await supabase.storage
     .from('product-assets')
@@ -40,7 +40,7 @@ export async function createStyleReference(
   const { data: styleRef, error } = await supabase
     .from('style_references')
     .insert({
-      restaurant_id: data.restaurantId,
+      store_brand_id: data.storeBrandId,
       name: data.name,
       description: data.description,
       image_url: data.imageUrl,
@@ -57,7 +57,7 @@ export async function createStyleReference(
 
   return {
     id: styleRef.id,
-    restaurantId: styleRef.restaurant_id,
+    storeBrandId: styleRef.store_brand_id,
     name: styleRef.name,
     description: styleRef.description || undefined,
     imageUrl: styleRef.image_url,
@@ -68,13 +68,13 @@ export async function createStyleReference(
 }
 
 /**
- * Fetch all style references for a restaurant
+ * Fetch all style references for a storeBrand
  */
-export async function fetchStyleReferences(restaurantId: string): Promise<StyleReference[]> {
+export async function fetchStyleReferences(storeBrandId: string): Promise<StyleReference[]> {
   const { data, error } = await supabase
     .from('style_references')
     .select('*')
-    .eq('restaurant_id', restaurantId)
+    .eq('store_brand_id', storeBrandId)
     .order('created_at', { ascending: false });
 
   if (error) {
@@ -84,7 +84,7 @@ export async function fetchStyleReferences(restaurantId: string): Promise<StyleR
 
   return (data || []).map((ref) => ({
     id: ref.id,
-    restaurantId: ref.restaurant_id,
+    storeBrandId: ref.store_brand_id,
     name: ref.name,
     description: ref.description || undefined,
     imageUrl: ref.image_url,
@@ -99,7 +99,7 @@ export async function fetchStyleReferences(restaurantId: string): Promise<StyleR
  */
 export async function updateStyleReference(
   id: string,
-  updates: Partial<Omit<StyleReference, 'id' | 'createdAt' | 'restaurantId'>>
+  updates: Partial<Omit<StyleReference, 'id' | 'createdAt' | 'storeBrandId'>>
 ): Promise<StyleReference> {
   const updateData: Record<string, unknown> = {};
 
@@ -123,7 +123,7 @@ export async function updateStyleReference(
 
   return {
     id: data.id,
-    restaurantId: data.restaurant_id,
+    storeBrandId: data.store_brand_id,
     name: data.name,
     description: data.description || undefined,
     imageUrl: data.image_url,
@@ -144,4 +144,7 @@ export async function deleteStyleReference(id: string): Promise<void> {
     throw new Error(`Failed to delete style reference: ${error.message}`);
   }
 }
+
+
+
 

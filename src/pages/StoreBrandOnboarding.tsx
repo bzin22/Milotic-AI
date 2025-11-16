@@ -10,8 +10,9 @@ import { useAuth } from '../contexts/AuthContext'
 import { currentUserAtom } from '../store/atoms'
 import { Button } from '../components/ui/button'
 import type { StoreBrand } from '../types/dashboard'
+import type { Database } from '../integrations/supabase/types'
 
-export function RestaurantOnboarding() {
+export function StoreBrandOnboarding() {
   const [name, setName] = useState('')
   const [address, setAddress] = useState('')
   const [phone, setPhone] = useState('')
@@ -44,7 +45,7 @@ export function RestaurantOnboarding() {
       
       // DEBUG: Test get_user_role() function
       const { data: roleTest, error: roleError } = await supabase
-        .rpc('get_user_role')
+        .rpc('get_user_role' as never)
       
       console.log('🔍 get_user_role() result:', roleTest)
       if (roleError) console.error('🔍 get_user_role() error:', roleError)
@@ -66,8 +67,8 @@ export function RestaurantOnboarding() {
       console.log('🔍 Attempting to create store brand via RPC:', storeBrandPayload)
 
       const { data: storeBrand, error: storeBrandError } = await supabase
-        .rpc('create_store_brand_with_owner', storeBrandPayload)
-        .single()
+        .rpc('create_store_brand_with_owner' as never, storeBrandPayload as never)
+        .single<Database['public']['Tables']['store_brands']['Row']>()
 
       console.log('🔍 RPC result:', { data: storeBrand, error: storeBrandError })
 
@@ -91,8 +92,6 @@ export function RestaurantOnboarding() {
             ...prev,
             storeBrandId: normalizedStoreBrand.id,
             storeBrand: normalizedStoreBrand,
-            restaurantId: normalizedStoreBrand.id,
-            restaurant: normalizedStoreBrand,
           }
         }
         return {
@@ -102,8 +101,6 @@ export function RestaurantOnboarding() {
           role: 'store-brand-admin',
           storeBrandId: normalizedStoreBrand.id,
           storeBrand: normalizedStoreBrand,
-          restaurantId: normalizedStoreBrand.id,
-          restaurant: normalizedStoreBrand,
         }
       })
 

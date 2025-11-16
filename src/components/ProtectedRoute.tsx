@@ -6,10 +6,10 @@ import { currentUserAtom } from '../store/atoms'
 
 interface ProtectedRouteProps {
   children: ReactNode
-  requireRestaurant?: boolean
+  requireStoreBrand?: boolean
 }
 
-export function ProtectedRoute({ children, requireRestaurant = true }: ProtectedRouteProps) {
+export function ProtectedRoute({ children, requireStoreBrand = true }: ProtectedRouteProps) {
   const { user, loading } = useAuth()
   const currentUser = useAtomValue(currentUserAtom)
   const location = useLocation()
@@ -29,11 +29,11 @@ export function ProtectedRoute({ children, requireRestaurant = true }: Protected
     return <Navigate to="/login" replace />
   }
 
-  // Skip restaurant check for onboarding page and super-admins
+  // Skip storeBrand check for onboarding page and super-admins
   const isOnboardingPage = location.pathname === '/onboarding'
   const isSuperAdmin = currentUser?.role === 'super-admin'
   
-  if (requireRestaurant && !isOnboardingPage && !isSuperAdmin && !currentUser?.restaurantId) {
+  if (requireStoreBrand && !isOnboardingPage && !isSuperAdmin && !currentUser?.storeBrandId) {
     return <Navigate to="/onboarding" replace />
   }
 

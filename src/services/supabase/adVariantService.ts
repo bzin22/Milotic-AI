@@ -6,18 +6,20 @@ type AdVariantRow = Database['public']['Tables']['ad_variants']['Row'];
 type AdVariantInsert = Database['public']['Tables']['ad_variants']['Insert'];
 
 function mapRowToAdVariant(row: AdVariantRow): AdVariant {
-  const triggers = (row.triggers as TriggerConditions) || {};
-  const performance = (row.performance as PerformanceSummary) || {
-    views: 0,
-    scans: 0,
-    conversions: 0,
-    dwellTime: 0,
-    lastUpdated: new Date(),
-  };
+  const triggers = (row.triggers as TriggerConditions | null) || {}
+  const performanceData = (row.performance as Partial<PerformanceSummary> | null) || undefined
+  const performance: PerformanceSummary = {
+    views: performanceData?.views ?? 0,
+    scans: performanceData?.scans ?? 0,
+    conversions: performanceData?.conversions ?? 0,
+    dwellTime: performanceData?.dwellTime ?? 0,
+    lastUpdated: performanceData?.lastUpdated ? new Date(performanceData.lastUpdated) : new Date(),
+    trendPercent: performanceData?.trendPercent,
+  }
 
   return {
     id: row.id,
-    restaurantId: row.restaurant_id,
+    storeBrandId: row.store_brand_id,
     headline: row.headline,
     bodyText: row.body_text,
     cta: row.cta,
@@ -29,20 +31,17 @@ function mapRowToAdVariant(row: AdVariantRow): AdVariant {
     coverAssetId: row.cover_asset_id || undefined,
     triggers,
     rationale: row.rationale,
-    status: row.status,
-    performance: {
-      ...performance,
-      lastUpdated: performance.lastUpdated ? new Date(performance.lastUpdated) : new Date(),
-    },
-    priority: row.priority,
-    createdAt: new Date(row.created_at),
+    status: row.status as AdVariantStatus,
+    performance,
+    priority: row.priority ?? 0,
+    createdAt: new Date(row.created_at ?? Date.now()),
     scheduledFor: row.scheduled_for ? new Date(row.scheduled_for) : undefined,
-  };
+  }
 }
 
 /**
- * Fetch all ad variants across all restaurants.
- * @deprecated Use fetchAdVariantsByRestaurant() instead for better scoping.
+ * Fetch all ad variants across all storeBrands.
+ * @deprecated Use fetchAdVariantsByStoreBrand() instead for better scoping.
  * This function is kept for potential admin/reporting features.
  */
 export async function fetchAdVariants(): Promise<AdVariant[]> {
@@ -59,11 +58,11 @@ export async function fetchAdVariants(): Promise<AdVariant[]> {
   return data.map(mapRowToAdVariant);
 }
 
-export async function fetchAdVariantsByRestaurant(restaurantId: string): Promise<AdVariant[]> {
+export async function fetchAdVariantsByStoreBrand(storeBrandId: string): Promise<AdVariant[]> {
   const { data, error } = await supabase
     .from('ad_variants')
     .select('*')
-    .eq('restaurant_id', restaurantId)
+    .eq('store_brand_id', storeBrandId)
     .order('priority', { ascending: false });
 
   if (error) {
@@ -113,7 +112,7 @@ export async function fetchAdVariantById(id: string): Promise<AdVariant | null> 
 
 export async function createAdVariant(variant: Omit<AdVariant, 'id' | 'createdAt'>): Promise<AdVariant> {
   const insert: AdVariantInsert = {
-    restaurant_id: variant.restaurantId,
+    store_brand_id: variant.storeBrandId,
     product_id: variant.productId,
     headline: variant.headline,
     body_text: variant.bodyText,
@@ -127,8 +126,8 @@ export async function createAdVariant(variant: Omit<AdVariant, 'id' | 'createdAt
     rationale: variant.rationale,
     status: variant.status,
     performance: variant.performance as unknown as Database['public']['Tables']['ad_variants']['Insert']['performance'],
-    priority: variant.priority,
-    scheduled_for: variant.scheduledFor?.toISOString() || null,
+    priority: variant.priority ?? 0,
+    scheduled_for: variant.scheduledFor ? variant.scheduledFor.toISOString() : null,
   };
 
   const { data, error } = await supabase
@@ -161,7 +160,9 @@ export async function updateAdVariant(id: string, updates: Partial<AdVariant>): 
   if (updates.status !== undefined) updateData.status = updates.status;
   if (updates.performance !== undefined) updateData.performance = updates.performance as unknown as Database['public']['Tables']['ad_variants']['Update']['performance'];
   if (updates.priority !== undefined) updateData.priority = updates.priority;
-  if (updates.scheduledFor !== undefined) updateData.scheduled_for = updates.scheduledFor?.toISOString() || null;
+  if (updates.scheduledFor !== undefined) {
+    updateData.scheduled_for = updates.scheduledFor ? updates.scheduledFor.toISOString() : null
+  }
 
   const { data, error } = await supabase
     .from('ad_variants')
@@ -190,4 +191,3 @@ export async function deleteAdVariant(id: string): Promise<void> {
     throw new Error(`Failed to delete ad variant: ${error.message}`);
   }
 }
-

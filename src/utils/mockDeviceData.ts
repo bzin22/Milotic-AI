@@ -9,7 +9,7 @@ export const mockDevices: Device[] = [
     leaderSideName: 'Leader Face',
     followerSideName: 'Follower Face',
     locationId: 'location-msg',
-    restaurantId: 'bluebottle-01',
+    storeBrandId: 'bluebottle-01',
     isActive: true,
     lastHeartbeat: new Date(Date.now() - 30 * 1000), // 30 seconds ago
     config: {
@@ -27,7 +27,7 @@ export const mockDevices: Device[] = [
     leaderSideName: 'Leader Face',
     followerSideName: 'Follower Face',
     locationId: 'location-msg',
-    restaurantId: 'bluebottle-01',
+    storeBrandId: 'bluebottle-01',
     isActive: true,
     lastHeartbeat: new Date(Date.now() - 2 * 60 * 1000), // 2 minutes ago
     config: {
@@ -45,7 +45,7 @@ export const mockDevices: Device[] = [
     leaderSideName: 'Leader Face',
     followerSideName: 'Follower Face',
     locationId: 'location-fidi',
-    restaurantId: 'bluebottle-01',
+    storeBrandId: 'bluebottle-01',
     isActive: true,
     lastHeartbeat: new Date(Date.now() - 45 * 1000), // 45 seconds ago
     config: {
@@ -63,7 +63,7 @@ export const mockDevices: Device[] = [
     leaderSideName: 'Leader Face',
     followerSideName: 'Follower Face',
     locationId: 'location-chelsea',
-    restaurantId: 'bluebottle-01',
+    storeBrandId: 'bluebottle-01',
     isActive: false,
     lastHeartbeat: new Date(Date.now() - 30 * 60 * 1000), // 30 minutes ago (offline)
     config: {

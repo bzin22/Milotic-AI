@@ -3,12 +3,12 @@
     "id": "user-owner-souvla-1",
     "email": "owner@souvla.com",
     "name": "Charles Bililies",
-    "role": "restaurant-admin",
-    "restaurantId": "restaurant-souvla-1",
+    "role": "store-brand-admin",
+    "storeBrandId": "storeBrand-souvla-1",
     "createdAt": "2024-09-01T09:00:00.000Z"
   },
-  "restaurant": {
-    "id": "restaurant-souvla-1",
+  "storeBrand": {
+    "id": "storeBrand-souvla-1",
     "name": "Souvla",
     "brandName": "Souvla",
     "logoUrl": "/assets/souvla/58416SouvlaLogo_2021_RGB-551f56bd.png",
@@ -24,7 +24,7 @@
   "locations": [
     {
       "id": "location-souvla-hayes",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "name": "Souvla Hayes Valley",
       "address": "517 Hayes St, San Francisco, CA 94102",
       "coordinates": {
@@ -37,7 +37,7 @@
     },
     {
       "id": "location-souvla-mission",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "name": "Souvla Mission",
       "address": "758 Valencia St, San Francisco, CA 94110",
       "coordinates": {
@@ -50,7 +50,7 @@
     },
     {
       "id": "location-souvla-nopa",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "name": "Souvla NoPa",
       "address": "531 Divisadero St, San Francisco, CA 94117",
       "coordinates": {
@@ -63,7 +63,7 @@
     },
     {
       "id": "location-souvla-dogpatch",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "name": "Souvla Dogpatch",
       "address": "2505 3rd St, San Francisco, CA 94107",
       "coordinates": {
@@ -76,7 +76,7 @@
     },
     {
       "id": "location-souvla-marina",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "name": "Souvla Marina",
       "address": "2272 Chestnut St, San Francisco, CA 94123",
       "coordinates": {
@@ -145,7 +145,7 @@
   "products": [
     {
       "id": "prod-souvla-vande-rose-sandwich",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "name": "Vande Rose Farms Sandwich",
       "description": "Minted Greek Yogurt, Cherry Tomato, Pickled Red Onion, Cucumber, Feta Cheese",
       "price": 15.75,
@@ -166,7 +166,7 @@
     },
     {
       "id": "prod-souvla-vande-rose-salad",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "name": "Vande Rose Farms Salad",
       "description": "Minted Greek Yogurt, Cherry Tomato, Pickled Red Onion, Cucumber, Feta Cheese",
       "price": 17.95,
@@ -187,7 +187,7 @@
     },
     {
       "id": "prod-souvla-freebird-chicken-sandwich",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "name": "Freebird All-Natural Chicken Sandwich",
       "description": "Granch Dressing, Fennel, Navel Orange, Pickled Red Onion, Pea Shoots, Mizithra Cheese",
       "price": 15.5,
@@ -208,7 +208,7 @@
     },
     {
       "id": "prod-souvla-freebird-chicken-salad",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "name": "Freebird All-Natural Chicken Salad",
       "description": "Granch Dressing, Fennel, Navel Orange, Pickled Red Onion, Pea Shoots, Mizithra Cheese",
       "price": 17.75,
@@ -229,7 +229,7 @@
     },
     {
       "id": "prod-souvla-thomas-farms-lamb-sandwich",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "name": "Thomas Farms Lamb Leg Sandwich",
       "description": "Harissa-Spiked Yogurt, Cucumber, Radish, Pickled Red Onion, Feta Cheese",
       "price": 16.25,
@@ -250,7 +250,7 @@
     },
     {
       "id": "prod-souvla-thomas-farms-lamb-salad",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "name": "Thomas Farms Lamb Leg Salad",
       "description": "Harissa-Spiked Yogurt, Cucumber, Radish, Pickled Red Onion, Feta Cheese",
       "price": 18.25,
@@ -271,7 +271,7 @@
     },
     {
       "id": "prod-souvla-sweet-potato-sandwich",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "name": "Roasted White Sweet Potato Sandwich",
       "description": "Garlic Yogurt, Chopped Kalamata Olive, Toasted Walnut, Pickled Red Onion, Pea Shoots, Mizithra Cheese",
       "price": 14.25,
@@ -292,7 +292,7 @@
     },
     {
       "id": "prod-souvla-sweet-potato-salad",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "name": "Roasted White Sweet Potato Salad",
       "description": "Garlic Yogurt, Chopped Kalamata Olive, Toasted Walnut, Pickled Red Onion, Pea Shoots, Mizithra Cheese",
       "price": 16.0,
@@ -313,7 +313,7 @@
     },
     {
       "id": "prod-souvla-greek-fries",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "name": "Greek Fries",
       "description": "Olive Oil, Lemon Juice, Parsley, Mizithra Cheese (add Harissa-Spiked, Minted, Garlic or 'Granch' Greek Yogurt +1)",
       "price": 6.5,
@@ -334,7 +334,7 @@
     },
     {
       "id": "prod-souvla-juicy-potatoes",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "name": "Juicy Potatoes",
       "description": "Fresh Oregano & All The Rotisserie Drippings",
       "price": 6.25,
@@ -355,7 +355,7 @@
     },
     {
       "id": "prod-souvla-side-green-salad",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "name": "Souvla Side Green Salad",
       "description": "Tomato, Cucumber, Kalamata Olive, Red Onion, Feta",
       "price": 8.75,
@@ -376,7 +376,7 @@
     },
     {
       "id": "prod-souvla-avgolemono-soup",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "name": "Avgolemono Soup",
       "description": "Traditional Egg-Lemon Soup with Chicken & Rice",
       "price": 7.25,
@@ -397,7 +397,7 @@
     },
     {
       "id": "prod-souvla-pita-bread",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "name": "Pita Bread",
       "description": "Hot, Fresh & Sliced",
       "price": 3.75,
@@ -417,7 +417,7 @@
     },
     {
       "id": "prod-souvla-froyo-sour-cherry",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "name": "Frozen Greek Yogurt \u2014 Greek Sour Cherry Syrup (Vissino)",
       "description": "(Vissino) frozen Greek yogurt with sour cherry syrup",
       "price": 6.95,
@@ -438,7 +438,7 @@
     },
     {
       "id": "prod-souvla-froyo-olive-oil",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "name": "Frozen Greek Yogurt \u2014 Greek Olive Oil & Flaky Sea Salt",
       "description": "Frozen Greek yogurt topped with Greek olive oil and flaky sea salt",
       "price": 6.95,
@@ -459,7 +459,7 @@
     },
     {
       "id": "prod-souvla-froyo-baklava",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "name": "Frozen Greek Yogurt \u2014 Baklava Crumbles & Honey Syrup",
       "description": "Frozen Greek yogurt with baklava crumbles and honey syrup",
       "price": 6.95,
@@ -480,7 +480,7 @@
     },
     {
       "id": "prod-souvla-froyo-wildflower-honey",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "name": "Frozen Greek Yogurt \u2014 Cretan Wildflower Honey",
       "description": "Frozen Greek yogurt with Cretan wildflower honey",
       "price": 6.95,
@@ -501,7 +501,7 @@
     },
     {
       "id": "prod-souvla-froyo-plain",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "name": "Frozen Greek Yogurt \u2014 Plain",
       "description": "Plain frozen Greek yogurt",
       "price": 5.95,
@@ -524,7 +524,7 @@
   "adVariants": [
     {
       "id": "variant-souvla-avgolemono-rain",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "headline": "Rainy Day Avgolemono",
       "bodyText": "Bright lemony broth with warm rotisserie drippings hits different on foggy afternoons.",
       "cta": "Order for pickup",
@@ -561,7 +561,7 @@
     },
     {
       "id": "variant-souvla-lamb-wine",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "headline": "Lamb + Xinomavro = Date Night",
       "bodyText": "Slow-roasted Thomas Farms lamb with harissa yogurt and chilled Greek reds.",
       "cta": "Book a table",
@@ -598,7 +598,7 @@
     },
     {
       "id": "variant-souvla-fries-late-night",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "headline": "Stack the Greek Fries",
       "bodyText": "Load up on dips, double the fries, keep the party going past midnight.",
       "cta": "Add dips now",
@@ -631,7 +631,7 @@
     },
     {
       "id": "variant-souvla-veg-power-lunch",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "headline": "Veg Power Lunch",
       "bodyText": "Roasted sweet potato, pea shoots, and toasted walnut crunch. Add chicken for extra protein.",
       "cta": "Build your bowl",
@@ -666,7 +666,7 @@
     },
     {
       "id": "variant-souvla-froyo-flight",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "headline": "Pick Your Froyo Flight",
       "bodyText": "Baklava crumbles, wildflower honey, sour cherry syrup\u2014take home a four-pack.",
       "cta": "Pre-order pints",
@@ -703,7 +703,7 @@
     },
     {
       "id": "variant-souvla-chicken-rush",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "headline": "Chicken Sandwich Rush",
       "bodyText": "Freebird rotisserie chicken with citrus fennel and extra Granch for commuters.",
       "cta": "Skip the line",
@@ -739,7 +739,7 @@
     },
     {
       "id": "variant-souvla-suggested-meze-happy-hour",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "headline": "Suggested: Mez\u00e9 Happy Hour",
       "bodyText": "Warm pita, Greek fries, and dips ready for post-work parklet hangs.",
       "cta": "Add Mez\u00e9 combo",
@@ -779,7 +779,7 @@
     },
     {
       "id": "variant-souvla-suggested-froyo-nightcap",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "headline": "Suggested: Froyo Nightcap Flight",
       "bodyText": "Split baklava, wildflower honey, and sour cherry toppings after late shows.",
       "cta": "Reserve a nightcap flight",
@@ -820,7 +820,7 @@
     },
     {
       "id": "variant-souvla-froyo-summer-sweet",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "headline": "Sweet Refreshment for Hot Days!",
       "bodyText": "Try our $6.95 Frozen Greek Yogurt with Vissino syrup today!",
       "cta": "Order froyo",
@@ -938,7 +938,7 @@
       "leaderSideName": "Hayes St",
       "followerSideName": "Counter",
       "locationId": "location-souvla-hayes",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "isActive": true,
       "lastHeartbeat": "2025-11-08T12:25:00.000Z",
       "config": {
@@ -957,7 +957,7 @@
       "leaderSideName": "Valencia St",
       "followerSideName": "Dining Room",
       "locationId": "location-souvla-mission",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "isActive": true,
       "lastHeartbeat": "2025-11-08T12:24:00.000Z",
       "config": {
@@ -975,7 +975,7 @@
       "leaderSideName": "Wine Bar",
       "followerSideName": "Kitchen Pass",
       "locationId": "location-souvla-dogpatch",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "isActive": true,
       "lastHeartbeat": "2025-11-08T12:22:00.000Z",
       "config": {
@@ -993,7 +993,7 @@
       "leaderSideName": "Chestnut St",
       "followerSideName": "Dessert Bar",
       "locationId": "location-souvla-marina",
-      "restaurantId": "restaurant-souvla-1",
+      "storeBrandId": "storeBrand-souvla-1",
       "isActive": true,
       "lastHeartbeat": "2025-11-08T12:20:00.000Z",
       "config": {

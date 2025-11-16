@@ -136,7 +136,7 @@ export function generateAdVariants(options: GenerateVariantsOptions): Omit<AdVar
     }
 
     variants.push({
-      restaurantId: product.restaurantId,
+      storeBrandId: product.storeBrandId,
       headline,
       bodyText,
       cta,
@@ -216,7 +216,7 @@ export function generateContextOptimizedVariant(
   }
 
   return {
-    restaurantId: product.restaurantId,
+    storeBrandId: product.storeBrandId,
     headline,
     bodyText,
     cta,

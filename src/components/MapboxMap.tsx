@@ -13,7 +13,7 @@ interface MapboxMapProps {
 }
 
 /**
- * Interactive Mapbox map showing restaurant locations
+ * Interactive Mapbox map showing storeBrand locations
  * Features hover interactions and click handling
  */
 export function MapboxMap({ locations, onLocationHover, onLocationClick, selectedLocation }: MapboxMapProps) {

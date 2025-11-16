@@ -12,10 +12,13 @@ function mapRowToProductAsset(row: ProductAssetRow): ProductAsset {
     kind: row.kind as 'hero' | 'lifestyle' | 'ingredient' | 'packaging' | 'logo',
     url: row.url,
     thumbnailUrl: row.thumbnail_url || undefined,
-    aspectRatio: row.aspect_ratio,
-    focalPoint: { x: row.focal_point_x, y: row.focal_point_y },
-    isPrimary: row.is_primary,
-    createdAt: new Date(row.created_at),
+    aspectRatio: row.aspect_ratio || undefined,
+    focalPoint:
+      row.focal_point_x !== null && row.focal_point_y !== null
+        ? { x: row.focal_point_x ?? 0.5, y: row.focal_point_y ?? 0.5 }
+        : undefined,
+    isPrimary: row.is_primary ?? false,
+    createdAt: new Date(row.created_at ?? Date.now()),
   };
 }
 
@@ -109,11 +112,11 @@ export async function deleteProductAsset(id: string): Promise<void> {
 
 export async function uploadAssetToStorage(
   file: File,
-  restaurantSlug: string
+  storeBrandSlug: string
 ): Promise<string> {
   const fileExt = file.name.split('.').pop();
   const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
-  const filePath = `${restaurantSlug}/${fileName}`;
+  const filePath = `${storeBrandSlug}/${fileName}`;
 
   const { data, error } = await supabase.storage
     .from('product-assets')
@@ -133,4 +136,3 @@ export async function uploadAssetToStorage(
 
   return publicUrl;
 }
-

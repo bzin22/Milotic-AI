@@ -4,8 +4,8 @@ import { useSetAtom } from 'jotai'
 import { useAuth } from '../contexts/AuthContext'
 import {
   currentUserAtom,
-  currentRestaurantAtom,
-  allRestaurantsAtom,
+  currentStoreBrandAtom,
+  allStoreBrandsAtom,
   allLocationsAtom,
   selectedLocationAtom,
   nearbyEventsAtom,
@@ -20,8 +20,8 @@ export function SignOut() {
   const { signOut } = useAuth()
   const navigate = useNavigate()
   const setCurrentUser = useSetAtom(currentUserAtom)
-  const setCurrentRestaurant = useSetAtom(currentRestaurantAtom)
-  const setAllRestaurants = useSetAtom(allRestaurantsAtom)
+  const setCurrentStoreBrand = useSetAtom(currentStoreBrandAtom)
+  const setAllStoreBrands = useSetAtom(allStoreBrandsAtom)
   const setAllLocations = useSetAtom(allLocationsAtom)
   const setSelectedLocation = useSetAtom(selectedLocationAtom)
   const setNearbyEvents = useSetAtom(nearbyEventsAtom)
@@ -35,8 +35,8 @@ export function SignOut() {
 
   const resetState = useCallback(() => {
     setCurrentUser(null)
-    setCurrentRestaurant(null)
-    setAllRestaurants([])
+    setCurrentStoreBrand(null)
+    setAllStoreBrands([])
     setAllLocations([])
     setSelectedLocation(null)
     setNearbyEvents([])
@@ -49,8 +49,8 @@ export function SignOut() {
     setDataLoaded(false)
   }, [
     setCurrentUser,
-    setCurrentRestaurant,
-    setAllRestaurants,
+    setCurrentStoreBrand,
+    setAllStoreBrands,
     setAllLocations,
     setSelectedLocation,
     setNearbyEvents,

@@ -1,6 +1,6 @@
 import { useAtomValue, useSetAtom } from 'jotai';
 import { MapPin, TrendingUp, Target, Eye } from 'lucide-react';
-import { currentRestaurantLocationsAtom } from '../store/selectors';
+import { currentStoreBrandLocationsAtom } from '../store/selectors';
 import { locationDeploymentsAtom, selectedLocationAtom } from '../store/atoms';
 import { useNavigate } from 'react-router-dom';
 import type { Location } from '../types/dashboard';
@@ -10,7 +10,7 @@ import type { Location } from '../types/dashboard';
  * Shows deployment counts and performance at a glance
  */
 export function LocationsOverview() {
-  const locations = useAtomValue(currentRestaurantLocationsAtom);
+  const locations = useAtomValue(currentStoreBrandLocationsAtom);
   const allDeployments = useAtomValue(locationDeploymentsAtom);
   const setSelectedLocation = useSetAtom(selectedLocationAtom);
   const navigate = useNavigate();
@@ -39,7 +39,7 @@ export function LocationsOverview() {
       <div className="mb-4">
         <p className="text-xs uppercase tracking-[0.26em] text-black/40">Locations Overview</p>
         <h3 className="mt-1 font-display text-lg font-semibold text-charcoal">
-          All Restaurant Locations
+          All StoreBrand Locations
         </h3>
       </div>
 

@@ -184,3 +184,6 @@ SELECT
   CASE WHEN full_policy = 1 THEN '✅ PASS - Policy SHOULD allow INSERT' ELSE '❌ FAIL - Policy blocks INSERT' END as status
 FROM checks;
 
+
+
+

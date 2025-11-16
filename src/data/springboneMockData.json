@@ -3,12 +3,12 @@
     "id": "user-owner-springbone-1",
     "email": "owner@springbone.com",
     "name": "Jack Marcus",
-    "role": "restaurant-admin",
-    "restaurantId": "restaurant-springbone-1",
+    "role": "store-brand-admin",
+    "storeBrandId": "storeBrand-springbone-1",
     "createdAt": "2024-06-01T09:00:00.000Z"
   },
-  "restaurant": {
-    "id": "restaurant-springbone-1",
+  "storeBrand": {
+    "id": "storeBrand-springbone-1",
     "name": "Springbone Kitchen",
     "brandName": "Springbone Kitchen",
     "logoUrl": "/assets/springbone/logo-springbone.png",
@@ -24,7 +24,7 @@
   "locations": [
     {
       "id": "location-springbone-nyc-01",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Brookfield Place",
       "address": "230 Vesey St, New York, NY 10281",
       "coordinates": {
@@ -37,7 +37,7 @@
     },
     {
       "id": "location-springbone-nyc-02",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "NoMad",
       "address": "175 5th Ave, New York, NY 10010",
       "coordinates": {
@@ -80,7 +80,7 @@
   "products": [
     {
       "id": "prod-springbone-grandmas-chicken",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Grandma's Chicken & Rice",
       "description": "Chicken thigh, bone broth rice, lemon garlic broccoli, cabbage slaw, cashew white sauce, hot sauce",
       "price": 13.95,
@@ -97,7 +97,7 @@
     },
     {
       "id": "prod-springbone-mexican-bowl",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Mexican Bowl",
       "description": "Chicken thigh, bone broth rice, black beans, corn salad, guac, feta cheese, hot sauce",
       "price": 13.95,
@@ -114,7 +114,7 @@
     },
     {
       "id": "prod-springbone-mediterranean-chicken",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Mediterranean Chicken",
       "description": "Chicken thigh, herbed quinoa, tahini beet salad, kale mix, hummus, pickled turnips, feta cheese, tzatziki",
       "price": 14.95,
@@ -131,7 +131,7 @@
     },
     {
       "id": "prod-springbone-honey-dijon-salmon",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Honey Dijon Salmon",
       "description": "Sustainable salmon, herbed quinoa, romesco cauliflower, marinated cucumbers, romesco sauce",
       "price": 17.45,
@@ -148,7 +148,7 @@
     },
     {
       "id": "prod-springbone-beef-picadillo",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Grass-Fed Beef Picadillo",
       "description": "Grass-fed beef picadillo, herbed quinoa, black beans, pickled turnips, cashew white sauce",
       "price": 16.95,
@@ -165,7 +165,7 @@
     },
     {
       "id": "prod-springbone-bbq-chicken",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "BBQ Chicken",
       "description": "Chicken breast, sweet potato, cabbage slaw, kale mix, pickled turnips, BBQ sauce",
       "price": 14.95,
@@ -182,7 +182,7 @@
     },
     {
       "id": "prod-springbone-seasonal-veggie",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Seasonal Veggie Bowl",
       "description": "Lemon garlic broccoli, sweet potato, kale mix, herbed quinoa, guac, pickled turnips, romesco sauce",
       "price": 13.95,
@@ -199,7 +199,7 @@
     },
     {
       "id": "prod-springbone-chili-tofu",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Chili Tofu Noodle Bowl",
       "description": "Organic chili tofu, rice noodles, lemon garlic broccoli, marinated cucumber, pickled carrots",
       "price": 13.95,
@@ -216,7 +216,7 @@
     },
     {
       "id": "prod-springbone-summer-salad",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Summer Salad",
       "description": "Kale mix, herbed quinoa, corn salad, feta cheese, pickled turnips, red wine vinaigrette",
       "price": 13.25,
@@ -233,7 +233,7 @@
     },
     {
       "id": "prod-springbone-kale-caesar",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Kale Caesar Salad",
       "description": "Kale mix, red cabbage, cashew Caesar dressing, gluten-free croutons, vegan parm",
       "price": 11.95,
@@ -250,7 +250,7 @@
     },
     {
       "id": "prod-springbone-byo-bowl",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Build Your Own",
       "description": "Customize your perfect bowl with your choice of proteins, bases, and toppings",
       "price": 13.95,
@@ -267,7 +267,7 @@
     },
     {
       "id": "prod-springbone-classic-chicken-broth",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Classic Chicken",
       "description": "Chicken bones slow-simmered with herbs and veggies",
       "price": 4.95,
@@ -284,7 +284,7 @@
     },
     {
       "id": "prod-springbone-immunity-broth",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Immunity Broth",
       "description": "Classic Chicken Broth, ginger, garlic, vitamin C",
       "price": 5.95,
@@ -301,7 +301,7 @@
     },
     {
       "id": "prod-springbone-liquid-gold",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Liquid Gold",
       "description": "Classic Chicken Broth, coconut milk, turmeric",
       "price": 5.95,
@@ -318,7 +318,7 @@
     },
     {
       "id": "prod-springbone-chicken-zoodle",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Chicken Zoodle",
       "description": "Classic Chicken Broth, chicken thigh, zucchini noodles",
       "price": 9.85,
@@ -335,7 +335,7 @@
     },
     {
       "id": "prod-springbone-bad-hombre",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Bad Hombre",
       "description": "Classic Chicken Broth, chicken thigh, bone broth rice, spicy mix",
       "price": 9.85,
@@ -352,7 +352,7 @@
     },
     {
       "id": "prod-springbone-shiitake-roots",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Shiitake Roots",
       "description": "Shiitakes simmered with root veggies, kombu and herbs",
       "price": 4.96,
@@ -369,7 +369,7 @@
     },
     {
       "id": "prod-springbone-spicy-vegan",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Spicy Vegan",
       "description": "Shiitake Roots Broth, garlic, turmeric, spicy mix",
       "price": 5.95,
@@ -386,7 +386,7 @@
     },
     {
       "id": "prod-springbone-box-of-broth",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Box of Broth",
       "description": "96oz container of hot broth with spout. Perfect for office settings, friendly gatherings, or to treat yourself for a couple days!",
       "price": 49.95,
@@ -403,7 +403,7 @@
     },
     {
       "id": "prod-springbone-tomato-cheddar-soup",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Tomato Cheddar Soup",
       "description": "Tomatoes, Kerrygold cheddar, Classic Chicken Broth",
       "price": 6.95,
@@ -420,7 +420,7 @@
     },
     {
       "id": "prod-springbone-carrot-ginger-soup",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Carrot Ginger Soup",
       "description": "Carrot, ginger, onion, Shiitake Roots Broth, coconut milk, turmeric, maple syrup",
       "price": 6.95,
@@ -437,7 +437,7 @@
     },
     {
       "id": "prod-springbone-black-beans",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Black Beans Side",
       "description": "Slow-simmered black beans with saut\u00e9ed onions, tomatoes, and garlic",
       "price": 4.95,
@@ -454,7 +454,7 @@
     },
     {
       "id": "prod-springbone-bone-broth-rice",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Bone Broth Rice Side",
       "description": "Fragrant basmati rice simmered in our house-made chicken bone broth",
       "price": 4.95,
@@ -471,7 +471,7 @@
     },
     {
       "id": "prod-springbone-cabbage-slaw",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Cabbage Slaw Side",
       "description": "A crisp and colorful mix of green and red cabbage, carrots, and chives",
       "price": 4.95,
@@ -488,7 +488,7 @@
     },
     {
       "id": "prod-springbone-cauliflower-rice",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Cauliflower Rice Side",
       "description": "Riced cauliflower with roasted jalape\u00f1o, fresh lime juice, and cilantro",
       "price": 5.95,
@@ -505,7 +505,7 @@
     },
     {
       "id": "prod-springbone-chicken-breast-side",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Chicken Breast Side",
       "description": "Tender, oven-roasted chicken breast seasoned with our herb marinade",
       "price": 8.95,
@@ -522,7 +522,7 @@
     },
     {
       "id": "prod-springbone-chicken-thigh-side",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Chicken Thigh Side",
       "description": "Juicy, roasted chicken thighs with our signature marinade",
       "price": 7.95,
@@ -539,7 +539,7 @@
     },
     {
       "id": "prod-springbone-corn-salad",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Corn Salad Side",
       "description": "Sweet corn tossed with red onions, plum tomatoes, cilantro, lime juice",
       "price": 5.95,
@@ -556,7 +556,7 @@
     },
     {
       "id": "prod-springbone-picadillo-side",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Grass-Fed Picadillo Side",
       "description": "Flavorful grass-fed ground beef with tomatoes, potatoes, olives, peppers",
       "price": 7.95,
@@ -573,7 +573,7 @@
     },
     {
       "id": "prod-springbone-herbed-quinoa",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Herbed Quinoa Side",
       "description": "Earthy quinoa flavored with garlic, parsley, and rosemary",
       "price": 4.95,
@@ -590,7 +590,7 @@
     },
     {
       "id": "prod-springbone-lemon-garlic-broccoli",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Lemon Garlic Broccoli Side",
       "description": "Roasted broccoli tossed in a lemon-garlic dressing",
       "price": 6.95,
@@ -607,7 +607,7 @@
     },
     {
       "id": "prod-springbone-chili-tofu-side",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Organic Chili Tofu Side",
       "description": "Organic tofu marinated in a bold, zesty sauce of garlic, ginger, chili flakes",
       "price": 6.95,
@@ -624,7 +624,7 @@
     },
     {
       "id": "prod-springbone-romesco-cauliflower",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Romesco Cauliflower Side",
       "description": "Roasted cauliflower coated in our peppered romesco sauce",
       "price": 6.95,
@@ -641,7 +641,7 @@
     },
     {
       "id": "prod-springbone-salmon-side",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Sustainable Salmon Side",
       "description": "Sustainable salmon baked in a savory-sweet glaze of honey, Dijon mustard, garlic",
       "price": 7.95,
@@ -658,7 +658,7 @@
     },
     {
       "id": "prod-springbone-sweet-potato",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Sweet Potato Side",
       "description": "Roasted sweet potatoes seasoned with garlic, cumin, and smoked paprika",
       "price": 6.95,
@@ -675,7 +675,7 @@
     },
     {
       "id": "prod-springbone-tahini-beet",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Tahini Beet Salad Side",
       "description": "Purple beets tossed with celery, onion, green pepper, and creamy tahini dressing",
       "price": 5.95,
@@ -692,7 +692,7 @@
     },
     {
       "id": "prod-springbone-granola",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Granola",
       "description": "Homemade blend of crunchy clusters of nuts, seeds, and gluten-free oats",
       "price": 4.45,
@@ -709,7 +709,7 @@
     },
     {
       "id": "prod-springbone-chocolate-chip-cookie",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Chocolate Chip Cookie",
       "description": "Soft and chewy chocolate chip cookies made with almond flour",
       "price": 2.95,
@@ -726,7 +726,7 @@
     },
     {
       "id": "prod-springbone-dark-chocolate-brownie",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Dark Chocolate Brownie",
       "description": "Rich, fudgy brownies made with dark chocolate, almond flour, and coconut sugar",
       "price": 3.95,
@@ -743,7 +743,7 @@
     },
     {
       "id": "prod-springbone-tahini-chocolate-cookie",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Tahini Chocolate Cookie",
       "description": "Chocolate cookies with a rich tahini taste, garnished with sea salt flakes",
       "price": 2.95,
@@ -760,7 +760,7 @@
     },
     {
       "id": "prod-springbone-oatmeal-cookie",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Oatmeal Chocolate Chunk Cookie",
       "description": "Gluten-free oats and vegan dark chocolate chips come together",
       "price": 2.95,
@@ -777,7 +777,7 @@
     },
     {
       "id": "prod-springbone-water-still",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Saratoga Springs Water Still",
       "description": "Premium still spring water",
       "price": 2.25,
@@ -794,7 +794,7 @@
     },
     {
       "id": "prod-springbone-water-sparkling",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Saratoga Springs Water Sparkling",
       "description": "Premium sparkling spring water",
       "price": 2.25,
@@ -811,7 +811,7 @@
     },
     {
       "id": "prod-springbone-kombucha-passionfruit",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Health-Ade Passionfruit Tangerine",
       "description": "Probiotic-rich kombucha with passionfruit and tangerine",
       "price": 5.73,
@@ -828,7 +828,7 @@
     },
     {
       "id": "prod-springbone-kombucha-pomegranate",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Health-Ade Pomegranate Blueberry",
       "description": "Probiotic-rich kombucha with pomegranate and blueberry",
       "price": 5.73,
@@ -845,7 +845,7 @@
     },
     {
       "id": "prod-springbone-spindrift-raspberry",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "SpinDrift Raspberry Lime",
       "description": "Sparkling water with real squeezed fruit",
       "price": 2.5,
@@ -862,7 +862,7 @@
     },
     {
       "id": "prod-springbone-spindrift-grapefruit",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "SpinDrift Grapefruit",
       "description": "Sparkling water with real squeezed grapefruit",
       "price": 2.5,
@@ -879,7 +879,7 @@
     },
     {
       "id": "prod-springbone-something-pineapple",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Something & Nothing Pineapple & Pink Grapefruit",
       "description": "Light and refreshing sparkling beverage",
       "price": 3.46,
@@ -896,7 +896,7 @@
     },
     {
       "id": "prod-springbone-something-yuzu",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "Something & Nothing Yuzu",
       "description": "Light and refreshing sparkling beverage with yuzu",
       "price": 3.46,
@@ -913,7 +913,7 @@
     },
     {
       "id": "prod-springbone-hot-sauce",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "SB Hot Sauce",
       "description": "Bold, cult-favorite hot sauce made in-house with organic red peppers, habaneros, garlic",
       "price": 6.95,
@@ -930,7 +930,7 @@
     },
     {
       "id": "prod-springbone-kimchi",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "name": "SB Kimchi",
       "description": "16oz jar of our delicious housemade fermented kimchi. Paleo and Vegan. Gluten, Dairy, & Soy free",
       "price": 11.95,
@@ -949,7 +949,7 @@
   "adVariants": [
     {
       "id": "variant-springbone-immunity-boost",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "headline": "Boost Your Immunity \ud83d\udee1\ufe0f",
       "bodyText": "Immunity Broth \u2014 ginger, garlic, vitamin C in bone broth. Defense starts here.",
       "cta": "Stay well",
@@ -986,7 +986,7 @@
     },
     {
       "id": "variant-springbone-liquid-gold-wellness",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "headline": "Sip Liquid Gold",
       "bodyText": "Turmeric-infused bone broth with coconut milk \u2014 anti-inflammatory wellness in every cup.",
       "cta": "Feel the glow",
@@ -1023,7 +1023,7 @@
     },
     {
       "id": "variant-springbone-salmon-power",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "headline": "Sustainable Power Lunch",
       "bodyText": "Honey Dijon Salmon over herbed quinoa \u2014 omega-3s and energy to fuel your day.",
       "cta": "Order now",
@@ -1055,7 +1055,7 @@
     },
     {
       "id": "variant-springbone-comfort-soup",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "headline": "Cozy Tomato Cheddar",
       "bodyText": "Tomato Cheddar Soup made with Kerrygold \u2014 warm comfort for cold days.",
       "cta": "Warm up",
@@ -1091,7 +1091,7 @@
     },
     {
       "id": "variant-springbone-veggie-fresh",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "headline": "Fresh & Plant-Powered",
       "bodyText": "Seasonal Veggie Bowl \u2014 vibrant vegetables, herbed quinoa, and romesco sauce.",
       "cta": "Go green",
@@ -1126,7 +1126,7 @@
     },
     {
       "id": "variant-springbone-dessert-treat",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "headline": "Sweet Ending",
       "bodyText": "Dark Chocolate Brownie \u2014 fudgy, rich, made with almond flour.",
       "cta": "Treat yourself",
@@ -1159,7 +1159,7 @@
     },
     {
       "id": "variant-springbone-commuter-broth",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "headline": "Commute with Immunity",
       "bodyText": "Ginger-turmeric immunity broth in a to-go flask for chilly mornings.",
       "cta": "Heat & sip",
@@ -1200,7 +1200,7 @@
     },
     {
       "id": "variant-springbone-salad-ai",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "headline": "Citrus Crunch Lunch",
       "bodyText": "Summer Salad with grapefruit, mint, and pickled shallots for warm afternoons.",
       "cta": "Pre-order for pickup",
@@ -1277,7 +1277,7 @@
       "leaderSideName": "Vesey Street",
       "followerSideName": "Interior Dining",
       "locationId": "location-springbone-nyc-01",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "isActive": true,
       "lastHeartbeat": "2025-11-06T12:35:00.000Z",
       "config": {
@@ -1295,7 +1295,7 @@
       "leaderSideName": "5th Avenue Side",
       "followerSideName": "Counter Display",
       "locationId": "location-springbone-nyc-02",
-      "restaurantId": "restaurant-springbone-1",
+      "storeBrandId": "storeBrand-springbone-1",
       "isActive": true,
       "lastHeartbeat": "2025-11-06T12:32:00.000Z",
       "config": {

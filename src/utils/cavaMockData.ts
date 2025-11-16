@@ -1,7 +1,7 @@
 import rawDataset from '../data/cavaMockData.json' assert { type: 'json' };
 import type {
   User,
-  Restaurant,
+  StoreBrand,
   Location,
   Device,
   DeviceStats,
@@ -21,7 +21,7 @@ interface ProductImage {
 
 interface Product {
   id: string;
-  restaurantId: string;
+  storeBrandId: string;
   name: string;
   description: string;
   price: number;
@@ -34,7 +34,7 @@ interface Product {
 
 interface AdVariant {
   id: string;
-  restaurantId: string;
+  storeBrandId: string;
   headline: string;
   bodyText: string;
   cta: string;
@@ -110,7 +110,7 @@ interface DeviceAdAssignment {
 
 interface MockDataSet {
   user: User;
-  restaurant: Restaurant;
+  storeBrand: StoreBrand;
   locations: Location[];
   nearbyEvents: NearbyEvent[];
   products: Product[];
@@ -128,7 +128,7 @@ interface RawUser extends Omit<User, 'createdAt'> {
   createdAt: RawDate;
 }
 
-interface RawRestaurant extends Omit<Restaurant, 'createdAt'> {
+interface RawStoreBrand extends Omit<StoreBrand, 'createdAt'> {
   createdAt: RawDate;
 }
 
@@ -191,7 +191,7 @@ interface RawEngagementEvent extends Omit<EngagementEvent, 'recordedAt' | 'creat
 
 interface RawMockData {
   user: RawUser;
-  restaurant: RawRestaurant;
+  storeBrand: RawStoreBrand;
   locations: RawLocation[];
   nearbyEvents: RawNearbyEvent[];
   products: RawProduct[];
@@ -212,7 +212,7 @@ const parseUser = (raw: RawUser): User => ({
   createdAt: toDate(raw.createdAt),
 });
 
-const parseRestaurant = (raw: RawRestaurant): Restaurant => ({
+const parseStoreBrand = (raw: RawStoreBrand): StoreBrand => ({
   ...raw,
   createdAt: toDate(raw.createdAt),
 });
@@ -289,7 +289,7 @@ const parseEngagementEvents = (events: RawEngagementEvent[] = []): EngagementEve
 export function getAllMockData(): MockDataSet {
   return {
     user: parseUser(rawData.user),
-    restaurant: parseRestaurant(rawData.restaurant),
+    storeBrand: parseStoreBrand(rawData.storeBrand),
     locations: parseLocations(rawData.locations),
     nearbyEvents: parseNearbyEvents(rawData.nearbyEvents),
     products: parseProducts(rawData.products),

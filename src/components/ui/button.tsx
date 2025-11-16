@@ -15,6 +15,8 @@ const buttonVariants = cva(
           'border border-black/10 bg-white text-charcoal hover:border-black/20 hover:bg-white/90 focus-visible:ring-amber',
         ghost:
           'text-charcoal hover:bg-black/5 hover:text-black focus-visible:ring-amber',
+        destructive:
+          'bg-red-500 text-white shadow-[0_16px_32px_rgba(239,68,68,0.35)] hover:bg-red-600 focus-visible:ring-red-500',
       },
       size: {
         default: 'h-12 px-6',
