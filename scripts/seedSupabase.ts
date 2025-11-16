@@ -1,15 +1,15 @@
 /**
  * Seed Supabase Database
  * 
- * This script populates the Supabase database with all restaurant mock data sets
+ * This script populates the Supabase database with all store brand mock data sets
  * (Blue Bottle, Springbone, CAVA, Naya, Peet's, Souvla, Allbirds).
  * It loads data from the existing mock data files and inserts them into Supabase.
  * 
  * Usage:
- *   npm run seed:supabase              # Idempotent mode (skips existing restaurants)
+ *   npm run seed:supabase              # Idempotent mode (skips existing store brands)
  *   npm run seed:supabase -- --clear   # Clear database before seeding
  * 
- * The script is idempotent by default - it will skip restaurants that already exist
+ * The script is idempotent by default - it will skip store brands that already exist
  * in the database (checked by user email and brand name). Use --clear flag to
  * completely clear the database before seeding.
  * 
@@ -100,7 +100,7 @@ async function clearDatabase(): Promise<void> {
     'product_assets',
     'products',
     'locations',
-    'restaurants',
+    'store_brands',
   ];
 
   for (const table of tables) {
@@ -113,7 +113,7 @@ async function clearDatabase(): Promise<void> {
   }
 }
 
-async function checkRestaurantExists(email: string, brandName: string): Promise<string | null> {
+async function checkStoreBrandExists(email: string, brandName: string): Promise<string | null> {
   // Check if user exists by email
   const { data: existingUser } = await supabase
     .from('users')
@@ -122,36 +122,36 @@ async function checkRestaurantExists(email: string, brandName: string): Promise<
     .single();
 
   if (existingUser?.store_brand_id) {
-    // Verify restaurant still exists
-    const { data: existingRestaurant } = await supabase
-      .from('restaurants')
+    // Verify store brand still exists
+    const { data: existingStoreBrand } = await supabase
+      .from('store_brands')
       .select('id, brand_name')
       .eq('id', existingUser.store_brand_id)
       .single();
     
-    if (existingRestaurant) {
-      return existingRestaurant.id;
+    if (existingStoreBrand) {
+      return existingStoreBrand.id;
     }
   }
 
   // Fallback: check by brand name
-  const { data: restaurantByName } = await supabase
-    .from('restaurants')
+  const { data: storeBrandByName } = await supabase
+    .from('store_brands')
     .select('id')
     .eq('brand_name', brandName)
     .single();
 
-  return restaurantByName?.id || null;
+  return storeBrandByName?.id || null;
 }
 
 async function seedDataSet(dataSet: DashboardDataSet, themeLabel: string, skipIfExists: boolean = true): Promise<void> {
   console.log(`\n📦 Seeding ${themeLabel}...`);
 
-  // Check if restaurant already exists
+  // Check if store brand already exists
   if (skipIfExists) {
-    const existingRestaurantId = await checkRestaurantExists(dataSet.user.email, dataSet.restaurant.brandName);
-    if (existingRestaurantId) {
-      console.log(`⏭️  ${themeLabel} already exists (ID: ${existingRestaurantId}), skipping...`);
+    const existingStoreBrandId = await checkStoreBrandExists(dataSet.user.email, dataSet.storeBrand.brandName);
+    if (existingStoreBrandId) {
+      console.log(`⏭️  ${themeLabel} already exists (ID: ${existingStoreBrandId}), skipping...`);
       return;
     }
   }
@@ -179,7 +179,7 @@ async function seedDataSet(dataSet: DashboardDataSet, themeLabel: string, skipIf
     .update({
       name: dataSet.user.name,
       role: dataSet.user.role,
-      store_brand_id: null, // Will update after restaurant is created
+      store_brand_id: null, // Will update after store brand is created
     })
     .eq('id', authUserData.user.id)
     .select()
@@ -191,37 +191,37 @@ async function seedDataSet(dataSet: DashboardDataSet, themeLabel: string, skipIf
   }
   console.log(`✅ User created: ${userData.email}`);
 
-  console.log('  → Inserting restaurant...');
-  const { data: restaurantData, error: restaurantError } = await supabase
-    .from('restaurants')
+  console.log('  → Inserting store brand...');
+  const { data: storeBrandData, error: storeBrandError } = await supabase
+    .from('store_brands')
     .insert({
-      name: dataSet.restaurant.name,
-      brand_name: dataSet.restaurant.brandName,
-      logo_url: updateImageUrl(dataSet.restaurant.logoUrl),
+      name: dataSet.storeBrand.name,
+      brand_name: dataSet.storeBrand.brandName,
+      logo_url: updateImageUrl(dataSet.storeBrand.logoUrl),
       owner_id: userData.id,
-      is_active: dataSet.restaurant.isActive,
-      settings: dataSet.restaurant.settings || {},
+      is_active: dataSet.storeBrand.isActive,
+      settings: dataSet.storeBrand.settings || {},
     })
     .select()
     .single();
 
-  if (restaurantError) {
-    console.error('❌ Error inserting restaurant:', restaurantError);
-    throw restaurantError;
+  if (storeBrandError) {
+    console.error('❌ Error inserting store brand:', storeBrandError);
+    throw storeBrandError;
   }
-  console.log(`✅ Restaurant created: ${restaurantData.brand_name}`);
+  console.log(`✅ Store brand created: ${storeBrandData.brand_name}`);
 
   // Update user with store_brand_id
   await supabase
     .from('users')
-    .update({ store_brand_id: restaurantData.id })
+    .update({ store_brand_id: storeBrandData.id })
     .eq('id', userData.id);
 
   console.log(`  → Inserting ${dataSet.locations.length} locations...`);
   const locationIdMap = new Map<string, string>();
   for (const location of dataSet.locations) {
     const { data: locationData, error: locationError } = await supabase.from('locations').insert({
-      store_brand_id: restaurantData.id,
+      store_brand_id: storeBrandData.id,
       name: location.name,
       address: location.address,
       latitude: location.coordinates.lat,
@@ -242,7 +242,7 @@ async function seedDataSet(dataSet: DashboardDataSet, themeLabel: string, skipIf
   const productIdMap = new Map<string, string>();
   for (const product of dataSet.products) {
     const { data: productData, error: productError } = await supabase.from('products').insert({
-      store_brand_id: restaurantData.id,
+      store_brand_id: storeBrandData.id,
       name: product.name,
       description: product.description,
       price: product.price,
@@ -303,7 +303,7 @@ async function seedDataSet(dataSet: DashboardDataSet, themeLabel: string, skipIf
   const variantIdMap = new Map<string, string>();
   for (const variant of dataSet.adVariants) {
     const { data: variantData, error: variantError } = await supabase.from('ad_variants').insert({
-      store_brand_id: restaurantData.id,
+      store_brand_id: storeBrandData.id,
       product_id: productIdMap.get(variant.productId) || null,
       headline: variant.headline,
       body_text: variant.bodyText,
@@ -370,7 +370,7 @@ async function main() {
     if (shouldClear) {
       await clearDatabase();
     } else {
-      console.log('ℹ️  Running in idempotent mode (existing restaurants will be skipped)');
+      console.log('ℹ️  Running in idempotent mode (existing store brands will be skipped)');
       console.log('   Use --clear flag to clear database before seeding\n');
     }
 
@@ -454,11 +454,11 @@ async function main() {
       }
     }
 
-    const successfulRestaurants = 2 + dataSets.filter(d => d.data !== null).length;
+    const successfulStoreBrands = 2 + dataSets.filter(d => d.data !== null).length;
     
     console.log('✨ Database seeding complete!\n');
     console.log('📊 Summary:');
-    console.log(`   - ${successfulRestaurants} restaurants processed`);
+    console.log(`   - ${successfulStoreBrands} store brands processed`);
     console.log(`   - All products, locations, and ad variants imported`);
     console.log('\n✅ You can now start the app with: npm run dev');
   } catch (error) {
@@ -468,4 +468,3 @@ async function main() {
 }
 
 main();
-
