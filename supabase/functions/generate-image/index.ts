@@ -20,9 +20,18 @@ async function fetchImageAsBase64(imageUrl: string): Promise<{ data: string; mim
       throw new Error(`Failed to fetch image: ${response.statusText}`);
     }
     
-    const blob = await response.blob();
-    const arrayBuffer = await blob.arrayBuffer();
-    const base64 = btoa(String.fromCharCode(...new Uint8Array(arrayBuffer)));
+    const arrayBuffer = await response.arrayBuffer();
+    const uint8Array = new Uint8Array(arrayBuffer);
+    
+    // Convert to base64 in chunks to avoid stack overflow
+    let base64 = '';
+    const chunkSize = 0x8000; // 32KB chunks
+    for (let i = 0; i < uint8Array.length; i += chunkSize) {
+      const chunk = uint8Array.subarray(i, i + chunkSize);
+      base64 += String.fromCharCode.apply(null, Array.from(chunk));
+    }
+    base64 = btoa(base64);
+    
     const mimeType = response.headers.get('content-type') || 'image/jpeg';
     
     return { data: base64, mimeType };
@@ -157,8 +166,8 @@ Style: Modern, clean, commercial advertising aesthetic optimized for ${aspectRat
     const requestBody = {
       contents: [{ parts }],
       generationConfig: {
-        response_modalities: ['image'],
-        media_resolution: aspectRatio,
+        // Request image output from Gemini; aspect ratio guidance is provided in the prompt
+        responseModalities: ['IMAGE'],
       },
     };
 
