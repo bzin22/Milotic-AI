@@ -53,7 +53,7 @@ interface VariantOption {
   rationale: string;
 }
 
-const MODEL = 'gpt-4o-mini';
+const MODEL = 'gpt-5';
 const MAX_OUTPUT_TOKENS = 1600;
 const VARIANT_INSTRUCTIONS = `You are an expert advertising strategist creating cohesive digital signage campaigns for adaptive smart displays. Produce commercially polished, on-brand ad concepts that strictly match the requested JSON schema. Ensure every variant includes a text-free hero image description, compelling copy, high-contrast color pairing, and contextually sound trigger rules. Never include placeholder text or deviate from the schema.`;
 
@@ -148,7 +148,10 @@ Deployment Context:
 - Text overlay appears at the bottom 30% of the image as a gradient from the backgroundColor.
 - Prioritize polished retail imagery with the product as the hero subject.
 - Align trigger logic with Reframe schema (weather, temperatureMin/Max, timeOfDay, audience, eventType).
-${contextHints}${themeGuidelines}${customInstructions}
+${contextHints}
+
+It's very important that you also follow any custom guidelines the user has provided (included below if any):
+${themeGuidelines}${customInstructions}
 
 Task:
 Produce ${count} distinct ad variant option${count > 1 ? 's' : ''} that satisfy every schema field with production-ready detail. Each variant must feel unique yet consistent with the brand voice. Align trigger logic with the Reframe schema (weather, temperature ranges, humidity, windSpeed, timeOfDay, audience, eventType, footTraffic, tags) so each option is deployable without manual editing.
@@ -188,8 +191,8 @@ Return a JSON object with a "variants" array containing ${count} variant objects
           },
         ],
         response_format: { type: 'json_object' },
-        temperature: 0.9,
-        max_tokens: MAX_OUTPUT_TOKENS,
+        max_completion_tokens: MAX_OUTPUT_TOKENS,
+        reasoning_effort: "minimal"
       }),
     });
 
