@@ -219,6 +219,7 @@ Deployment Context:
 - Text overlay appears at the bottom 30% of the image as a gradient from the backgroundColor.
 - Prioritize polished retail imagery with the product as the hero subject.
 - Align trigger logic with Reframe schema (weather, temperatureMin/Max, timeOfDay, audience, eventType).
+${contextHints}
 
 It's very important that you also follow any custom guidelines the user has provided (included below if any):
 ${themeGuidelines}${customInstructions}

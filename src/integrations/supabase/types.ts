@@ -30,9 +30,9 @@ export type Database = {
           priority: number | null
           product_id: string
           rationale: string
-          store_brand_id: string
           scheduled_for: string | null
           status: string
+          store_brand_id: string
           triggers: Json | null
           updated_at: string | null
         }
@@ -51,9 +51,9 @@ export type Database = {
           priority?: number | null
           product_id: string
           rationale: string
-          store_brand_id: string
           scheduled_for?: string | null
           status: string
+          store_brand_id: string
           triggers?: Json | null
           updated_at?: string | null
         }
@@ -72,9 +72,9 @@ export type Database = {
           priority?: number | null
           product_id?: string
           rationale?: string
-          store_brand_id?: string
           scheduled_for?: string | null
           status?: string
+          store_brand_id?: string
           triggers?: Json | null
           updated_at?: string | null
         }
@@ -212,10 +212,10 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "devices_restaurant_id_fkey"
-            columns: ["restaurant_id"]
+            foreignKeyName: "devices_store_brand_id_fkey"
+            columns: ["store_brand_id"]
             isOneToOne: false
-            referencedRelation: "restaurants"
+            referencedRelation: "store_brands"
             referencedColumns: ["id"]
           },
         ]
@@ -527,6 +527,45 @@ export type Database = {
           },
         ]
       }
+      store_brand_admins: {
+        Row: {
+          created_at: string | null
+          is_primary_owner: boolean | null
+          role: string
+          store_brand_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          is_primary_owner?: boolean | null
+          role: string
+          store_brand_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          is_primary_owner?: boolean | null
+          role?: string
+          store_brand_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_brand_admins_store_brand_id_fkey"
+            columns: ["store_brand_id"]
+            isOneToOne: false
+            referencedRelation: "store_brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "store_brand_admins_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       store_brands: {
         Row: {
           brand_name: string
@@ -571,14 +610,58 @@ export type Database = {
           },
         ]
       }
+      style_references: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          id: string
+          image_url: string
+          name: string
+          store_brand_id: string
+          tags: string[] | null
+          thumbnail_url: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_url: string
+          name: string
+          store_brand_id: string
+          tags?: string[] | null
+          thumbnail_url?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string
+          name?: string
+          store_brand_id?: string
+          tags?: string[] | null
+          thumbnail_url?: string | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "style_references_store_brand_id_fkey"
+            columns: ["store_brand_id"]
+            isOneToOne: false
+            referencedRelation: "store_brands"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       users: {
         Row: {
           created_at: string | null
           email: string
           id: string
           name: string
-          store_brand_id: string | null
           role: string
+          store_brand_id: string | null
           updated_at: string | null
         }
         Insert: {
@@ -586,8 +669,8 @@ export type Database = {
           email: string
           id: string
           name: string
-          store_brand_id?: string | null
           role: string
+          store_brand_id?: string | null
           updated_at?: string | null
         }
         Update: {
@@ -595,8 +678,8 @@ export type Database = {
           email?: string
           id?: string
           name?: string
-          store_brand_id?: string | null
           role?: string
+          store_brand_id?: string | null
           updated_at?: string | null
         }
         Relationships: [
@@ -632,50 +715,6 @@ export type Database = {
           name?: string | null
         }
         Relationships: []
-      }
-      style_references: {
-        Row: {
-          id: string
-          store_brand_id: string
-          name: string
-          description: string | null
-          image_url: string
-          thumbnail_url: string | null
-          tags: string[]
-          created_at: string
-          updated_at: string | null
-        }
-        Insert: {
-          id?: string
-          store_brand_id: string
-          name: string
-          description?: string | null
-          image_url: string
-          thumbnail_url?: string | null
-          tags?: string[]
-          created_at?: string
-          updated_at?: string | null
-        }
-        Update: {
-          id?: string
-          store_brand_id?: string
-          name?: string
-          description?: string | null
-          image_url?: string
-          thumbnail_url?: string | null
-          tags?: string[]
-          created_at?: string
-          updated_at?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "style_references_store_brand_id_fkey"
-            columns: ["store_brand_id"]
-            isOneToOne: false
-            referencedRelation: "store_brands"
-            referencedColumns: ["id"]
-          }
-        ]
       }
     }
     Views: {
@@ -717,7 +756,33 @@ export type Database = {
       }
     }
     Functions: {
-      current_user_restaurant_id: { Args: never; Returns: string }
+      create_store_brand_with_owner: {
+        Args: {
+          p_brand_name: string
+          p_logo_url?: string
+          p_name: string
+          p_owner_id: string
+          p_settings?: Json
+        }
+        Returns: {
+          brand_name: string
+          created_at: string | null
+          id: string
+          is_active: boolean | null
+          logo_url: string | null
+          name: string
+          owner_id: string | null
+          settings: Json | null
+          updated_at: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "store_brands"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      current_user_store_brand_id: { Args: never; Returns: string }
       get_user_role: { Args: never; Returns: string }
       is_super_admin: { Args: never; Returns: boolean }
       refresh_ad_stats: { Args: never; Returns: undefined }
