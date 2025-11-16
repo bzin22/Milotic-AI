@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 
 import {
   ArrowRight,
+  Check,
   CloudSun,
   Gauge,
   MapPin,
@@ -21,6 +22,7 @@ const navLinks = [
   { label: 'Platform', href: '#platform' },
   { label: 'Features', href: '#features' },
   { label: 'Daily rhythm', href: '#daily-rhythm' },
+  { label: 'Pricing', href: '#pricing' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -102,6 +104,48 @@ const schedule = [
       { label: 'Trigger', value: 'Evening commuter surge' },
       { label: 'Countdown', value: '4 hours' },
     ],
+  },
+]
+
+const pricingPlans = [
+  {
+    name: 'Starter',
+    price: '$200',
+    period: 'mo per storefront',
+    bestFor: 'Single location storefronts & first-time users',
+    features: [
+      '1x Reframe unit',
+      'AI-powered content that adapts to real-world data',
+      '30 custom ads generated per month',
+      'Works 24/7, rain or shine',
+      'Setup & training included',
+    ],
+    outcomes: [
+      'Increased foot traffic during slow hours',
+      'Better conversion on promotions',
+      'Real-time adaptation to weather & time',
+    ],
+    popular: false,
+  },
+  {
+    name: 'Premium',
+    price: '$500',
+    period: 'mo per storefront',
+    bestFor: 'Growing chains with multiple locations',
+    features: [
+      'Everything in Starter, plus:',
+      'Unlimited custom ad generation',
+      'Custom integration for POS & inventory tracking',
+      'Performance analytics & insights',
+      'A/B testing for your best offers',
+      'Priority phone & email support',
+    ],
+    outcomes: [
+      'Data-driven optimization',
+      'Maximum ROI on promotions',
+      'Scalability across locations',
+    ],
+    popular: true,
   },
 ]
 
@@ -598,6 +642,114 @@ export function LandingPage() {
                 ) : null}
               </div>
             ))}
+          </div>
+        </section>
+
+        <section id="pricing" className="mt-24 space-y-12 scroll-mt-32">
+          <div className="text-center space-y-4">
+            <p className="text-xs uppercase tracking-[0.32em] text-black/40">
+              Simple, transparent pricing
+            </p>
+            <h3 className="font-display text-3xl font-semibold text-charcoal sm:text-[40px] sm:leading-[1.1]">
+              Choose the plan that fits your business
+            </h3>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            {pricingPlans.map((plan) => (
+              <div
+                key={plan.name}
+                className={`group relative flex flex-col overflow-hidden rounded-[32px] border p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl ${
+                  plan.popular
+                    ? 'border-amber bg-gradient-to-br from-white via-white to-amber/5 shadow-xl'
+                    : 'border-black/10 bg-white/80 backdrop-blur hover:border-black/20'
+                }`}
+              >
+                {plan.popular && (
+                  <div className="absolute right-6 top-6">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber to-amber/80 px-3 py-1 text-xs font-medium text-white shadow-lg">
+                      <Sparkles className="h-3 w-3" />
+                      Most Popular
+                    </span>
+                  </div>
+                )}
+
+                <div className="space-y-6">
+                  <div>
+                    <h4 className="font-display text-2xl font-semibold text-charcoal">
+                      {plan.name}
+                    </h4>
+                    <p className="mt-2 text-sm text-black/60">
+                      {plan.bestFor}
+                    </p>
+                  </div>
+
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-display text-5xl font-semibold text-charcoal">
+                      {plan.price}
+                    </span>
+                    <span className="text-lg text-black/50">/{plan.period}</span>
+                  </div>
+
+                  <Button
+                    asChild
+                    variant={plan.popular ? 'default' : 'default'}
+                    className={`w-full rounded-full py-6 text-base ${
+                      plan.popular
+                        ? 'bg-gradient-to-r from-amber to-amber/90 text-white shadow-lg hover:shadow-xl hover:from-amber/90 hover:to-amber/80'
+                        : 'bg-gradient-to-r from-charcoal to-black/90 text-white shadow-lg hover:shadow-xl'
+                    }`}
+                  >
+                    <a href="#contact">Get Started</a>
+                  </Button>
+
+                  <div className="space-y-6 pt-4">
+                    <div>
+                      <p className="text-xs uppercase tracking-[0.26em] text-black/40 mb-4">
+                        What you get
+                      </p>
+                      <ul className="space-y-3">
+                        {plan.features.map((feature) => (
+                          <li
+                            key={feature}
+                            className="flex items-start gap-3 text-sm text-black/70"
+                          >
+                            <Check className="h-5 w-5 shrink-0 text-amber mt-0.5" />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="rounded-2xl border border-black/10 bg-black/[0.02] p-5">
+                      <p className="text-xs uppercase tracking-[0.26em] text-black/40 mb-3">
+                        What you'll see
+                      </p>
+                      <ul className="space-y-2">
+                        {plan.outcomes.map((outcome) => (
+                          <li
+                            key={outcome}
+                            className="flex items-start gap-2 text-sm text-black/70"
+                          >
+                            <span className="text-amber">•</span>
+                            <span>{outcome}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-[32px] border border-black/10 bg-white/80 p-8 text-center backdrop-blur">
+            <p className="text-sm text-black/70">
+              Every plan includes <span className="font-semibold text-charcoal">free installation, hardware, and a 14-day risk-free trial</span>.
+            </p>
+            <p className="mt-3 text-sm text-black/60">
+              Not sure which plan? <a href="#contact" className="font-medium text-charcoal underline decoration-amber decoration-2 underline-offset-2 hover:text-amber transition-colors">Talk to us</a> — we'll help you choose. Multi-location pricing available.
+            </p>
           </div>
         </section>
 
