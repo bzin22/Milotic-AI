@@ -571,50 +571,6 @@ export type Database = {
           },
         ]
       }
-      style_references: {
-        Row: {
-          created_at: string | null
-          description: string | null
-          id: string
-          image_url: string
-          name: string
-          restaurant_id: string
-          tags: string[] | null
-          thumbnail_url: string | null
-          updated_at: string | null
-        }
-        Insert: {
-          created_at?: string | null
-          description?: string | null
-          id?: string
-          image_url: string
-          name: string
-          restaurant_id: string
-          tags?: string[] | null
-          thumbnail_url?: string | null
-          updated_at?: string | null
-        }
-        Update: {
-          created_at?: string | null
-          description?: string | null
-          id?: string
-          image_url?: string
-          name?: string
-          restaurant_id?: string
-          tags?: string[] | null
-          thumbnail_url?: string | null
-          updated_at?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "style_references_restaurant_id_fkey"
-            columns: ["restaurant_id"]
-            isOneToOne: false
-            referencedRelation: "restaurants"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       users: {
         Row: {
           created_at: string | null
