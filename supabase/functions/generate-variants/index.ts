@@ -85,21 +85,28 @@ serve(async (req) => {
       throw new Error('OPENAI_API_KEY not configured in Supabase secrets');
     }
 
-    const authHeader = req.headers.get('Authorization');
-    if (!authHeader) {
-      throw new Error('Missing authorization header');
-    }
-
+    // Create Supabase client
     const supabaseClient = createClient(
       Deno.env.get('SUPABASE_URL') ?? '',
-      Deno.env.get('SUPABASE_ANON_KEY') ?? '',
-      { global: { headers: { Authorization: authHeader } } }
+      Deno.env.get('SUPABASE_ANON_KEY') ?? ''
     );
 
-    const { data: { user } } = await supabaseClient.auth.getUser();
-    if (!user) {
+    // Authenticate user
+    const authHeader = req.headers.get('Authorization');
+    if (!authHeader) {
+      throw new Error('Authorization header required');
+    }
+
+    const token = authHeader.replace('Bearer ', '');
+    const { data: userData, error: userError } = await supabaseClient.auth.getUser(token);
+    
+    if (userError || !userData.user) {
+      console.error('Auth error:', userError);
       throw new Error('Unauthorized');
     }
+
+    const user = userData.user;
+    console.log('Variant generation request from user:', user.email);
 
     const {
       product,
@@ -199,11 +206,27 @@ Return a JSON object with a "variants" array containing ${count} variant objects
     }
 
     const parsed = JSON.parse(content);
-    const variants = parsed.variants || [];
+    const rawVariants = parsed.variants || [];
 
-    if (variants.length === 0) {
+    if (rawVariants.length === 0) {
       throw new Error('No variants generated');
     }
+
+    // Normalize the variants to ensure arrays are arrays
+    const variants = rawVariants.map((variant: any) => ({
+      ...variant,
+      triggers: {
+        weather: Array.isArray(variant.triggers?.weather) ? variant.triggers.weather : undefined,
+        temperature: variant.triggers?.temperature || undefined,
+        humidity: variant.triggers?.humidity || undefined,
+        windSpeed: variant.triggers?.windSpeed || undefined,
+        timeOfDay: Array.isArray(variant.triggers?.timeOfDay) ? variant.triggers.timeOfDay : undefined,
+        audience: Array.isArray(variant.triggers?.audience) ? variant.triggers.audience : undefined,
+        eventType: Array.isArray(variant.triggers?.eventType) ? variant.triggers.eventType : undefined,
+        footTraffic: Array.isArray(variant.triggers?.footTraffic) ? variant.triggers.footTraffic : undefined,
+        tags: Array.isArray(variant.triggers?.tags) ? variant.triggers.tags : undefined,
+      },
+    }));
 
     console.log(`Successfully generated ${variants.length} variant(s)`);
 
