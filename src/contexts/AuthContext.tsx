@@ -4,8 +4,7 @@ import type { User as SupabaseUser, Session, AuthError } from '@supabase/supabas
 import { supabase } from '../integrations/supabase/client'
 import { useAtom } from 'jotai'
 import { currentUserAtom } from '../store/atoms'
-import type { User, UserRole, StoreBrand } from '../types/dashboard'
-import type { Database } from '../integrations/supabase/types'
+import type { User, UserRole } from '../types/dashboard'
 
 interface AuthContextType {
   user: SupabaseUser | null
@@ -26,205 +25,56 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true)
   const [, setCurrentUser] = useAtom(currentUserAtom)
 
-  useEffect(() => {
-    // Get initial session
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session)
-      setUser(session?.user ?? null)
-      if (session?.user) {
-        fetchUserProfile(session.user.id)
-      } else {
-        setCurrentUser(null)
-      }
-      setLoading(false)
-    })
+  const extractUserProfile = useCallback((authUser: SupabaseUser | null): User | null => {
+    if (!authUser) return null
 
-    // Listen for auth changes
+    const metadata = authUser.user_metadata || {}
+    
+    return {
+      id: authUser.id,
+      name: metadata.name || authUser.email?.split('@')[0] || 'User',
+      email: authUser.email || '',
+      role: (metadata.role as UserRole) || DEFAULT_ROLE,
+      storeBrandId: metadata.store_brand_id || undefined,
+      storeBrand: undefined,
+    }
+  }, [])
+
+  useEffect(() => {
+    // Set up auth state listener
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (_event, session) => {
-      setSession(session)
-      setUser(session?.user ?? null)
-      if (session?.user) {
-        await fetchUserProfile(session.user.id)
+    } = supabase.auth.onAuthStateChange((_event, currentSession) => {
+      setSession(currentSession)
+      setUser(currentSession?.user ?? null)
+      
+      if (currentSession?.user) {
+        const profile = extractUserProfile(currentSession.user)
+        setCurrentUser(profile)
       } else {
         setCurrentUser(null)
       }
+    })
+
+    // Get initial session
+    supabase.auth.getSession().then(({ data: { session: currentSession } }) => {
+      setSession(currentSession)
+      setUser(currentSession?.user ?? null)
+      
+      if (currentSession?.user) {
+        const profile = extractUserProfile(currentSession.user)
+        setCurrentUser(profile)
+      } else {
+        setCurrentUser(null)
+      }
+      
+      setLoading(false)
+    }).catch(() => {
       setLoading(false)
     })
 
     return () => subscription.unsubscribe()
-  }, [setCurrentUser])
-
-  async function fetchUserProfile(userId: string) {
-    try {
-      console.log('🔍 [AuthContext] Fetching user profile for:', userId)
-      
-      // Add timeout to prevent hanging on RLS policy issues
-      const timeoutMs = 10000; // 10 second timeout
-      const timeoutPromise = new Promise((_, reject) => {
-        setTimeout(() => reject(new Error('User profile query timed out after 10 seconds')), timeoutMs);
-      });
-      
-      // First, fetch just the user data (no joins to avoid circular RLS dependencies)
-      const queryPromise = supabase
-        .from('users')
-        .select('*')
-        .eq('id', userId)
-        .maybeSingle();
-      
-      let userData: any = null;
-      let userError: any = null;
-      
-      try {
-        const result = await Promise.race([
-          queryPromise,
-          timeoutPromise
-        ]) as Awaited<typeof queryPromise>;
-        userData = result.data;
-        userError = result.error;
-      } catch (error: any) {
-        console.error('❌ [AuthContext] Query timeout or error:', error.message)
-        console.warn('⚠️ [AuthContext] Unable to fetch user profile due to timeout/error')
-        console.warn('⚠️ [AuthContext] This likely means RLS policies are blocking or hanging')
-        console.warn('⚠️ [AuthContext] User may need to be created in database first')
-        
-        // Set a minimal user profile to allow the app to function
-        // The user will need to sign out and back in to fix this
-        setCurrentUser(null);
-        setLoading(false);
-        return;
-      }
-
-      if (userError) {
-        console.error('❌ [AuthContext] Error fetching user profile:', userError)
-        console.error('❌ [AuthContext] Error code:', userError.code)
-        console.error('❌ [AuthContext] Error details:', userError.details)
-        throw userError
-      }
-
-      if (!userData) {
-        console.warn('⚠️ [AuthContext] No user profile found, attempting to create it...')
-        
-        // Get the auth user to create a profile
-        const { data: { user: authUser } } = await supabase.auth.getUser()
-        
-        if (authUser) {
-          console.log('🔍 [AuthContext] Creating new user profile for:', authUser.email)
-          
-          // Manually create the user profile if trigger didn't work
-          const { data: newUserData, error: insertError } = await supabase
-            .from('users')
-            .insert({
-              id: authUser.id,
-              email: authUser.email ?? '',
-              name: authUser.user_metadata?.name || authUser.email?.split('@')[0] || 'User',
-              role: DEFAULT_ROLE
-            })
-            .select()
-            .single()
-          
-          if (insertError) {
-            console.error('❌ [AuthContext] Error creating user profile:', insertError)
-            throw insertError
-          }
-          
-          const newUserStoreBrandId = (newUserData as { store_brand_id?: string | null }).store_brand_id
-          console.log('✅ [AuthContext] Created user profile:', {
-            id: newUserData.id,
-            email: newUserData.email,
-            role: newUserData.role,
-            store_brand_id: newUserStoreBrandId ?? null,
-          })
-          
-          const userProfile: User = {
-            id: newUserData.id,
-            name: newUserData.name,
-            email: newUserData.email,
-            role: newUserData.role as UserRole,
-            storeBrandId: newUserStoreBrandId || undefined,
-            storeBrand: undefined,
-          }
-          
-          console.log('✅ [AuthContext] Set current user:', {
-            id: userProfile.id,
-            email: userProfile.email,
-            role: userProfile.role,
-          })
-          
-          setCurrentUser(userProfile)
-          return
-        }
-        
-        // If we can't create the profile, set null and return
-        console.warn('⚠️ [AuthContext] Could not create user profile, setting currentUser to null')
-        setCurrentUser(null)
-        return
-      }
-
-      const userStoreBrandId = (userData as { store_brand_id?: string | null }).store_brand_id
-      console.log('✅ [AuthContext] User profile data:', {
-        id: userData.id,
-        email: userData.email,
-        role: userData.role,
-        store_brand_id: userStoreBrandId ?? null,
-      })
-
-      // Test get_user_role() function to verify RLS policy check
-      const { data: roleTest, error: roleError } = await supabase.rpc('get_user_role' as never)
-      console.log('🔍 [AuthContext] get_user_role() test:', roleTest)
-      if (roleError) {
-        console.error('❌ [AuthContext] get_user_role() error:', roleError)
-      }
-
-      // Then fetch store brand separately if user has one
-      const normalizedStoreBrandId = userStoreBrandId || null
-      let storeBrandRecord: StoreBrand | undefined
-
-      const mapStoreBrandRow = (row: Database['public']['Tables']['store_brands']['Row']): StoreBrand => ({
-        id: row.id,
-        name: row.name,
-        brandName: row.brand_name,
-        logoUrl: row.logo_url || '',
-        ownerId: row.owner_id || '',
-        isActive: row.is_active ?? true,
-        createdAt: new Date(row.created_at ?? Date.now()),
-        settings: (row.settings as StoreBrand['settings']) || undefined,
-      })
-
-      if (normalizedStoreBrandId) {
-        console.log('🔍 [AuthContext] Fetching store brand:', normalizedStoreBrandId)
-        const { data: storeBrandData, error: storeBrandError } = await supabase
-          .from('store_brands')
-          .select('*')
-          .eq('id', normalizedStoreBrandId)
-          .maybeSingle<Database['public']['Tables']['store_brands']['Row']>()
-
-        if (storeBrandError) {
-          console.error('❌ [AuthContext] Error fetching store brand:', storeBrandError)
-        } else if (storeBrandData) {
-          storeBrandRecord = mapStoreBrandRow(storeBrandData)
-          console.log('✅ [AuthContext] Loaded store brand:', storeBrandData.brand_name)
-        }
-      }
-
-      const userProfile: User = {
-        id: userData.id,
-        name: userData.name,
-        email: userData.email,
-        role: userData.role as UserRole,
-        storeBrandId: normalizedStoreBrandId || undefined,
-        storeBrand: storeBrandRecord || undefined,
-      }
-      
-      console.log('✅ [AuthContext] Set current user with role:', userProfile.role)
-      setCurrentUser(userProfile)
-    } catch (error) {
-      console.error('❌ [AuthContext] Error in fetchUserProfile:', error)
-      console.error('❌ [AuthContext] Full error details:', JSON.stringify(error, null, 2))
-      setCurrentUser(null)
-    }
-  }
+  }, [extractUserProfile, setCurrentUser])
 
   const signIn = async (email: string, password: string) => {
     const { error } = await supabase.auth.signInWithPassword({
@@ -241,6 +91,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       options: {
         data: {
           name,
+          role: DEFAULT_ROLE,
         },
       },
     })
