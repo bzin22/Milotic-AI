@@ -136,7 +136,6 @@ const pricingPlans = [
       'Custom integration for POS & inventory tracking',
       'Performance analytics & insights',
       'A/B testing for your best offers',
-      'Priority phone & email support',
     ],
     outcomes: [
       'Data-driven optimization',
