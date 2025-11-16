@@ -63,7 +63,7 @@ export async function createStyleReference(
     imageUrl: styleRef.image_url,
     thumbnailUrl: styleRef.thumbnail_url || undefined,
     tags: styleRef.tags || [],
-    createdAt: new Date(styleRef.created_at),
+    createdAt: new Date(styleRef.created_at || new Date()),
   };
 }
 
@@ -90,7 +90,7 @@ export async function fetchStyleReferences(storeBrandId: string): Promise<StyleR
     imageUrl: ref.image_url,
     thumbnailUrl: ref.thumbnail_url || undefined,
     tags: ref.tags || [],
-    createdAt: new Date(ref.created_at),
+    createdAt: new Date(ref.created_at || new Date()),
   }));
 }
 
@@ -129,7 +129,7 @@ export async function updateStyleReference(
     imageUrl: data.image_url,
     thumbnailUrl: data.thumbnail_url || undefined,
     tags: data.tags || [],
-    createdAt: new Date(data.created_at),
+    createdAt: new Date(data.created_at || new Date()),
   };
 }
 
