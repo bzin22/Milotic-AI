@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { X, ZoomIn, RefreshCw, Palette } from 'lucide-react'
-import type { AdVariant } from '../types/dashboard'
-import { useSetAtom, useAtomValue } from 'jotai'
-import { adVariantsAtom, developerModeAtom } from '../store/atoms'
+import type { AdVariant, StoreBrand } from '../types/dashboard'
+import { useAtomValue } from 'jotai'
+import { developerModeAtom, currentStoreBrandAtom } from '../store/atoms'
 import { generateImageFromDescription } from '../services/geminiService'
 import { toast } from 'sonner'
 import { Switch } from './ui/switch'
+import { useSupabaseAdVariants } from '../hooks/useSupabaseAdVariants'
 
 function buildOverlayGradient(color: string) {
   return `linear-gradient(to top, ${color}e6 0%, ${color}cc 60%, ${color}00 100%)`;
@@ -14,24 +15,31 @@ function buildOverlayGradient(color: string) {
 interface AdVariantPreviewModalProps {
   variant: AdVariant | null
   onClose: () => void
+  storeBrand?: StoreBrand | null
 }
 
-export function AdVariantPreviewModal({ variant, onClose }: AdVariantPreviewModalProps) {
+export function AdVariantPreviewModal({ variant, onClose, storeBrand: propStoreBrand }: AdVariantPreviewModalProps) {
   const [showImageExpanded, setShowImageExpanded] = useState(false)
   const [isRegenerating, setIsRegenerating] = useState(false)
   const [screenshotMode, setScreenshotMode] = useState(false)
-  const setAdVariants = useSetAtom(adVariantsAtom)
+  const { updateVariant } = useSupabaseAdVariants()
   const developerMode = useAtomValue(developerModeAtom)
+  const currentStoreBrand = useAtomValue(currentStoreBrandAtom)
+  
+  // Use prop storeBrand if provided, otherwise use current store brand from atom
+  const storeBrand = propStoreBrand || currentStoreBrand
   
   if (!variant) return null
+  
+  // Use variant fonts if set, otherwise fall back to store brand fonts
+  const titleFont = variant.titleFont || storeBrand?.settings?.titleFont || 'var(--font-display)'
+  const bodyFont = variant.bodyFont || storeBrand?.settings?.bodyFont || 'inherit'
 
   const handleRegenerateImage = async () => {
     setIsRegenerating(true)
     try {
       const newImageUrl = await generateImageFromDescription(variant.imageDescription, '16:9')
-      setAdVariants((prev) =>
-        prev.map((v) => (v.id === variant.id ? { ...v, imageUrl: newImageUrl } : v))
-      )
+      await updateVariant(variant.id, { imageUrl: newImageUrl })
       toast.success('Image regenerated successfully!')
     } catch (error) {
       console.error('Failed to regenerate image:', error)
@@ -98,7 +106,7 @@ export function AdVariantPreviewModal({ variant, onClose }: AdVariantPreviewModa
                         className="font-display text-lg font-semibold leading-tight line-clamp-2"
                         style={{ 
                           color: variant.fontColor,
-                          fontFamily: variant.titleFont || 'var(--font-display)'
+                          fontFamily: titleFont
                         }}
                       >
                         {variant.headline}
@@ -108,7 +116,7 @@ export function AdVariantPreviewModal({ variant, onClose }: AdVariantPreviewModa
                         style={{ 
                           color: variant.fontColor, 
                           opacity: 0.9,
-                          fontFamily: variant.bodyFont || 'inherit'
+                          fontFamily: bodyFont
                         }}
                       >
                         {variant.bodyText}

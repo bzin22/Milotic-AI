@@ -2,7 +2,7 @@ import { useAtomValue } from 'jotai';
 import { Target, CheckCircle2, RefreshCw, Monitor } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { deployedAdVariantsAtom, currentLocationDeploymentsAtom, deviceAdsAtLocationAtom, devicesAtLocationAtom } from '../store/selectors';
-import { selectedLocationAtom } from '../store/atoms';
+import { selectedLocationAtom, currentStoreBrandAtom } from '../store/atoms';
 import type { SignFace } from '../types/dashboard';
 import { PortraitCard } from './PortraitCard';
 import { Button } from './ui/button';
@@ -18,6 +18,7 @@ export function DeployedAdsGrid() {
   const location = useAtomValue(selectedLocationAtom);
   const deviceAds = useAtomValue(deviceAdsAtLocationAtom);
   const devices = useAtomValue(devicesAtLocationAtom);
+  const storeBrand = useAtomValue(currentStoreBrandAtom);
 
   if (!location || deployedVariants.length === 0) {
     return (
@@ -83,6 +84,10 @@ export function DeployedAdsGrid() {
         {deployedVariants.map((variant) => {
           const metrics = getDeploymentMetrics(variant.id);
           const deviceFaceInfo = getDeviceFaceInfo(variant.id);
+          
+          // Use variant fonts if set, otherwise fall back to store brand fonts
+          const titleFont = variant.titleFont || storeBrand?.settings?.titleFont || 'var(--font-display)';
+          const bodyFont = variant.bodyFont || storeBrand?.settings?.bodyFont || 'inherit';
 
           return (
             <div key={variant.id} className="relative">
@@ -123,7 +128,10 @@ export function DeployedAdsGrid() {
                     <div className="mb-2">
                       <h3 
                         className="font-display text-sm font-semibold line-clamp-2 leading-tight"
-                        style={{ color: variant.fontColor }}
+                        style={{ 
+                          color: variant.fontColor,
+                          fontFamily: titleFont
+                        }}
                       >
                       {variant.headline}
                       </h3>
@@ -132,7 +140,11 @@ export function DeployedAdsGrid() {
                     {/* Body Text */}
                     <p 
                       className="text-[11px] line-clamp-1 leading-relaxed mb-2"
-                      style={{ color: variant.fontColor, opacity: 0.85 }}
+                      style={{ 
+                        color: variant.fontColor, 
+                        opacity: 0.85,
+                        fontFamily: bodyFont
+                      }}
                     >
                       {variant.bodyText}
                     </p>

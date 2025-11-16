@@ -119,7 +119,7 @@ export async function uploadAssetToStorage(
   const filePath = `${storeBrandSlug}/${fileName}`;
 
   const { data, error } = await supabase.storage
-    .from('product-assets')
+    .from('store-brand-assets')
     .upload(filePath, file, {
       cacheControl: '3600',
       upsert: false,
@@ -132,7 +132,7 @@ export async function uploadAssetToStorage(
 
   const {
     data: { publicUrl },
-  } = supabase.storage.from('product-assets').getPublicUrl(data.path);
+  } = supabase.storage.from('store-brand-assets').getPublicUrl(data.path);
 
   return publicUrl;
 }

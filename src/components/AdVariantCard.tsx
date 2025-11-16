@@ -1,11 +1,10 @@
 import { useState } from 'react'
-import { useSetAtom } from 'jotai'
 import { Trash2, Eye, Sparkles, RefreshCw } from 'lucide-react'
-import type { AdVariant } from '../types/dashboard'
-import { adVariantsAtom, currentLiveAdAtom } from '../store/atoms'
+import type { AdVariant, StoreBrand } from '../types/dashboard'
 import { Button } from './ui/button'
 import { toast } from 'sonner'
 import { generateImageFromDescription } from '../services/geminiService'
+import { useSupabaseAdVariants } from '../hooks/useSupabaseAdVariants'
 
 function buildOverlayGradient(color: string) {
   return `linear-gradient(to top, ${color}e6 0%, ${color}cc 60%, ${color}00 100%)`;
@@ -14,29 +13,25 @@ function buildOverlayGradient(color: string) {
 interface AdVariantCardProps {
   variant: AdVariant
   onPreview: (variant: AdVariant) => void
+  storeBrand?: StoreBrand | null
 }
 
-export function AdVariantCard({ variant, onPreview }: AdVariantCardProps) {
-  const setAdVariants = useSetAtom(adVariantsAtom)
-  const setCurrentLiveAd = useSetAtom(currentLiveAdAtom)
+export function AdVariantCard({ variant, onPreview, storeBrand }: AdVariantCardProps) {
+  const { deleteVariant, setVariantLive, updateVariantStatus, updateVariant } = useSupabaseAdVariants()
   const [isRegenerating, setIsRegenerating] = useState(false)
   const isLive = variant.status === 'live'
   const isPublished = variant.status === 'published'
+  
+  // Use variant fonts if set, otherwise fall back to store brand fonts
+  const titleFont = variant.titleFont || storeBrand?.settings?.titleFont || 'var(--font-display)'
+  const bodyFont = variant.bodyFont || storeBrand?.settings?.bodyFont || 'inherit'
 
-  const handleDelete = () => {
-    setAdVariants((prev) => prev.filter((v) => v.id !== variant.id))
-    toast.success('Deleted')
+  const handleDelete = async () => {
+    await deleteVariant(variant.id)
   }
 
-  const handleMakeLive = () => {
-    setAdVariants((prev) =>
-      prev.map((v) => ({
-        ...v,
-        status: v.id === variant.id ? ('live' as const) : v.status === 'live' ? ('published' as const) : v.status,
-      }))
-    )
-    setCurrentLiveAd(variant)
-    toast.success(`${variant.headline} is now live!`)
+  const handleMakeLive = async () => {
+    await setVariantLive(variant.id)
   }
 
   const getStatusInfo = () => {
@@ -48,37 +43,27 @@ export function AdVariantCard({ variant, onPreview }: AdVariantCardProps) {
 
   const statusInfo = getStatusInfo()
 
-  const handleSetScheduled = () => {
+  const handleSetScheduled = async () => {
     // For demo purposes, set to scheduled status
     // In production, this would open a date/time picker
     const scheduledTime = new Date(Date.now() + 60 * 60 * 1000) // 1 hour from now
-    setAdVariants((prev) =>
-      prev.map((v) => (v.id === variant.id ? { ...v, status: 'scheduled' as const, scheduledFor: scheduledTime } : v))
-    )
-    toast.success('Scheduled for later')
+    await updateVariantStatus(variant.id, 'scheduled')
+    await updateVariant(variant.id, { scheduledFor: scheduledTime })
   }
 
-  const handleSetPublished = () => {
-    setAdVariants((prev) =>
-      prev.map((v) => (v.id === variant.id ? { ...v, status: 'published' as const } : v))
-    )
-    toast.success('Published')
+  const handleSetPublished = async () => {
+    await updateVariantStatus(variant.id, 'published')
   }
 
-  const handleSetDraft = () => {
-    setAdVariants((prev) =>
-      prev.map((v) => (v.id === variant.id ? { ...v, status: 'draft' as const } : v))
-    )
-    toast.success('Moved to draft')
+  const handleSetDraft = async () => {
+    await updateVariantStatus(variant.id, 'draft')
   }
 
   const handleRegenerateImage = async () => {
     setIsRegenerating(true)
     try {
       const newImageUrl = await generateImageFromDescription(variant.imageDescription, '16:9')
-      setAdVariants((prev) =>
-        prev.map((v) => (v.id === variant.id ? { ...v, imageUrl: newImageUrl } : v))
-      )
+      await updateVariant(variant.id, { imageUrl: newImageUrl })
       toast.success('Image regenerated successfully!')
     } catch (error) {
       console.error('Failed to regenerate image:', error)
@@ -127,7 +112,7 @@ export function AdVariantCard({ variant, onPreview }: AdVariantCardProps) {
               className="font-display text-base font-semibold leading-snug line-clamp-2 mb-1"
               style={{ 
                 color: variant.fontColor,
-                fontFamily: variant.titleFont || 'var(--font-display)'
+                fontFamily: titleFont
               }}
             >
               {variant.headline}
@@ -137,7 +122,7 @@ export function AdVariantCard({ variant, onPreview }: AdVariantCardProps) {
               style={{ 
                 color: variant.fontColor, 
                 opacity: 0.9,
-                fontFamily: variant.bodyFont || 'inherit'
+                fontFamily: bodyFont
               }}
             >
               {variant.bodyText}

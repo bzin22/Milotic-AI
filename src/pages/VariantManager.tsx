@@ -282,6 +282,7 @@ export function VariantManager() {
                   key={variant.id}
                   variant={variant}
                   onPreview={setPreviewVariant}
+                  storeBrand={currentStoreBrand}
                 />
               ))}
             </div>
@@ -290,7 +291,11 @@ export function VariantManager() {
       </div>
 
       {previewVariant && (
-        <AdVariantPreviewModal variant={previewVariant} onClose={() => setPreviewVariant(null)} />
+        <AdVariantPreviewModal 
+          variant={previewVariant} 
+          onClose={() => setPreviewVariant(null)}
+          storeBrand={currentStoreBrand}
+        />
       )}
       
       {showProductSelector && (
