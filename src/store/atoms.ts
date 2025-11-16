@@ -46,8 +46,8 @@ function atomWithStorage<T>(key: string, initialValue: T) {
   );
 }
 
-// User and authentication
-export const currentUserAtom = atom<User | null>(null);
+// User and authentication (persisted to localStorage)
+export const currentUserAtom = atomWithStorage<User | null>('reframe-current-user', null);
 
 // StoreBrand management
 export const allStoreBrandsAtom = atom<StoreBrand[]>([]);

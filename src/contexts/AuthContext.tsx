@@ -23,7 +23,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<SupabaseUser | null>(null)
   const [session, setSession] = useState<Session | null>(null)
   const [loading, setLoading] = useState(true)
-  const [, setCurrentUser] = useAtom(currentUserAtom)
+  const [currentUser, setCurrentUser] = useAtom(currentUserAtom)
   
   // Prevents race condition: onAuthStateChange fires with INITIAL_SESSION event
   // at the same time we call getSession(). Without this flag, fetchUserProfile()
@@ -32,12 +32,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // load and let getSession() handle it, then enable the listener for future events.
   const initialLoadComplete = useRef(false)
 
-  const fetchUserProfile = useCallback(async (authUser: SupabaseUser): Promise<User> => {
+  const fetchUserProfile = useCallback(async (authUser: SupabaseUser, cachedUser: User | null): Promise<User> => {
     const metadata = authUser.user_metadata || {}
     
-    // Fetch user's store_brand_id and role from database with 2s timeout
+    // If we have cached data for this user, use it immediately
+    if (cachedUser && cachedUser.id === authUser.id && cachedUser.role) {
+      console.log('Using cached user profile:', cachedUser.role)
+      return cachedUser
+    }
+    
+    // Fetch user's store_brand_id and role from database with 10s timeout
     const timeout = new Promise<null>((_, reject) => 
-      setTimeout(() => reject(new Error('Query timeout')), 2000)
+      setTimeout(() => reject(new Error('Query timeout')), 10000)
     )
     
     let userData = null
@@ -50,8 +56,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       
       const result = await Promise.race([query, timeout])
       userData = result?.data || null
-    } catch {
+      console.log('Fetched fresh user profile from database:', userData?.role)
+    } catch (error) {
       // Use defaults if query fails or times out
+      console.error('Failed to fetch user data from database, using defaults', error)
     }
     
     return {
@@ -70,7 +78,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     
     if (currentSession?.user) {
       try {
-        const profile = await fetchUserProfile(currentSession.user)
+        const profile = await fetchUserProfile(currentSession.user, currentUser)
         setCurrentUser(profile)
       } catch {
         setCurrentUser(null)
@@ -78,7 +86,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } else {
       setCurrentUser(null)
     }
-  }, [fetchUserProfile, setCurrentUser])
+  }, [fetchUserProfile, setCurrentUser, currentUser])
 
   useEffect(() => {
     // Set up auth state listener FIRST

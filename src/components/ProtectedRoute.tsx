@@ -34,6 +34,7 @@ export function ProtectedRoute({ children, requireStoreBrand = true }: Protected
   const isSuperAdmin = currentUser?.role === 'super-admin'
   
   if (requireStoreBrand && !isOnboardingPage && !isSuperAdmin && !currentUser?.storeBrandId) {
+    console.log('Redirecting to onboarding page because user does not have a store brand', currentUser)
     return <Navigate to="/onboarding" replace />
   }
 
