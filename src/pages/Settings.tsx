@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useAtom, useAtomValue } from 'jotai';
 import { DashboardLayout } from '../components/DashboardLayout';
-import { geminiApiKeyAtom, openaiApiKeyAtom, mapboxApiKeyAtom, developerModeAtom, currentStoreBrandAtom } from '../store/atoms';
-import { Eye, EyeOff, Key, Check, X, Code, Palette } from 'lucide-react';
+import { geminiApiKeyAtom, openaiApiKeyAtom, mapboxApiKeyAtom, developerModeAtom, currentStoreBrandAtom, useClientSideAiAtom, currentUserAtom } from '../store/atoms';
+import { Eye, EyeOff, Key, Check, X, Code, Palette, Cloud } from 'lucide-react';
 import { toast } from 'sonner';
 import { Switch } from '../components/ui/switch';
 import { updateStoreBrandSettings } from '../services/supabase/storeBrandService';
@@ -25,7 +25,11 @@ export function Settings() {
   const [openaiKey, setOpenaiKey] = useAtom(openaiApiKeyAtom);
   const [mapboxKey, setMapboxKey] = useAtom(mapboxApiKeyAtom);
   const [developerMode, setDeveloperMode] = useAtom(developerModeAtom);
+  const [useClientSideAi, setUseClientSideAi] = useAtom(useClientSideAiAtom);
   const currentStoreBrand = useAtomValue(currentStoreBrandAtom);
+  const currentUser = useAtomValue(currentUserAtom);
+  
+  const isSuperAdmin = currentUser?.role === 'super-admin';
 
   const [showGemini, setShowGemini] = useState(false);
   const [showOpenai, setShowOpenai] = useState(false);
@@ -106,13 +110,22 @@ export function Settings() {
     <DashboardLayout title="Settings" subtitle="Configure API keys and preferences" showAutoMode={false}>
       <div className="max-w-4xl mx-auto p-8">
         <div className="bg-white rounded-3xl border border-black/10 shadow-lg p-8">
-          <div className="mb-8">
-            <h2 className="text-2xl font-bold text-charcoal mb-2">API Configuration</h2>
-            <p className="text-black/60">
-              Configure API keys for Gemini, OpenAI, and Mapbox. These keys are stored locally in your browser
-              and will be used if environment variables are not set.
-            </p>
-          </div>
+          {!useClientSideAi && (
+            <div className="mb-8 px-4 py-3 bg-blue-50 border border-blue-200 rounded-xl text-sm text-blue-800">
+              ℹ️ AI generation is running via secure Edge Functions. API keys are stored as Supabase secrets.
+              {isSuperAdmin && ' Enable "Use Client-Side AI" in Developer Settings to configure API keys locally.'}
+            </div>
+          )}
+          
+          {useClientSideAi && (
+            <>
+              <div className="mb-8">
+                <h2 className="text-2xl font-bold text-charcoal mb-2">API Configuration</h2>
+                <p className="text-black/60">
+                  Configure API keys for Gemini, OpenAI, and Mapbox. These keys are stored locally in your browser
+                  and will be used if environment variables are not set.
+                </p>
+              </div>
 
           <div className="space-y-6">
             {/* Gemini API Key */}
@@ -262,6 +275,26 @@ export function Settings() {
               </div>
             </div>
           </div>
+              
+              {/* Action Buttons */}
+              <div className="flex items-center justify-end gap-3 mt-8 pt-6 border-t border-black/10">
+                <button
+                  onClick={handleReset}
+                  disabled={!hasChanges}
+                  className="px-6 py-2.5 rounded-xl border border-black/20 text-charcoal hover:bg-black/5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  Reset
+                </button>
+                <button
+                  onClick={handleSave}
+                  disabled={!hasChanges}
+                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-charcoal to-black text-white hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  Save Changes
+                </button>
+              </div>
+            </>
+          )}
 
           {/* Brand Settings */}
           <div className="mt-8 pt-8 border-t border-black/10">
@@ -380,44 +413,51 @@ export function Settings() {
               Enable additional features for development and testing
             </p>
 
-            <div className="border border-black/10 rounded-2xl p-6 bg-white/50">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center">
-                    <Code className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-charcoal">Developer Mode</h3>
-                    <p className="text-sm text-black/60">Enable screenshot mode in variant generation</p>
+            <div className="space-y-4">
+              {isSuperAdmin && (
+                <div className="border border-black/10 rounded-2xl p-6 bg-white/50">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
+                        <Cloud className="w-5 h-5 text-white" />
+                      </div>
+                      <div>
+                        <h3 className="text-lg font-semibold text-charcoal">Use Client-Side AI</h3>
+                        <p className="text-sm text-black/60">Run AI generation in browser instead of Edge Functions (super-admin only)</p>
+                      </div>
+                    </div>
+                    <Switch
+                      checked={useClientSideAi}
+                      onCheckedChange={(checked) => {
+                        setUseClientSideAi(checked);
+                        toast.success(checked ? 'Client-side AI enabled' : 'Edge Functions enabled');
+                      }}
+                    />
                   </div>
                 </div>
-                <Switch
-                  checked={developerMode}
-                  onCheckedChange={(checked) => {
-                    setDeveloperMode(checked);
-                    toast.success(checked ? 'Developer mode enabled' : 'Developer mode disabled');
-                  }}
-                />
+              )}
+
+              <div className="border border-black/10 rounded-2xl p-6 bg-white/50">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center">
+                      <Code className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold text-charcoal">Developer Mode</h3>
+                      <p className="text-sm text-black/60">Enable screenshot mode in variant generation</p>
+                    </div>
+                  </div>
+                  <Switch
+                    checked={developerMode}
+                    onCheckedChange={(checked) => {
+                      setDeveloperMode(checked);
+                      toast.success(checked ? 'Developer mode enabled' : 'Developer mode disabled');
+                    }}
+                  />
+                </div>
               </div>
             </div>
-          </div>
-
-          {/* Action Buttons */}
-          <div className="flex items-center justify-end gap-3 mt-8 pt-6 border-t border-black/10">
-            <button
-              onClick={handleReset}
-              disabled={!hasChanges}
-              className="px-6 py-2.5 rounded-xl border border-black/20 text-charcoal hover:bg-black/5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              Reset
-            </button>
-            <button
-              onClick={handleSave}
-              disabled={!hasChanges}
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-charcoal to-black text-white hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              Save Changes
-            </button>
           </div>
         </div>
       </div>

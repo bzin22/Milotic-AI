@@ -1,18 +1,18 @@
 import { useState } from 'react'
 import { useAtom, useAtomValue } from 'jotai'
-import { Sparkles, Search, ImageIcon } from 'lucide-react'
+import { Sparkles, Search, ImageIcon, Edit2 } from 'lucide-react'
 import { DashboardLayout } from '../components/DashboardLayout'
 import { AdVariantCard } from '../components/AdVariantCard'
 import { AdVariantPreviewModal } from '../components/AdVariantPreviewModal'
 import { ProductSelectorModal } from '../components/ProductSelectorModal'
 import { VariantOptionsModal } from '../components/VariantOptionsModal'
+import { StyleReferenceEditModal } from '../components/StyleReferenceEditModal'
 import { useInitializeLocationData } from '../hooks/useInitializeLocationData'
 import { variantFilterAtom, currentStoreBrandAtom, styleReferencesAtom } from '../store/atoms'
 import { filteredAdVariantsAtom } from '../store/selectors'
 import type { AdVariant, AdVariantStatus, Product, StyleReference } from '../types/dashboard'
 import { toast } from 'sonner'
-import { isGeminiConfigured } from '../services/geminiService'
-import { generateVariantOptions, isOpenAIConfigured, type VariantOption } from '../services/openaiService'
+import { generateVariantOptions, isOpenAIConfigured, isGeminiConfigured, type VariantOption } from '../services/aiService'
 import { useSupabaseAdVariants } from '../hooks/useSupabaseAdVariants'
 
 export function VariantManager() {
@@ -31,6 +31,7 @@ export function VariantManager() {
   const [variantOptions, setVariantOptions] = useState<VariantOption[]>([])
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
   const [selectedStyleRef, setSelectedStyleRef] = useState<StyleReference | null>(null)
+  const [editingStyleRef, setEditingStyleRef] = useState<StyleReference | null>(null)
   
   
 
@@ -231,6 +232,15 @@ export function VariantManager() {
                       className="absolute inset-0 h-full w-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                    
+                    {/* Edit Icon on Hover */}
+                    <button
+                      onClick={() => setEditingStyleRef(styleRef)}
+                      className="absolute top-2 right-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-charcoal backdrop-blur-sm shadow-lg opacity-0 group-hover:opacity-100 transition-all hover:bg-white hover:scale-110"
+                      title="Edit style reference"
+                    >
+                      <Edit2 className="h-3.5 w-3.5" />
+                    </button>
                   </div>
                   <p className="mt-2 text-xs font-medium text-charcoal line-clamp-1">{styleRef.name}</p>
                   {styleRef.tags.length > 0 && (
@@ -321,6 +331,13 @@ export function VariantManager() {
           }}
           onBack={handleBackToProductSelection}
           onVariantsCreated={handleVariantsCreated}
+        />
+      )}
+
+      {editingStyleRef && (
+        <StyleReferenceEditModal
+          styleReference={editingStyleRef}
+          onClose={() => setEditingStyleRef(null)}
         />
       )}
     </DashboardLayout>

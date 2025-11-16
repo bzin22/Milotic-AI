@@ -11,6 +11,7 @@ import {
   productAssetsAtom,
   adVariantsAtom,
   locationDeploymentsAtom,
+  styleReferencesAtom,
 } from '../store/atoms';
 import { isLoadingDataAtom, dataErrorAtom, dataLoadedAtom } from '../store/loadingAtoms';
 import {
@@ -22,6 +23,7 @@ import { fetchProductsByStoreBrand } from '../services/supabase/productService';
 import { fetchAdVariantsByStoreBrand } from '../services/supabase/adVariantService';
 import { fetchNearbyEvents } from '../services/supabase/nearbyEventsService';
 import { fetchDeployments } from '../services/supabase/deploymentService';
+import { fetchStyleReferences } from '../services/supabase/styleReferenceService';
 
 /**
  * Initialize data from Supabase
@@ -38,6 +40,7 @@ export function useSupabaseData(storeBrandId?: string | null) {
   const setProductAssets = useSetAtom(productAssetsAtom);
   const setAdVariants = useSetAtom(adVariantsAtom);
   const setLocationDeployments = useSetAtom(locationDeploymentsAtom);
+  const setStyleReferences = useSetAtom(styleReferencesAtom);
   const setIsLoading = useSetAtom(isLoadingDataAtom);
   const setDataError = useSetAtom(dataErrorAtom);
   const setDataLoaded = useSetAtom(dataLoadedAtom);
@@ -51,6 +54,7 @@ export function useSupabaseData(storeBrandId?: string | null) {
     setAdVariants([]);
     setNearbyEvents([]);
     setLocationDeployments([]);
+    setStyleReferences([]);
     setDataLoaded(false);
   };
 
@@ -123,12 +127,13 @@ export function useSupabaseData(storeBrandId?: string | null) {
         setCurrentStoreBrand(storeBrand);
         console.log(`✅ Current storeBrand: ${storeBrand.brandName}`);
 
-        const [locations, products, adVariants, nearbyEvents, deployments] = await Promise.all([
+        const [locations, products, adVariants, nearbyEvents, deployments, styleReferences] = await Promise.all([
           fetchLocationsByStoreBrand(targetStoreBrandId),
           fetchProductsByStoreBrand(targetStoreBrandId),
           fetchAdVariantsByStoreBrand(targetStoreBrandId),
           fetchNearbyEvents(),
           fetchDeployments(),
+          fetchStyleReferences(targetStoreBrandId),
         ]);
 
         if (!isMounted) return;
@@ -150,6 +155,9 @@ export function useSupabaseData(storeBrandId?: string | null) {
 
         setLocationDeployments(deployments);
         console.log(`✅ Loaded ${deployments.length} deployments`);
+
+        setStyleReferences(styleReferences);
+        console.log(`✅ Loaded ${styleReferences.length} style references`);
 
         setDataLoaded(true);
         console.log('✅ All data loaded successfully');
@@ -185,6 +193,7 @@ export function useSupabaseData(storeBrandId?: string | null) {
     setProductAssets,
     setAdVariants,
     setLocationDeployments,
+    setStyleReferences,
     setIsLoading,
     setDataError,
     setDataLoaded,

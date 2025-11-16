@@ -149,3 +149,6 @@ export const mapboxApiKeyAtom = atomWithStorage<string>('reframe-mapbox-api-key'
 
 // Developer Mode (stored in localStorage)
 export const developerModeAtom = atomWithStorage<boolean>('reframe-developer-mode', false);
+
+// Client-side AI toggle (stored in localStorage, for super-admin only)
+export const useClientSideAiAtom = atomWithStorage<boolean>('reframe-use-client-side-ai', false);

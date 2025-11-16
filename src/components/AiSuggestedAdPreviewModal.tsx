@@ -4,7 +4,7 @@ import { Button } from './ui/button'
 import { useState } from 'react'
 import { useSetAtom } from 'jotai'
 import { adVariantsAtom } from '../store/atoms'
-import { generateImageFromDescription } from '../services/geminiService'
+import { generateImageFromDescription } from '../services/aiService'
 import { toast } from 'sonner'
 import { QRCodeSVG } from 'qrcode.react'
 

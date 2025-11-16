@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { Trash2, Eye, Sparkles, RefreshCw } from 'lucide-react'
+import { Trash2, Eye, Sparkles, RefreshCw, X } from 'lucide-react'
 import type { AdVariant, StoreBrand } from '../types/dashboard'
 import { Button } from './ui/button'
 import { toast } from 'sonner'
-import { generateImageFromDescription } from '../services/geminiService'
+import { generateImageFromDescription } from '../services/aiService'
 import { useSupabaseAdVariants } from '../hooks/useSupabaseAdVariants'
 
 function buildOverlayGradient(color: string) {
@@ -19,6 +19,8 @@ interface AdVariantCardProps {
 export function AdVariantCard({ variant, onPreview, storeBrand }: AdVariantCardProps) {
   const { deleteVariant, setVariantLive, updateVariantStatus, updateVariant } = useSupabaseAdVariants()
   const [isRegenerating, setIsRegenerating] = useState(false)
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
+  const [isDeleting, setIsDeleting] = useState(false)
   const isLive = variant.status === 'live'
   const isPublished = variant.status === 'published'
   
@@ -27,7 +29,14 @@ export function AdVariantCard({ variant, onPreview, storeBrand }: AdVariantCardP
   const bodyFont = variant.bodyFont || storeBrand?.settings?.bodyFont || 'inherit'
 
   const handleDelete = async () => {
-    await deleteVariant(variant.id)
+    setIsDeleting(true)
+    try {
+      await deleteVariant(variant.id)
+    } catch (error) {
+      console.error('Delete failed:', error)
+      setIsDeleting(false)
+      setShowDeleteConfirm(false)
+    }
   }
 
   const handleMakeLive = async () => {
@@ -246,21 +255,49 @@ export function AdVariantCard({ variant, onPreview, storeBrand }: AdVariantCardP
               variant="secondary"
               onClick={() => onPreview(variant)}
               className="flex-1 rounded-full h-7 text-[11px] font-medium"
+              disabled={isDeleting}
             >
               <Eye className="mr-1 h-3 w-3" />
               Preview
             </Button>
             
             {variant.status !== 'live' && (
-              <Button
-                size="sm"
-                variant="secondary"
-                onClick={handleDelete}
-                className="rounded-full hover:bg-red-50 hover:text-red-600 h-7 w-7 p-0"
-                title="Delete"
-              >
-                <Trash2 className="h-3 w-3" />
-              </Button>
+              <>
+                {!showDeleteConfirm ? (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    onClick={() => setShowDeleteConfirm(true)}
+                    className="rounded-full hover:bg-red-50 hover:text-red-600 h-7 w-7 p-0"
+                    title="Delete"
+                  >
+                    <Trash2 className="h-3 w-3" />
+                  </Button>
+                ) : (
+                  <div className="flex items-center gap-1">
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      onClick={handleDelete}
+                      disabled={isDeleting}
+                      className="rounded-full bg-red-600 text-white hover:bg-red-700 h-7 px-2 text-[10px] font-medium"
+                      title="Confirm delete"
+                    >
+                      {isDeleting ? 'Deleting...' : 'Confirm'}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      onClick={() => setShowDeleteConfirm(false)}
+                      disabled={isDeleting}
+                      className="rounded-full h-7 w-7 p-0 text-[10px]"
+                      title="Cancel"
+                    >
+                      <X className="h-3 w-3" />
+                    </Button>
+                  </div>
+                )}
+              </>
             )}
           </div>
         </>

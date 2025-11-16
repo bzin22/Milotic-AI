@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { useAtomValue } from 'jotai'
-import { X, Loader2, Check, ChevronRight, ChevronLeft, Sparkles, DollarSign, Upload, ImageIcon } from 'lucide-react'
+import { X, Loader2, Check, ChevronRight, ChevronLeft, Sparkles, DollarSign, Upload, ImageIcon, Edit2 } from 'lucide-react'
 import { productsAtom, styleReferencesAtom } from '../store/atoms'
 import { getPrimaryImageUrl } from '../utils/productHelpers'
 import type { Product, StyleReference } from '../types/dashboard'
 import { Button } from './ui/button'
 import { PortraitCard } from './PortraitCard'
 import { StyleReferenceUploadModal } from './StyleReferenceUploadModal'
+import { StyleReferenceEditModal } from './StyleReferenceEditModal'
 
 interface ProductSelectorModalProps {
   onSelect: (product: Product, count: number, customPrompt?: string, selectedContexts?: string[], styleReference?: StyleReference) => void
@@ -40,6 +41,7 @@ export function ProductSelectorModal({
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
   const [selectedStyleRef, setSelectedStyleRef] = useState<StyleReference | null>(null)
   const [showUploadModal, setShowUploadModal] = useState(false)
+  const [editingStyleRef, setEditingStyleRef] = useState<StyleReference | null>(null)
   const [variantCount, setVariantCount] = useState(3)
   const [customPrompt, setCustomPrompt] = useState('')
   const [selectedContexts, setSelectedContexts] = useState<string[]>([])
@@ -246,26 +248,26 @@ export function ProductSelectorModal({
                   {styleReferences.map((styleRef) => {
                     const isSelected = selectedStyleRef?.id === styleRef.id
                     return (
-                      <button
-                        key={styleRef.id}
-                        onClick={() => setSelectedStyleRef(isSelected ? null : styleRef)}
-                        className={`relative group rounded-2xl border-2 overflow-hidden transition-all ${
-                          isSelected ? 'border-amber ring-2 ring-amber/20' : 'border-black/10 hover:border-amber/30'
-                        }`}
-                      >
-                        {isSelected && (
-                          <div className="absolute right-2 top-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-amber text-white shadow-lg">
-                            <Check className="h-4 w-4" />
+                      <div key={styleRef.id} className="relative">
+                        <button
+                          onClick={() => setSelectedStyleRef(isSelected ? null : styleRef)}
+                          className={`w-full relative group rounded-2xl border-2 overflow-hidden transition-all ${
+                            isSelected ? 'border-amber ring-2 ring-amber/20' : 'border-black/10 hover:border-amber/30'
+                          }`}
+                        >
+                          {isSelected && (
+                            <div className="absolute right-2 top-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-amber text-white shadow-lg">
+                              <Check className="h-4 w-4" />
+                            </div>
+                          )}
+                          <div className="aspect-[2/3] relative">
+                            <img
+                              src={styleRef.thumbnailUrl || styleRef.imageUrl}
+                              alt={styleRef.name}
+                              className="absolute inset-0 h-full w-full object-cover"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                           </div>
-                        )}
-                        <div className="aspect-[2/3] relative">
-                          <img
-                            src={styleRef.thumbnailUrl || styleRef.imageUrl}
-                            alt={styleRef.name}
-                            className="absolute inset-0 h-full w-full object-cover"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                        </div>
                         <div className="p-3 bg-white">
                           <h4 className="font-medium text-sm text-charcoal line-clamp-1">{styleRef.name}</h4>
                           {styleRef.description && (
@@ -286,7 +288,19 @@ export function ProductSelectorModal({
                             </div>
                           )}
                         </div>
-                      </button>
+                        </button>
+                        {/* Edit Icon */}
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setEditingStyleRef(styleRef);
+                          }}
+                          className="absolute top-2 left-2 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-charcoal backdrop-blur-sm shadow-lg opacity-0 group-hover:opacity-100 transition-all hover:bg-white hover:scale-110"
+                          title="Edit style reference"
+                        >
+                          <Edit2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
                     )
                   })}
                 </div>
@@ -488,6 +502,13 @@ export function ProductSelectorModal({
         <StyleReferenceUploadModal
           onClose={() => setShowUploadModal(false)}
           onUploadSuccess={() => setShowUploadModal(false)}
+        />
+      )}
+
+      {editingStyleRef && (
+        <StyleReferenceEditModal
+          styleReference={editingStyleRef}
+          onClose={() => setEditingStyleRef(null)}
         />
       )}
     </div>

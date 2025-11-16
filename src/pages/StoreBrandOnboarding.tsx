@@ -3,13 +3,13 @@ import type { FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Building2, MapPin, Phone, Globe } from 'lucide-react'
 import { toast } from 'sonner'
-import { useAtom } from 'jotai'
+import { useAtom, useAtomValue } from 'jotai'
 
 import { supabase } from '../integrations/supabase/client'
 import { useAuth } from '../contexts/AuthContext'
 import { currentUserAtom } from '../store/atoms'
 import { Button } from '../components/ui/button'
-import type { StoreBrand } from '../types/dashboard'
+import type { StoreBrand, User } from '../types/dashboard'
 import type { Database } from '../integrations/supabase/types'
 
 export function StoreBrandOnboarding() {
@@ -19,6 +19,7 @@ export function StoreBrandOnboarding() {
   const [website, setWebsite] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const { user } = useAuth()
+  const currentUser = useAtomValue(currentUserAtom)
   const [, setCurrentUser] = useAtom(currentUserAtom)
   const navigate = useNavigate()
 
@@ -86,23 +87,21 @@ export function StoreBrandOnboarding() {
       }
 
       // Update local user state
-      setCurrentUser((prev) => {
-        if (prev) {
-          return {
-            ...prev,
+      const updatedUser: User = currentUser
+        ? {
+            ...currentUser,
             storeBrandId: normalizedStoreBrand.id,
             storeBrand: normalizedStoreBrand,
           }
-        }
-        return {
-          id: user.id,
-          email: user.email ?? '',
-          name: (user.user_metadata?.name as string) ?? user.email ?? 'User',
-          role: 'store-brand-admin',
-          storeBrandId: normalizedStoreBrand.id,
-          storeBrand: normalizedStoreBrand,
-        }
-      })
+        : {
+            id: user.id,
+            email: user.email ?? '',
+            name: (user.user_metadata?.name as string) ?? user.email ?? 'User',
+            role: 'store-brand-admin',
+            storeBrandId: normalizedStoreBrand.id,
+            storeBrand: normalizedStoreBrand,
+          }
+      setCurrentUser(updatedUser)
 
       toast.success('Store brand created successfully!')
       navigate('/admin')

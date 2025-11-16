@@ -6,8 +6,7 @@ import type { ChatMessage, Product, AdVariant } from '../types/dashboard'
 import { toast } from 'sonner'
 import { ProductSelectorModal } from './ProductSelectorModal'
 import { VariantOptionsModal } from './VariantOptionsModal'
-import { isGeminiConfigured } from '../services/geminiService'
-import { generateVariantOptions, isOpenAIConfigured, type VariantOption } from '../services/openaiService'
+import { generateVariantOptions, isOpenAIConfigured, isGeminiConfigured, type VariantOption } from '../services/aiService'
 
 const quickActions = [
   { label: 'Generate variants', icon: Sparkles },
