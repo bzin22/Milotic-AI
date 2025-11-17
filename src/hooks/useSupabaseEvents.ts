@@ -32,16 +32,11 @@ export function useSupabaseEvents() {
     }
   }, [eventsQuery.data, setEvents]);
 
-  const invalidateEvents = () => {
-    queryClient.invalidateQueries({ queryKey: eventQueryKeys.all });
-  };
-
   const createEventMutation = useMutation({
     mutationFn: (event: Omit<NearbyEvent, 'id'>) => createEventService(event),
     onSuccess: (newEvent, variables) => {
       queryClient.setQueryData<NearbyEvent[]>(eventQueryKeys.all, (old = []) => [newEvent, ...old]);
       toast.success(`${variables.title} added`);
-      invalidateEvents();
     },
     onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to add event';
@@ -57,7 +52,6 @@ export function useSupabaseEvents() {
         old.map((event) => (event.id === updated.id ? updated : event)),
       );
       toast.success('Event updated');
-      invalidateEvents();
     },
     onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to update event';
@@ -73,7 +67,6 @@ export function useSupabaseEvents() {
         old.filter((event) => event.id !== id),
       );
       toast.success(`${deleted?.title || 'Event'} deleted`);
-      invalidateEvents();
     },
     onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to delete event';

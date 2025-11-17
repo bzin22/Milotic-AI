@@ -37,12 +37,6 @@ export function useSupabaseStyleReferences() {
     }
   }, [styleReferencesQuery.data, styleReferencesQuery.isLoading, setStyleReferences, storeBrandId]);
 
-  const invalidateStyleReferences = () => {
-    if (storeBrandId) {
-      queryClient.invalidateQueries({ queryKey: styleReferenceQueryKeys.all(storeBrandId) });
-    }
-  };
-
   const addStyleReference = async (
     file: File,
     name: string,
@@ -72,7 +66,6 @@ export function useSupabaseStyleReferences() {
         ...old,
       ]);
       toast.success(`Style reference "${name}" added`);
-      invalidateStyleReferences();
       return styleReference;
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to add style reference';
@@ -91,7 +84,6 @@ export function useSupabaseStyleReferences() {
         old.map((ref) => (ref.id === updated.id ? updated : ref)),
       );
       toast.success('Style reference updated');
-      invalidateStyleReferences();
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to update style reference';
       toast.error(message);
@@ -107,7 +99,6 @@ export function useSupabaseStyleReferences() {
         old.filter((ref) => ref.id !== id),
       );
       toast.success(`Style reference "${styleRef?.name || 'Style'}" deleted`);
-      invalidateStyleReferences();
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to delete style reference';
       toast.error(message);

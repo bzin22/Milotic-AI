@@ -37,10 +37,6 @@ export function useSupabaseDeployments() {
     }
   }, [deploymentsQuery.data, setDeployments]);
 
-  const invalidateDeployments = () => {
-    queryClient.invalidateQueries({ queryKey: deploymentQueryKeys.all });
-  };
-
   const createDeploymentMutation = useMutation({
     mutationFn: (deployment: Omit<LocationDeployment, 'id' | 'deployedAt' | 'isActive'>) =>
       createDeploymentService(deployment),
@@ -50,7 +46,6 @@ export function useSupabaseDeployments() {
         ...old,
       ]);
       toast.success('Ad deployed successfully');
-      invalidateDeployments();
     },
     onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to deploy ad';
@@ -65,7 +60,6 @@ export function useSupabaseDeployments() {
         old.map((deployment) => (deployment.id === updated.id ? updated : deployment)),
       );
       toast.success('Ad undeployed');
-      invalidateDeployments();
     },
     onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to undeploy ad';
@@ -80,7 +74,6 @@ export function useSupabaseDeployments() {
       queryClient.setQueryData<LocationDeployment[]>(deploymentQueryKeys.all, (old = []) =>
         old.map((deployment) => (deployment.id === updated.id ? updated : deployment)),
       );
-      invalidateDeployments();
     },
     onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to update performance';
@@ -95,7 +88,6 @@ export function useSupabaseDeployments() {
         old.filter((deployment) => deployment.id !== id),
       );
       toast.success('Deployment deleted');
-      invalidateDeployments();
     },
     onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to delete deployment';

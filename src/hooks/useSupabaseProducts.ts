@@ -46,18 +46,11 @@ export function useSupabaseProducts() {
     }
   }, [productsQuery.data, productsQuery.isLoading, setProducts, setProductAssets, storeBrandId]);
 
-  const invalidateProducts = () => {
-    if (storeBrandId) {
-      queryClient.invalidateQueries({ queryKey: productQueryKeys.all(storeBrandId) });
-    }
-  };
-
   const createProductMutation = useMutation({
     mutationFn: (product: Omit<Product, 'id' | 'createdAt' | 'assets'>) => createProductService(product),
     onSuccess: (newProduct, variables) => {
       queryClient.setQueryData<Product[]>(productQueryKeys.all(storeBrandId), (old = []) => [newProduct, ...old]);
       toast.success(`${variables.name} added`);
-      invalidateProducts();
     },
     onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to add product';
@@ -73,7 +66,6 @@ export function useSupabaseProducts() {
         old.map((product) => (product.id === updated.id ? updated : product)),
       );
       toast.success('Product updated');
-      invalidateProducts();
     },
     onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to update product';
@@ -89,7 +81,6 @@ export function useSupabaseProducts() {
         old.filter((product) => product.id !== productId),
       );
       toast.success(`${deletedProduct?.name || 'Product'} deleted`);
-      invalidateProducts();
     },
     onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to delete product';
@@ -161,7 +152,6 @@ export function useSupabaseProducts() {
       );
 
       toast.success('Image uploaded');
-      invalidateProducts();
       return publicUrl;
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to upload image';
@@ -190,7 +180,6 @@ export function useSupabaseProducts() {
       );
 
       toast.success('Asset updated');
-      invalidateProducts();
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to update asset';
       toast.error(message);
@@ -211,7 +200,6 @@ export function useSupabaseProducts() {
       );
 
       toast.success('Asset deleted');
-      invalidateProducts();
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to delete asset';
       toast.error(message);

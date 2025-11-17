@@ -53,7 +53,6 @@ export function useSupabaseAdVariants() {
         ...old,
       ]);
       toast.success('Ad variant created');
-      invalidateVariants();
     },
     onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to create ad variant';
@@ -77,7 +76,6 @@ export function useSupabaseAdVariants() {
       if (!variables?.silent) {
         toast.success('Ad variant updated');
       }
-      invalidateVariants();
     },
     onError: (error: unknown, variables) => {
       const message = error instanceof Error ? error.message : 'Failed to update ad variant';
@@ -95,7 +93,6 @@ export function useSupabaseAdVariants() {
         old.filter((v) => v.id !== id),
       );
       toast.success(`${variant?.headline || 'Ad variant'} deleted`);
-      invalidateVariants();
     },
     onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to delete ad variant';
@@ -126,7 +123,6 @@ export function useSupabaseAdVariants() {
       if (variables.successMessage) {
         toast.success(variables.successMessage);
       }
-      invalidateVariants();
     },
     onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to update ad variant status';
@@ -168,6 +164,7 @@ export function useSupabaseAdVariants() {
     updateVariant(id, { priority });
 
   const reorderVariants = async (startIndex: number, endIndex: number): Promise<void> => {
+    const previousVariants = variants;
     const reordered = Array.from(variants);
     const [removed] = reordered.splice(startIndex, 1);
     reordered.splice(endIndex, 0, removed);
@@ -181,16 +178,30 @@ export function useSupabaseAdVariants() {
     setVariants(prioritized);
 
     try {
-      await Promise.all(
+      const results = await Promise.allSettled(
         prioritized.map((variant) =>
           updateVariant(variant.id, { priority: variant.priority }, true),
         ),
       );
+
+      const failures = results.filter((result) => result.status === 'rejected');
+      if (failures.length > 0) {
+        queryClient.setQueryData<AdVariant[]>(adVariantQueryKeys.all(storeBrandId), previousVariants);
+        setVariants(previousVariants);
+        toast.error(`Failed to update ${failures.length} variant(s). Order has been reverted.`);
+        invalidateVariants();
+        throw new Error('Some variant updates failed');
+      }
+
       toast.success('Variant order updated');
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'Failed to reorder variants';
-      toast.error(message);
-      invalidateVariants();
+      if (error instanceof Error && error.message !== 'Some variant updates failed') {
+        queryClient.setQueryData<AdVariant[]>(adVariantQueryKeys.all(storeBrandId), previousVariants);
+        setVariants(previousVariants);
+        const message = error.message || 'Failed to reorder variants';
+        toast.error(message);
+        invalidateVariants();
+      }
       throw error;
     }
   };

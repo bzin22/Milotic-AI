@@ -39,12 +39,6 @@ export function useSupabaseLocations() {
     }
   }, [locationsQuery.data, locationsQuery.isLoading, setLocations, setSelectedLocation, storeBrandId]);
 
-  const invalidateLocations = () => {
-    if (storeBrandId) {
-      queryClient.invalidateQueries({ queryKey: locationQueryKeys.all(storeBrandId) });
-    }
-  };
-
   const createLocationMutation = useMutation({
     mutationFn: (location: Omit<Location, 'id' | 'createdAt'>) => createLocationService(location),
     onSuccess: (newLocation, variables) => {
@@ -53,7 +47,6 @@ export function useSupabaseLocations() {
         ...old,
       ]);
       toast.success(`${variables.name} added`);
-      invalidateLocations();
     },
     onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to add location';
@@ -69,7 +62,6 @@ export function useSupabaseLocations() {
         old.map((location) => (location.id === updated.id ? updated : location)),
       );
       toast.success('Location updated');
-      invalidateLocations();
     },
     onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to update location';
@@ -85,7 +77,6 @@ export function useSupabaseLocations() {
         old.filter((location) => location.id !== id),
       );
       toast.success(`${deleted?.name || 'Location'} deleted`);
-      invalidateLocations();
     },
     onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to delete location';

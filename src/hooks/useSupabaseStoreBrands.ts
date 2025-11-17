@@ -32,10 +32,6 @@ export function useSupabaseStoreBrands() {
     }
   }, [storeBrandsQuery.data, setStoreBrands]);
 
-  const invalidateStoreBrands = () => {
-    queryClient.invalidateQueries({ queryKey: storeBrandQueryKeys.all });
-  };
-
   const createStoreBrandMutation = useMutation({
     mutationFn: (storeBrand: Omit<StoreBrand, 'id' | 'createdAt'>) =>
       createStoreBrandService(storeBrand),
@@ -45,7 +41,6 @@ export function useSupabaseStoreBrands() {
         ...old,
       ]);
       toast.success(`${variables.brandName} added`);
-      invalidateStoreBrands();
     },
     onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to add storeBrand';
@@ -61,7 +56,6 @@ export function useSupabaseStoreBrands() {
         old.map((storeBrand) => (storeBrand.id === updated.id ? updated : storeBrand)),
       );
       toast.success('StoreBrand updated');
-      invalidateStoreBrands();
     },
     onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to update storeBrand';
@@ -77,7 +71,6 @@ export function useSupabaseStoreBrands() {
         old.filter((storeBrand) => storeBrand.id !== id),
       );
       toast.success(`${deleted?.brandName || 'StoreBrand'} deleted`);
-      invalidateStoreBrands();
     },
     onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to delete storeBrand';
