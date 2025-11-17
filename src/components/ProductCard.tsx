@@ -1,12 +1,10 @@
 import { useState } from 'react'
-import { useSetAtom } from 'jotai'
 import { Edit2, Trash2, DollarSign } from 'lucide-react'
 import type { Product } from '../types/dashboard'
-import { productsAtom } from '../store/atoms'
 import { getProductImageUrls } from '../utils/productHelpers'
 import { Button } from './ui/button'
 import { ImageCarousel } from './ImageCarousel'
-import { toast } from 'sonner'
+import { useSupabaseProducts } from '../hooks/useSupabaseProducts'
 
 interface ProductCardProps {
   product: Product
@@ -14,13 +12,17 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, onEdit }: ProductCardProps) {
-  const setProducts = useSetAtom(productsAtom)
+  const { deleteProduct } = useSupabaseProducts()
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
 
-  const handleDelete = () => {
-    setProducts((prev) => prev.filter((p) => p.id !== product.id))
-    toast.success(`${product.name} deleted successfully`)
-    setShowDeleteConfirm(false)
+  const handleDelete = async () => {
+    try {
+      await deleteProduct(product.id)
+      setShowDeleteConfirm(false)
+    } catch (error) {
+      console.error('Failed to delete product:', error)
+      setShowDeleteConfirm(false)
+    }
   }
 
   const imageUrls = getProductImageUrls(product)
