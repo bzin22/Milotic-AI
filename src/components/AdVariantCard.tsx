@@ -242,10 +242,33 @@ export function AdVariantCard({ variant, onPreview, storeBrand }: AdVariantCardP
           )}
 
           {variant.status === 'live' && (
-            <div className="rounded-xl border border-amber/30 bg-amber/5 px-2.5 py-2 text-center">
-              <p className="text-[11px] text-amber font-medium">Currently Live</p>
-              <p className="text-[10px] text-black/50 mt-0.5">Make another live to change</p>
-            </div>
+            <>
+              <div className="flex items-center gap-1.5">
+                <Button
+                  size="sm"
+                  onClick={handleSetPublished}
+                  className="flex-1 rounded-full bg-blue-500 hover:bg-blue-600 text-white h-7 text-[11px] font-medium"
+                >
+                  Take Offline
+                </Button>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={handleSetScheduled}
+                  className="rounded-full h-7 px-2.5 text-[11px] font-medium"
+                >
+                  Schedule
+                </Button>
+              </div>
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={handleSetDraft}
+                className="w-full rounded-full h-7 text-[11px] font-medium text-black/60"
+              >
+                To Draft
+              </Button>
+            </>
           )}
 
           {/* Action Buttons */}
