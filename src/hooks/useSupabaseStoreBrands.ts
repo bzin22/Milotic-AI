@@ -1,54 +1,95 @@
+import { useEffect } from 'react';
 import { useAtom, useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
 import { allStoreBrandsAtom, currentStoreBrandAtom } from '../store/atoms';
 import type { StoreBrand } from '../types/dashboard';
-import { toast } from 'sonner';
 import {
   createStoreBrand as createStoreBrandService,
   updateStoreBrand as updateStoreBrandService,
   deleteStoreBrand as deleteStoreBrandService,
+  fetchStoreBrands,
 } from '../services/supabase/storeBrandService';
+
+const storeBrandQueryKeys = {
+  all: ['storeBrands'] as const,
+};
 
 export function useSupabaseStoreBrands() {
   const [storeBrands, setStoreBrands] = useAtom(allStoreBrandsAtom);
   const setCurrentStoreBrand = useSetAtom(currentStoreBrandAtom);
+  const queryClient = useQueryClient();
 
-  const addStoreBrand = async (storeBrand: Omit<StoreBrand, 'id' | 'createdAt'>): Promise<StoreBrand> => {
-    try {
-      const newStoreBrand = await createStoreBrandService(storeBrand);
-      setStoreBrands((prev) => [newStoreBrand, ...prev]);
-      toast.success(`${storeBrand.brandName} added`);
-      return newStoreBrand;
-    } catch (error) {
+  const storeBrandsQuery = useQuery({
+    queryKey: storeBrandQueryKeys.all,
+    queryFn: fetchStoreBrands,
+    staleTime: 5 * 60 * 1000,
+  });
+
+  useEffect(() => {
+    if (storeBrandsQuery.data) {
+      setStoreBrands(storeBrandsQuery.data);
+    }
+  }, [storeBrandsQuery.data, setStoreBrands]);
+
+  const invalidateStoreBrands = () => {
+    queryClient.invalidateQueries({ queryKey: storeBrandQueryKeys.all });
+  };
+
+  const createStoreBrandMutation = useMutation({
+    mutationFn: (storeBrand: Omit<StoreBrand, 'id' | 'createdAt'>) =>
+      createStoreBrandService(storeBrand),
+    onSuccess: (newStoreBrand, variables) => {
+      queryClient.setQueryData<StoreBrand[]>(storeBrandQueryKeys.all, (old = []) => [
+        newStoreBrand,
+        ...old,
+      ]);
+      toast.success(`${variables.brandName} added`);
+      invalidateStoreBrands();
+    },
+    onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to add storeBrand';
       toast.error(message);
-      throw error;
-    }
-  };
+    },
+  });
 
-  const updateStoreBrand = async (id: string, updates: Partial<StoreBrand>): Promise<void> => {
-    try {
-      const updated = await updateStoreBrandService(id, updates);
-      setStoreBrands((prev) => prev.map((r) => (r.id === id ? updated : r)));
+  const updateStoreBrandMutation = useMutation({
+    mutationFn: ({ id, updates }: { id: string; updates: Partial<StoreBrand> }) =>
+      updateStoreBrandService(id, updates),
+    onSuccess: (updated) => {
+      queryClient.setQueryData<StoreBrand[]>(storeBrandQueryKeys.all, (old = []) =>
+        old.map((storeBrand) => (storeBrand.id === updated.id ? updated : storeBrand)),
+      );
       toast.success('StoreBrand updated');
-    } catch (error) {
+      invalidateStoreBrands();
+    },
+    onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to update storeBrand';
       toast.error(message);
-      throw error;
-    }
-  };
+    },
+  });
 
-  const deleteStoreBrand = async (id: string): Promise<void> => {
-    const storeBrand = storeBrands.find((r) => r.id === id);
-    try {
-      await deleteStoreBrandService(id);
-      setStoreBrands((prev) => prev.filter((r) => r.id !== id));
-      toast.success(`${storeBrand?.brandName || 'StoreBrand'} deleted`);
-    } catch (error) {
+  const deleteStoreBrandMutation = useMutation({
+    mutationFn: (id: string) => deleteStoreBrandService(id),
+    onSuccess: (_data, id) => {
+      const deleted = storeBrands.find((storeBrand) => storeBrand.id === id);
+      queryClient.setQueryData<StoreBrand[]>(storeBrandQueryKeys.all, (old = []) =>
+        old.filter((storeBrand) => storeBrand.id !== id),
+      );
+      toast.success(`${deleted?.brandName || 'StoreBrand'} deleted`);
+      invalidateStoreBrands();
+    },
+    onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to delete storeBrand';
       toast.error(message);
-      throw error;
-    }
-  };
+    },
+  });
+
+  const addStoreBrand = (storeBrand: Omit<StoreBrand, 'id' | 'createdAt'>) =>
+    createStoreBrandMutation.mutateAsync(storeBrand);
+  const updateStoreBrand = (id: string, updates: Partial<StoreBrand>) =>
+    updateStoreBrandMutation.mutateAsync({ id, updates });
+  const deleteStoreBrand = (id: string) => deleteStoreBrandMutation.mutateAsync(id);
 
   const switchStoreBrand = (storeBrand: StoreBrand): void => {
     setCurrentStoreBrand(storeBrand);
@@ -61,6 +102,7 @@ export function useSupabaseStoreBrands() {
 
   return {
     storeBrands,
+    storeBrandsQuery,
     addStoreBrand,
     updateStoreBrand,
     deleteStoreBrand,
@@ -68,4 +110,3 @@ export function useSupabaseStoreBrands() {
     getStoreBrandById,
   };
 }
-

@@ -1,7 +1,9 @@
+import { useEffect } from 'react';
 import { useAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
 import { locationDeploymentsAtom } from '../store/atoms';
 import type { LocationDeployment, DeploymentPerformance } from '../types/dashboard';
-import { toast } from 'sonner';
 import {
   createDeployment as createDeploymentService,
   undeployDeployment as undeployDeploymentService,
@@ -10,56 +12,112 @@ import {
   fetchDeploymentsByAdVariant as fetchByVariantService,
   fetchActiveDeployments as fetchActiveService,
   deleteDeployment as deleteDeploymentService,
+  fetchDeployments,
 } from '../services/supabase/deploymentService';
+
+const deploymentQueryKeys = {
+  all: ['deployments'] as const,
+  byLocation: (locationId: string) => ['deployments', 'location', locationId] as const,
+  byVariant: (variantId: string) => ['deployments', 'variant', variantId] as const,
+};
 
 export function useSupabaseDeployments() {
   const [deployments, setDeployments] = useAtom(locationDeploymentsAtom);
+  const queryClient = useQueryClient();
 
-  const createDeployment = async (
-    deployment: Omit<LocationDeployment, 'id' | 'deployedAt' | 'isActive'>
-  ): Promise<LocationDeployment> => {
-    try {
-      const newDeployment = await createDeploymentService(deployment);
-      setDeployments((prev) => [newDeployment, ...prev]);
+  const deploymentsQuery = useQuery({
+    queryKey: deploymentQueryKeys.all,
+    queryFn: fetchDeployments,
+    staleTime: 5 * 60 * 1000,
+  });
+
+  useEffect(() => {
+    if (deploymentsQuery.data) {
+      setDeployments(deploymentsQuery.data);
+    }
+  }, [deploymentsQuery.data, setDeployments]);
+
+  const invalidateDeployments = () => {
+    queryClient.invalidateQueries({ queryKey: deploymentQueryKeys.all });
+  };
+
+  const createDeploymentMutation = useMutation({
+    mutationFn: (deployment: Omit<LocationDeployment, 'id' | 'deployedAt' | 'isActive'>) =>
+      createDeploymentService(deployment),
+    onSuccess: (newDeployment) => {
+      queryClient.setQueryData<LocationDeployment[]>(deploymentQueryKeys.all, (old = []) => [
+        newDeployment,
+        ...old,
+      ]);
       toast.success('Ad deployed successfully');
-      return newDeployment;
-    } catch (error) {
+      invalidateDeployments();
+    },
+    onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to deploy ad';
       toast.error(message);
-      throw error;
-    }
-  };
+    },
+  });
 
-  const undeployDeployment = async (id: string): Promise<void> => {
-    try {
-      const updated = await undeployDeploymentService(id);
-      setDeployments((prev) => prev.map((d) => (d.id === id ? updated : d)));
+  const undeployDeploymentMutation = useMutation({
+    mutationFn: (id: string) => undeployDeploymentService(id),
+    onSuccess: (updated) => {
+      queryClient.setQueryData<LocationDeployment[]>(deploymentQueryKeys.all, (old = []) =>
+        old.map((deployment) => (deployment.id === updated.id ? updated : deployment)),
+      );
       toast.success('Ad undeployed');
-    } catch (error) {
+      invalidateDeployments();
+    },
+    onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to undeploy ad';
       toast.error(message);
-      throw error;
-    }
-  };
+    },
+  });
 
-  const updatePerformance = async (
-    id: string,
-    performance: DeploymentPerformance
-  ): Promise<void> => {
-    try {
-      const updated = await updatePerformanceService(id, performance);
-      setDeployments((prev) => prev.map((d) => (d.id === id ? updated : d)));
-    } catch (error) {
+  const updatePerformanceMutation = useMutation({
+    mutationFn: ({ id, performance }: { id: string; performance: DeploymentPerformance }) =>
+      updatePerformanceService(id, performance),
+    onSuccess: (updated) => {
+      queryClient.setQueryData<LocationDeployment[]>(deploymentQueryKeys.all, (old = []) =>
+        old.map((deployment) => (deployment.id === updated.id ? updated : deployment)),
+      );
+      invalidateDeployments();
+    },
+    onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to update performance';
       toast.error(message);
-      throw error;
-    }
-  };
+    },
+  });
+
+  const deleteDeploymentMutation = useMutation({
+    mutationFn: (id: string) => deleteDeploymentService(id),
+    onSuccess: (_data, id) => {
+      queryClient.setQueryData<LocationDeployment[]>(deploymentQueryKeys.all, (old = []) =>
+        old.filter((deployment) => deployment.id !== id),
+      );
+      toast.success('Deployment deleted');
+      invalidateDeployments();
+    },
+    onError: (error: unknown) => {
+      const message = error instanceof Error ? error.message : 'Failed to delete deployment';
+      toast.error(message);
+    },
+  });
+
+  const createDeployment = (
+    deployment: Omit<LocationDeployment, 'id' | 'deployedAt' | 'isActive'>,
+  ) => createDeploymentMutation.mutateAsync(deployment);
+  const undeployDeployment = (id: string) => undeployDeploymentMutation.mutateAsync(id);
+  const updatePerformance = (id: string, performance: DeploymentPerformance) =>
+    updatePerformanceMutation.mutateAsync({ id, performance });
+  const deleteDeployment = (id: string) => deleteDeploymentMutation.mutateAsync(id);
 
   const fetchByLocation = async (locationId: string): Promise<void> => {
     try {
-      const locationDeployments = await fetchByLocationService(locationId);
-      setDeployments(locationDeployments);
+      const data = await queryClient.fetchQuery({
+        queryKey: deploymentQueryKeys.byLocation(locationId),
+        queryFn: () => fetchByLocationService(locationId),
+      });
+      setDeployments(data);
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to fetch deployments';
       toast.error(message);
@@ -69,7 +127,10 @@ export function useSupabaseDeployments() {
 
   const fetchByVariant = async (adVariantId: string): Promise<LocationDeployment[]> => {
     try {
-      return await fetchByVariantService(adVariantId);
+      return await queryClient.fetchQuery({
+        queryKey: deploymentQueryKeys.byVariant(adVariantId),
+        queryFn: () => fetchByVariantService(adVariantId),
+      });
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to fetch deployments';
       toast.error(message);
@@ -81,20 +142,9 @@ export function useSupabaseDeployments() {
     try {
       const activeDeployments = await fetchActiveService();
       setDeployments(activeDeployments);
+      queryClient.setQueryData(deploymentQueryKeys.all, activeDeployments);
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to fetch active deployments';
-      toast.error(message);
-      throw error;
-    }
-  };
-
-  const deleteDeployment = async (id: string): Promise<void> => {
-    try {
-      await deleteDeploymentService(id);
-      setDeployments((prev) => prev.filter((d) => d.id !== id));
-      toast.success('Deployment deleted');
-    } catch (error) {
-      const message = error instanceof Error ? error.message : 'Failed to delete deployment';
       toast.error(message);
       throw error;
     }
@@ -118,6 +168,7 @@ export function useSupabaseDeployments() {
 
   return {
     deployments,
+    deploymentsQuery,
     createDeployment,
     undeployDeployment,
     updatePerformance,
@@ -131,4 +182,3 @@ export function useSupabaseDeployments() {
     getDeploymentsByVariant,
   };
 }
-

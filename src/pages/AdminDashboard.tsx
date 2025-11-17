@@ -1,88 +1,31 @@
-import { useState, useEffect } from 'react';
 import { TrendingUp, Package, Sparkles, MapPin } from 'lucide-react';
+import { useAtomValue } from 'jotai';
 import { DashboardLayout } from '../components/DashboardLayout';
 import { ExportButton } from '../components/ExportButton';
 import { useExport } from '../hooks/useExport';
-import { fetchProducts } from '../services/supabase/productService';
-import { fetchAdVariants } from '../services/supabase/adVariantService';
-import { fetchStoreBrands } from '../services/supabase/storeBrandService';
-import { fetchLocationsByStoreBrand } from '../services/supabase/locationService';
-import { fetchDeployments } from '../services/supabase/deploymentService';
-import type { Product, AdVariant, Location, LocationDeployment } from '../types/dashboard';
-import { useSetAtom, useAtom, useAtomValue } from 'jotai';
-import { allStoreBrandsAtom, currentStoreBrandAtom, currentStoreBrandIdAtom } from '../store/atoms';
+import { useInitializeLocationData } from '../hooks/useInitializeLocationData';
+import {
+  allLocationsAtom,
+  adVariantsAtom,
+  currentStoreBrandAtom,
+  locationDeploymentsAtom,
+  productsAtom,
+} from '../store/atoms';
+import { isLoadingDataAtom } from '../store/loadingAtoms';
+import type { AdVariant, Location } from '../types/dashboard';
 
 export function AdminDashboard() {
-  const [loading, setLoading] = useState(true);
-  const [locations, setLocations] = useState<Location[]>([]);
-  const [allProducts, setAllProducts] = useState<Product[]>([]);
-  const [allVariants, setAllVariants] = useState<AdVariant[]>([]);
-  const [deployments, setDeployments] = useState<LocationDeployment[]>([]);
-  const [currentStoreBrand, setCurrentStoreBrand] = useAtom(currentStoreBrandAtom);
-  const persistedBrandId = useAtomValue(currentStoreBrandIdAtom);
-  const setAllStoreBrands = useSetAtom(allStoreBrandsAtom);
+  useInitializeLocationData();
+
+  const locations = useAtomValue(allLocationsAtom);
+  const allProducts = useAtomValue(productsAtom);
+  const allVariants = useAtomValue(adVariantsAtom);
+  const deployments = useAtomValue(locationDeploymentsAtom);
+  const currentStoreBrand = useAtomValue(currentStoreBrandAtom);
+  const isLoadingData = useAtomValue(isLoadingDataAtom);
 
   const { exportToCSV: exportVariantsCSV, exportToJSON: exportVariantsJSON } = useExport<AdVariant>('all-ad-variants');
   const { exportToCSV: exportLocationsCSV, exportToJSON: exportLocationsJSON } = useExport<Location>('locations');
-
-  // Effect 1: Load all store brands and set initial selection (runs once on mount)
-  useEffect(() => {
-    async function loadStoreBrands() {
-      try {
-        const storeBrandsData = await fetchStoreBrands();
-        setAllStoreBrands(storeBrandsData);
-        
-        // Only auto-select the first brand if there's no persisted selection
-        if (!persistedBrandId && storeBrandsData.length > 0) {
-          setCurrentStoreBrand(storeBrandsData[0]);
-        }
-      } catch (error) {
-        console.error('Error loading store brands:', error);
-      }
-    }
-    loadStoreBrands();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []); // Only run once on mount
-
-  // Effect 2: Load data for the selected store brand (runs when selection changes)
-  useEffect(() => {
-    async function loadBrandData() {
-      if (!currentStoreBrand) {
-        setLoading(false);
-        return;
-      }
-
-      try {
-        setLoading(true);
-        
-        // Fetch locations, products, variants, and deployments for the selected store brand
-        const [locationsData, productsData, variantsData, deploymentsData] = await Promise.all([
-          fetchLocationsByStoreBrand(currentStoreBrand.id),
-          fetchProducts(),
-          fetchAdVariants(),
-          fetchDeployments(),
-        ]);
-        
-        // Filter products and variants by selected store brand
-        const brandProducts = productsData.filter(p => p.storeBrandId === currentStoreBrand.id);
-        const brandVariants = variantsData.filter(v => v.storeBrandId === currentStoreBrand.id);
-        
-        // Filter deployments by locations in current store brand
-        const locationIds = new Set(locationsData.map(l => l.id));
-        const brandDeployments = deploymentsData.filter(d => locationIds.has(d.locationId));
-        
-        setLocations(locationsData);
-        setAllProducts(brandProducts);
-        setAllVariants(brandVariants);
-        setDeployments(brandDeployments);
-      } catch (error) {
-        console.error('Error loading admin data:', error);
-      } finally {
-        setLoading(false);
-      }
-    }
-    loadBrandData();
-  }, [currentStoreBrand]);
 
   const getLocationStats = (locationId: string) => {
     // Get deployments for this location
@@ -113,7 +56,7 @@ export function AdminDashboard() {
     .sort((a, b) => (b.performance?.views || 0) - (a.performance?.views || 0))
     .slice(0, 5);
 
-  if (loading) {
+  if (isLoadingData) {
     return (
       <DashboardLayout
         title="Admin Dashboard"

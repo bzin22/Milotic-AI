@@ -15,15 +15,14 @@ import {
 } from '../store/atoms';
 import { isLoadingDataAtom, dataErrorAtom, dataLoadedAtom } from '../store/loadingAtoms';
 import {
-  fetchStoreBrands,
-  fetchStoreBrandById,
-} from '../services/supabase/storeBrandService';
-import { fetchLocationsByStoreBrand } from '../services/supabase/locationService';
-import { fetchProductsByStoreBrand } from '../services/supabase/productService';
-import { fetchAdVariantsByStoreBrand } from '../services/supabase/adVariantService';
-import { fetchNearbyEvents } from '../services/supabase/nearbyEventsService';
-import { fetchDeployments } from '../services/supabase/deploymentService';
-import { fetchStyleReferences } from '../services/supabase/styleReferenceService';
+  useSupabaseStoreBrands,
+} from './useSupabaseStoreBrands';
+import { useSupabaseLocations } from './useSupabaseLocations';
+import { useSupabaseProducts } from './useSupabaseProducts';
+import { useSupabaseAdVariants } from './useSupabaseAdVariants';
+import { useSupabaseEvents } from './useSupabaseEvents';
+import { useSupabaseDeployments } from './useSupabaseDeployments';
+import { useSupabaseStyleReferences } from './useSupabaseStyleReferences';
 
 /**
  * Initialize data from Supabase
@@ -31,6 +30,7 @@ import { fetchStyleReferences } from '../services/supabase/styleReferenceService
  */
 export function useSupabaseData(storeBrandId?: string | null) {
   const currentUser = useAtomValue(currentUserAtom);
+  const currentStoreBrand = useAtomValue(currentStoreBrandAtom);
   const setCurrentStoreBrand = useSetAtom(currentStoreBrandAtom);
   const setAllStoreBrands = useSetAtom(allStoreBrandsAtom);
   const setAllLocations = useSetAtom(allLocationsAtom);
@@ -63,139 +63,167 @@ export function useSupabaseData(storeBrandId?: string | null) {
     clearStoreBrandData();
   };
 
+  const { storeBrands, storeBrandsQuery } = useSupabaseStoreBrands();
+  const locationsHook = useSupabaseLocations();
+  const productsHook = useSupabaseProducts();
+  const adVariantsHook = useSupabaseAdVariants();
+  const eventsHook = useSupabaseEvents();
+  const deploymentsHook = useSupabaseDeployments();
+  const styleReferencesHook = useSupabaseStyleReferences();
+  const locationsQuery = locationsHook.locationsQuery;
+  const productsQuery = productsHook.productsQuery;
+  const adVariantsQuery = adVariantsHook.adVariantsQuery;
+  const eventsQuery = eventsHook.eventsQuery;
+  const deploymentsQuery = deploymentsHook.deploymentsQuery;
+  const styleReferencesQuery = styleReferencesHook.styleReferencesQuery;
+
   useEffect(() => {
-    let isMounted = true;
-
-    async function loadData() {
-      if (!isMounted) return;
-
-      if (!currentUser) {
-        clearAllData();
-        setIsLoading(false);
-        return;
-      }
-
-      const isSuperAdmin = currentUser.role === 'super-admin';
-      const userStoreBrandId = currentUser.storeBrandId || null;
-
-      // StoreBrand-admins without an assigned storeBrand shouldn't trigger data fetching yet
-      if (!isSuperAdmin && !userStoreBrandId) {
-        clearAllData();
-        setIsLoading(false);
-        return;
-      }
-
-      setIsLoading(true);
-      setDataError(null);
-
-      try {
-        console.log('📡 Loading data from Supabase...');
-
-        let storeBrands: Awaited<ReturnType<typeof fetchStoreBrands>> = [];
-        if (isSuperAdmin) {
-          storeBrands = await fetchStoreBrands();
-        } else if (userStoreBrandId) {
-          const storeBrand = await fetchStoreBrandById(userStoreBrandId);
-          if (storeBrand) {
-            storeBrands = [storeBrand];
-          }
-        }
-
-        if (!isMounted) return;
-
-        setAllStoreBrands(storeBrands);
-        console.log(`✅ Loaded ${storeBrands.length} storeBrands`);
-
-        const targetStoreBrandId =
-          storeBrandId || (isSuperAdmin ? storeBrands[0]?.id : userStoreBrandId);
-
-        if (!targetStoreBrandId) {
-          clearStoreBrandData();
-          setIsLoading(false);
-          return;
-        }
-
-        const storeBrand =
-          storeBrands.find((r) => r.id === targetStoreBrandId) ||
-          (await fetchStoreBrandById(targetStoreBrandId));
-        if (!isMounted) return;
-
-        if (!storeBrand) {
-          throw new Error(`StoreBrand not found: ${targetStoreBrandId}`);
-        }
-
-        setCurrentStoreBrand(storeBrand);
-        console.log(`✅ Current storeBrand: ${storeBrand.brandName}`);
-
-        const [locations, products, adVariants, nearbyEvents, deployments, styleReferences] = await Promise.all([
-          fetchLocationsByStoreBrand(targetStoreBrandId),
-          fetchProductsByStoreBrand(targetStoreBrandId),
-          fetchAdVariantsByStoreBrand(targetStoreBrandId),
-          fetchNearbyEvents(),
-          fetchDeployments(),
-          fetchStyleReferences(targetStoreBrandId),
-        ]);
-
-        if (!isMounted) return;
-
-        setAllLocations(locations);
-        console.log(`✅ Loaded ${locations.length} locations`);
-
-        setSelectedLocation(locations[0] ?? null);
-
-        setProducts(products);
-        setProductAssets(products.flatMap((product) => product.assets));
-        console.log(`✅ Loaded ${products.length} products`);
-
-        setAdVariants(adVariants);
-        console.log(`✅ Loaded ${adVariants.length} ad variants`);
-
-        setNearbyEvents(nearbyEvents);
-        console.log(`✅ Loaded ${nearbyEvents.length} nearby events`);
-
-        setLocationDeployments(deployments);
-        console.log(`✅ Loaded ${deployments.length} deployments`);
-
-        setStyleReferences(styleReferences);
-        console.log(`✅ Loaded ${styleReferences.length} style references`);
-
-        setDataLoaded(true);
-        console.log('✅ All data loaded successfully');
-      } catch (error) {
-        if (!isMounted) return;
-        
-        const errorMessage = error instanceof Error ? error.message : 'Failed to load data';
-        console.error('❌ Error loading data:', error);
-        setDataError(errorMessage);
-      } finally {
-        if (isMounted) {
-          setIsLoading(false);
-        }
-      }
+    if (!currentUser) {
+      clearAllData();
+      setIsLoading(false);
+      return;
     }
 
-    loadData();
+    const isSuperAdmin = currentUser.role === 'super-admin';
+    const userStoreBrandId = currentUser.storeBrandId || null;
 
-    return () => {
-      isMounted = false;
-    };
+    if (!isSuperAdmin && !userStoreBrandId) {
+      clearAllData();
+      setIsLoading(false);
+      return;
+    }
+
+    if (storeBrandsQuery.isLoading || storeBrandsQuery.isFetching) {
+      setIsLoading(true);
+      return;
+    }
+
+    const availableStoreBrands = storeBrandsQuery.data ?? storeBrands;
+    const resolvedStoreBrandId =
+      storeBrandId || (isSuperAdmin ? availableStoreBrands[0]?.id : userStoreBrandId);
+
+    if (!resolvedStoreBrandId) {
+      clearStoreBrandData();
+      setIsLoading(false);
+      return;
+    }
+
+    const targetStoreBrand =
+      availableStoreBrands.find((brand) => brand.id === resolvedStoreBrandId) || null;
+
+    if (!targetStoreBrand) {
+      setDataError(`StoreBrand not found: ${resolvedStoreBrandId}`);
+      setIsLoading(false);
+      return;
+    }
+
+    if (currentStoreBrand?.id !== targetStoreBrand.id) {
+      setCurrentStoreBrand(targetStoreBrand);
+    }
   }, [
+    currentUser,
     storeBrandId,
-    currentUser?.id,
-    currentUser?.role,
-    currentUser?.storeBrandId,
+    storeBrands,
+    storeBrandsQuery.isLoading,
+    storeBrandsQuery.isFetching,
+    currentStoreBrand?.id,
     setCurrentStoreBrand,
-    setAllStoreBrands,
-    setAllLocations,
-    setSelectedLocation,
-    setNearbyEvents,
-    setProducts,
-    setProductAssets,
-    setAdVariants,
-    setLocationDeployments,
-    setStyleReferences,
-    setIsLoading,
+  ]);
+
+  useEffect(() => {
+    const firstError =
+      storeBrandsQuery.error ||
+      locationsQuery?.error ||
+      productsQuery?.error ||
+      adVariantsQuery?.error ||
+      eventsQuery?.error ||
+      deploymentsQuery?.error ||
+      styleReferencesQuery?.error;
+
+    if (firstError) {
+      const message =
+        firstError instanceof Error ? firstError.message : 'Failed to load data';
+      setDataError(message);
+      setIsLoading(false);
+      setDataLoaded(false);
+      return;
+    }
+
+    const isLoadingQueries =
+      storeBrandsQuery.isLoading ||
+      storeBrandsQuery.isFetching ||
+      (locationsQuery && (locationsQuery.isLoading || locationsQuery.isFetching || locationsQuery.status === 'pending')) ||
+      (productsQuery && (productsQuery.isLoading || productsQuery.isFetching || productsQuery.status === 'pending')) ||
+      (adVariantsQuery && (adVariantsQuery.isLoading || adVariantsQuery.isFetching || adVariantsQuery.status === 'pending')) ||
+      (eventsQuery && (eventsQuery.isLoading || eventsQuery.isFetching || eventsQuery.status === 'pending')) ||
+      (deploymentsQuery &&
+        (deploymentsQuery.isLoading || deploymentsQuery.isFetching || deploymentsQuery.status === 'pending')) ||
+      (styleReferencesQuery &&
+        (styleReferencesQuery.isLoading ||
+          styleReferencesQuery.isFetching ||
+          styleReferencesQuery.status === 'pending'));
+
+    if (isLoadingQueries) {
+      setIsLoading(true);
+      setDataLoaded(false);
+      return;
+    }
+
+    const allReady =
+      storeBrandsQuery.status === 'success' &&
+      [locationsQuery, productsQuery, adVariantsQuery, eventsQuery, deploymentsQuery, styleReferencesQuery].every(
+        (query) => {
+          if (!query) return true;
+          if (query.fetchStatus === 'idle' && query.status !== 'success') {
+            return true;
+          }
+          return query.status === 'success';
+        },
+      );
+
+    if (allReady && currentStoreBrand) {
+      setIsLoading(false);
+      setDataLoaded(true);
+      setDataError(null);
+    }
+  }, [
+    currentStoreBrand,
     setDataError,
     setDataLoaded,
+    setIsLoading,
+    locationsQuery?.error,
+    locationsQuery?.fetchStatus,
+    locationsQuery?.isFetching,
+    locationsQuery?.isLoading,
+    locationsQuery?.status,
+    productsQuery?.error,
+    productsQuery?.fetchStatus,
+    productsQuery?.isFetching,
+    productsQuery?.isLoading,
+    productsQuery?.status,
+    adVariantsQuery?.error,
+    adVariantsQuery?.fetchStatus,
+    adVariantsQuery?.isFetching,
+    adVariantsQuery?.isLoading,
+    adVariantsQuery?.status,
+    eventsQuery?.error,
+    eventsQuery?.fetchStatus,
+    eventsQuery?.isFetching,
+    eventsQuery?.isLoading,
+    eventsQuery?.status,
+    deploymentsQuery?.error,
+    deploymentsQuery?.fetchStatus,
+    deploymentsQuery?.isFetching,
+    deploymentsQuery?.isLoading,
+    deploymentsQuery?.status,
+    styleReferencesQuery?.error,
+    styleReferencesQuery?.fetchStatus,
+    styleReferencesQuery?.isFetching,
+    styleReferencesQuery?.isLoading,
+    styleReferencesQuery?.status,
+    storeBrandsQuery.error,
+    storeBrandsQuery.isFetching,
+    storeBrandsQuery.isLoading,
+    storeBrandsQuery.status,
   ]);
 }

@@ -1,67 +1,107 @@
-import { useAtom, useSetAtom, useAtomValue } from 'jotai';
+import { useEffect } from 'react';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
 import { productsAtom, productAssetsAtom, selectedProductAtom, currentStoreBrandAtom } from '../store/atoms';
 import type { Product } from '../types/dashboard';
-import { toast } from 'sonner';
 import {
+  fetchProductsByStoreBrand,
   createProduct as createProductService,
   updateProduct as updateProductService,
   deleteProduct as deleteProductService,
 } from '../services/supabase/productService';
-import { 
-  uploadAssetToStorage, 
+import {
+  uploadAssetToStorage,
   createProductAsset,
   updateProductAsset as updateProductAssetService,
   deleteProductAsset as deleteProductAssetService,
 } from '../services/supabase/productAssetService';
+
+const productQueryKeys = {
+  all: (storeBrandId: string | null) => ['products', storeBrandId] as const,
+};
 
 export function useSupabaseProducts() {
   const [products, setProducts] = useAtom(productsAtom);
   const setProductAssets = useSetAtom(productAssetsAtom);
   const setSelectedProduct = useSetAtom(selectedProductAtom);
   const currentStoreBrand = useAtomValue(currentStoreBrandAtom);
+  const storeBrandId = currentStoreBrand?.id ?? null;
+  const queryClient = useQueryClient();
 
-  const addProduct = async (product: Omit<Product, 'id' | 'createdAt' | 'assets'>): Promise<Product> => {
-    try {
-      const newProduct = await createProductService(product);
-      setProducts((prev) => [newProduct, ...prev]);
-      toast.success(`${product.name} added`);
-      return newProduct;
-    } catch (error) {
+  const productsQuery = useQuery({
+    queryKey: productQueryKeys.all(storeBrandId),
+    queryFn: () => fetchProductsByStoreBrand(storeBrandId!),
+    enabled: Boolean(storeBrandId),
+    staleTime: 5 * 60 * 1000,
+  });
+
+  useEffect(() => {
+    if (productsQuery.data) {
+      setProducts(productsQuery.data);
+      setProductAssets(productsQuery.data.flatMap((product) => product.assets));
+    } else if (!storeBrandId && !productsQuery.isLoading) {
+      setProducts([]);
+      setProductAssets([]);
+    }
+  }, [productsQuery.data, productsQuery.isLoading, setProducts, setProductAssets, storeBrandId]);
+
+  const invalidateProducts = () => {
+    if (storeBrandId) {
+      queryClient.invalidateQueries({ queryKey: productQueryKeys.all(storeBrandId) });
+    }
+  };
+
+  const createProductMutation = useMutation({
+    mutationFn: (product: Omit<Product, 'id' | 'createdAt' | 'assets'>) => createProductService(product),
+    onSuccess: (newProduct, variables) => {
+      queryClient.setQueryData<Product[]>(productQueryKeys.all(storeBrandId), (old = []) => [newProduct, ...old]);
+      toast.success(`${variables.name} added`);
+      invalidateProducts();
+    },
+    onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to add product';
       toast.error(message);
-      throw error;
-    }
-  };
+    },
+  });
 
-  const updateProduct = async (id: string, updates: Partial<Product>): Promise<void> => {
-    try {
-      const updated = await updateProductService(id, updates);
-      setProducts((prev) => prev.map((p) => (p.id === id ? updated : p)));
-      setProductAssets((prev) => [
-        ...prev.filter((a) => a.productId !== id),
-        ...updated.assets,
-      ]);
+  const updateProductMutation = useMutation({
+    mutationFn: ({ id, updates }: { id: string; updates: Partial<Product> }) =>
+      updateProductService(id, updates),
+    onSuccess: (updated) => {
+      queryClient.setQueryData<Product[]>(productQueryKeys.all(storeBrandId), (old = []) =>
+        old.map((product) => (product.id === updated.id ? updated : product)),
+      );
       toast.success('Product updated');
-    } catch (error) {
+      invalidateProducts();
+    },
+    onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to update product';
       toast.error(message);
-      throw error;
-    }
-  };
+    },
+  });
 
-  const deleteProduct = async (id: string): Promise<void> => {
-    const product = products.find((p) => p.id === id);
-    try {
-      await deleteProductService(id);
-      setProducts((prev) => prev.filter((p) => p.id !== id));
-      setProductAssets((prev) => prev.filter((a) => a.productId !== id));
-      toast.success(`${product?.name || 'Product'} deleted`);
-    } catch (error) {
+  const deleteProductMutation = useMutation({
+    mutationFn: (productId: string) => deleteProductService(productId),
+    onSuccess: (_data, productId) => {
+      const deletedProduct = products.find((product) => product.id === productId);
+      queryClient.setQueryData<Product[]>(productQueryKeys.all(storeBrandId), (old = []) =>
+        old.filter((product) => product.id !== productId),
+      );
+      toast.success(`${deletedProduct?.name || 'Product'} deleted`);
+      invalidateProducts();
+    },
+    onError: (error: unknown) => {
       const message = error instanceof Error ? error.message : 'Failed to delete product';
       toast.error(message);
-      throw error;
-    }
-  };
+    },
+  });
+
+  const addProduct = (product: Omit<Product, 'id' | 'createdAt' | 'assets'>) =>
+    createProductMutation.mutateAsync(product);
+  const updateProduct = (id: string, updates: Partial<Product>) =>
+    updateProductMutation.mutateAsync({ id, updates });
+  const deleteProduct = (id: string) => deleteProductMutation.mutateAsync(id);
 
   const toggleStock = async (id: string): Promise<void> => {
     const product = products.find((p) => p.id === id);
@@ -73,7 +113,8 @@ export function useSupabaseProducts() {
       const statusText = newStatus ? 'in stock' : 'out of stock';
       toast.success(`${product.name} marked ${statusText}`);
     } catch (error) {
-      toast.error('Failed to update stock status');
+      const message = error instanceof Error ? error.message : 'Failed to update stock status';
+      toast.error(message);
       throw error;
     }
   };
@@ -113,17 +154,14 @@ export function useSupabaseProducts() {
         isPrimary: false,
       });
 
-      setProductAssets((prev) => [...prev, asset]);
-      
-      const product = await getProductById(productId);
-      if (product) {
-        setProducts((prev) =>
-          prev.map((p) =>
-            p.id === productId ? { ...p, assets: [...p.assets, asset] } : p
-          )
-        );
-      }
+      queryClient.setQueryData<Product[]>(productQueryKeys.all(storeBrandId), (old = []) =>
+        old.map((product) =>
+          product.id === productId ? { ...product, assets: [...product.assets, asset] } : product,
+        ),
+      );
 
+      toast.success('Image uploaded');
+      invalidateProducts();
       return publicUrl;
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to upload image';
@@ -132,26 +170,27 @@ export function useSupabaseProducts() {
     }
   };
 
-  const updateAsset = async (assetId: string, productId: string, updates: Partial<{ isPrimary: boolean }>): Promise<void> => {
+  const updateAsset = async (
+    assetId: string,
+    productId: string,
+    updates: Partial<{ isPrimary: boolean }>,
+  ): Promise<void> => {
     try {
       const updatedAsset = await updateProductAssetService(assetId, updates);
-      
-      setProductAssets((prev) =>
-        prev.map((a) => (a.id === assetId ? updatedAsset : a))
+
+      queryClient.setQueryData<Product[]>(productQueryKeys.all(storeBrandId), (old = []) =>
+        old.map((product) =>
+          product.id === productId
+            ? {
+                ...product,
+                assets: product.assets.map((asset) => (asset.id === assetId ? updatedAsset : asset)),
+              }
+            : product,
+        ),
       );
-      
-      const product = getProductById(productId);
-      if (product) {
-        setProducts((prev) =>
-          prev.map((p) =>
-            p.id === productId
-              ? { ...p, assets: p.assets.map((a) => (a.id === assetId ? updatedAsset : a)) }
-              : p
-          )
-        );
-      }
-      
+
       toast.success('Asset updated');
+      invalidateProducts();
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to update asset';
       toast.error(message);
@@ -162,21 +201,17 @@ export function useSupabaseProducts() {
   const deleteAsset = async (assetId: string, productId: string): Promise<void> => {
     try {
       await deleteProductAssetService(assetId);
-      
-      setProductAssets((prev) => prev.filter((a) => a.id !== assetId));
-      
-      const product = getProductById(productId);
-      if (product) {
-        setProducts((prev) =>
-          prev.map((p) =>
-            p.id === productId
-              ? { ...p, assets: p.assets.filter((a) => a.id !== assetId) }
-              : p
-          )
-        );
-      }
-      
+
+      queryClient.setQueryData<Product[]>(productQueryKeys.all(storeBrandId), (old = []) =>
+        old.map((product) =>
+          product.id === productId
+            ? { ...product, assets: product.assets.filter((asset) => asset.id !== assetId) }
+            : product,
+        ),
+      );
+
       toast.success('Asset deleted');
+      invalidateProducts();
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to delete asset';
       toast.error(message);
@@ -186,6 +221,7 @@ export function useSupabaseProducts() {
 
   return {
     products,
+    productsQuery,
     addProduct,
     updateProduct,
     deleteProduct,
@@ -199,4 +235,3 @@ export function useSupabaseProducts() {
     deleteAsset,
   };
 }
-

@@ -1,0 +1,413 @@
+---
+alwaysApply: false
+---
+
+# Generalized Data Management Hook Pattern
+
+Here's how to apply this pattern to any data resource in your application:
+
+## Core Architecture
+
+```
+Custom Hook (e.g., useProducts)
+├── Query Hooks (reads)
+│   ├── Base query (all items)
+│   ├── Filtered queries (by status, category, etc.)
+│   └── Single item query (by ID)
+└── Mutation Hooks (writes)
+    ├── Create
+    ├── Update
+    ├── Delete
+    └── Custom actions (archive, publish, etc.)
+```
+
+## Step-by-Step Instructions
+
+### 1. **Setup Dependencies**
+
+```bash
+npm install @tanstack/react-query
+# Optional: state management
+npm install jotai  # or zustand, redux, etc.
+```
+
+### 2. **Create Your Data Hook Template**
+
+```typescript
+// hooks/use-[resource].tsx
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner'; // or your notification library
+
+// Define your types
+type YourResource = {
+  id: string;
+  // ... other fields
+};
+
+type CreateInput = Omit<YourResource, 'id' | 'createdAt' | 'updatedAt'>;
+type UpdateInput = Partial<CreateInput> & { id: string };
+
+export function useYourResource() {
+  const queryClient = useQueryClient();
+  
+  // ========================================
+  // QUERIES (Reads)
+  // ========================================
+  
+  // Base query - fetch all
+  const allResourcesQuery = useQuery({
+    queryKey: ['resources'],
+    queryFn: async () => {
+      // Replace with your data fetching logic:
+      // - fetch('/api/resources')
+      // - supabase.from('resources').select()
+      // - graphql query
+      // - firestore collection
+      const response = await fetch('/api/resources');
+      return response.json();
+    },
+    retry: 2,
+    staleTime: 5 * 60 * 1000, // 5 minutes
+  });
+
+  // Filtered query factory
+  const useResourcesByFilter = (filter: string, value: any) => {
+    return useQuery({
+      queryKey: ['resources', filter, value],
+      queryFn: async () => {
+        const response = await fetch(
+          `/api/resources?${filter}=${value}`
+        );
+        return response.json();
+      },
+      enabled: !!value,
+      retry: 2,
+    });
+  };
+
+  // Single resource query factory
+  const useResourceById = (id: string) => {
+    return useQuery({
+      queryKey: ['resource', id],
+      queryFn: async () => {
+        const response = await fetch(`/api/resources/${id}`);
+        return response.json();
+      },
+      enabled: !!id,
+      retry: 2,
+    });
+  };
+
+  // ========================================
+  // MUTATIONS (Writes)
+  // ========================================
+
+  // Create
+  const createMutation = useMutation({
+    mutationFn: async (data: CreateInput) => {
+      const response = await fetch('/api/resources', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      return response.json();
+    },
+    onSuccess: (newResource) => {
+      // Invalidate and refetch
+      queryClient.invalidateQueries({ queryKey: ['resources'] });
+      toast.success('Resource created successfully');
+    },
+    onError: (error: Error) => {
+      toast.error(`Failed to create: ${error.message}`);
+    },
+  });
+
+  // Update
+  const updateMutation = useMutation({
+    mutationFn: async ({ id, ...updates }: UpdateInput) => {
+      const response = await fetch(`/api/resources/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updates),
+      });
+      return response.json();
+    },
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['resources'] });
+      queryClient.invalidateQueries({ 
+        queryKey: ['resource', variables.id] 
+      });
+      toast.success('Resource updated');
+    },
+    onError: (error: Error) => {
+      toast.error(`Failed to update: ${error.message}`);
+    },
+  });
+
+  // Delete
+  const deleteMutation = useMutation({
+    mutationFn: async (id: string) => {
+      await fetch(`/api/resources/${id}`, {
+        method: 'DELETE',
+      });
+      return id;
+    },
+    onSuccess: (id) => {
+      queryClient.invalidateQueries({ queryKey: ['resources'] });
+      queryClient.invalidateQueries({ queryKey: ['resource', id] });
+      toast.success('Resource deleted');
+    },
+    onError: (error: Error) => {
+      toast.error(`Failed to delete: ${error.message}`);
+    },
+  });
+
+  // ========================================
+  // PUBLIC API
+  // ========================================
+
+  return {
+    // Query data
+    resources: allResourcesQuery.data || [],
+    isLoading: allResourcesQuery.isLoading,
+    error: allResourcesQuery.error,
+    
+    // Query functions
+    getResourcesByFilter: useResourcesByFilter,
+    getResourceById: useResourceById,
+    
+    // Mutation functions
+    create: createMutation.mutate,
+    update: updateMutation.mutate,
+    delete: deleteMutation.mutate,
+    
+    // Utility
+    refetch: allResourcesQuery.refetch,
+  };
+}
+```
+
+### 3. **Usage in Components**
+
+```typescript
+function MyComponent() {
+  const { 
+    resources, 
+    isLoading, 
+    create, 
+    update, 
+    delete: deleteResource,
+    getResourceById 
+  } = useYourResource();
+
+  // Use filtered query
+  const { data: activeResources } = getResourcesByFilter('status', 'active');
+  
+  // Use single resource
+  const { data: resource } = getResourceById('some-id');
+
+  const handleCreate = () => {
+    create({ name: 'New Resource' });
+  };
+
+  if (isLoading) return <div>Loading...</div>;
+
+  return (
+    <div>
+      {resources.map(r => (
+        <div key={r.id}>
+          {r.name}
+          <button onClick={() => deleteResource(r.id)}>Delete</button>
+        </div>
+      ))}
+      <button onClick={handleCreate}>Create</button>
+    </div>
+  );
+}
+```
+
+## 4. **Advanced Patterns**
+
+### Nested Resources (like fragments in snippets)
+
+```typescript
+// For child resources
+const createChildMutation = useMutation({
+  mutationFn: async ({ parentId, childData }: { 
+    parentId: string; 
+    childData: ChildInput 
+  }) => {
+    const response = await fetch(
+      `/api/resources/${parentId}/children`,
+      {
+        method: 'POST',
+        body: JSON.stringify(childData),
+      }
+    );
+    return response.json();
+  },
+  onSuccess: (_, variables) => {
+    // Invalidate parent to refresh nested data
+    queryClient.invalidateQueries({ 
+      queryKey: ['resource', variables.parentId] 
+    });
+  },
+});
+```
+
+### Optimistic Updates (for instant UI feedback)
+
+```typescript
+const updateMutation = useMutation({
+  mutationFn: async (updates: UpdateInput) => {
+    // ... API call
+  },
+  onMutate: async (newData) => {
+    // Cancel outgoing refetches
+    await queryClient.cancelQueries({ queryKey: ['resource', newData.id] });
+    
+    // Snapshot previous value
+    const previous = queryClient.getQueryData(['resource', newData.id]);
+    
+    // Optimistically update
+    queryClient.setQueryData(['resource', newData.id], newData);
+    
+    // Return context with snapshot
+    return { previous };
+  },
+  onError: (err, newData, context) => {
+    // Rollback on error
+    queryClient.setQueryData(
+      ['resource', newData.id], 
+      context?.previous
+    );
+  },
+  onSettled: (_, __, variables) => {
+    queryClient.invalidateQueries({ 
+      queryKey: ['resource', variables.id] 
+    });
+  },
+});
+```
+
+### Custom Actions
+
+```typescript
+const archiveMutation = useMutation({
+  mutationFn: async (id: string) => {
+    return fetch(`/api/resources/${id}/archive`, { 
+      method: 'POST' 
+    });
+  },
+  onSuccess: (_, id) => {
+    queryClient.invalidateQueries({ queryKey: ['resources'] });
+    queryClient.invalidateQueries({ queryKey: ['resource', id] });
+    toast.success('Archived successfully');
+  },
+});
+
+// Add to return object
+return {
+  // ...
+  archive: archiveMutation.mutate,
+};
+```
+
+## 5. **Backend Adapters**
+
+Make it backend-agnostic by creating adapter functions:
+
+```typescript
+// lib/data-adapter.ts
+export interface DataAdapter<T> {
+  getAll: () => Promise<T[]>;
+  getById: (id: string) => Promise<T>;
+  getByFilter: (filter: string, value: any) => Promise<T[]>;
+  create: (data: Partial<T>) => Promise<T>;
+  update: (id: string, data: Partial<T>) => Promise<T>;
+  delete: (id: string) => Promise<void>;
+}
+
+// Example: Supabase adapter
+export function createSupabaseAdapter<T>(
+  tableName: string
+): DataAdapter<T> {
+  return {
+    getAll: async () => {
+      const { data } = await supabase.from(tableName).select('*');
+      return data;
+    },
+    getById: async (id) => {
+      const { data } = await supabase
+        .from(tableName)
+        .select('*')
+        .eq('id', id)
+        .single();
+      return data;
+    },
+    // ... implement others
+  };
+}
+
+// Example: REST API adapter
+export function createRestAdapter<T>(
+  baseUrl: string
+): DataAdapter<T> {
+  return {
+    getAll: async () => {
+      const res = await fetch(baseUrl);
+      return res.json();
+    },
+    // ... implement others
+  };
+}
+
+// Use in your hook
+export function useYourResource(adapter: DataAdapter<YourResource>) {
+  const allResourcesQuery = useQuery({
+    queryKey: ['resources'],
+    queryFn: () => adapter.getAll(),
+  });
+  // ...
+}
+```
+
+## 6. **Key Principles**
+
+1. **Single Responsibility**: One hook per resource type
+2. **Query Keys**: Use hierarchical keys `['resource', 'filter', value]`
+3. **Cache Invalidation**: Always invalidate related queries after mutations
+4. **Error Handling**: Consistent error handling with user feedback
+5. **Type Safety**: Strongly type all inputs and outputs
+6. **Factory Pattern**: Return hook factories for dynamic queries
+7. **Separation of Concerns**: Keep API logic separate from component logic
+
+## 7. **Testing**
+
+```typescript
+import { renderHook, waitFor } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+
+test('creates resource', async () => {
+  const queryClient = new QueryClient();
+  const wrapper = ({ children }) => (
+    <QueryClientProvider client={queryClient}>
+      {children}
+    </QueryClientProvider>
+  );
+
+  const { result } = renderHook(() => useYourResource(), { wrapper });
+
+  act(() => {
+    result.current.create({ name: 'Test' });
+  });
+
+  await waitFor(() => {
+    expect(result.current.resources).toContainEqual(
+      expect.objectContaining({ name: 'Test' })
+    );
+  });
+});
+```
+
+This pattern gives you a consistent, maintainable approach to data management that scales across your entire application!

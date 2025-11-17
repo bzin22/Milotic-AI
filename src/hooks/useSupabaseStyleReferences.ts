@@ -1,7 +1,9 @@
+import { useEffect } from 'react';
 import { useAtom, useAtomValue } from 'jotai';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
 import { styleReferencesAtom, currentStoreBrandAtom } from '../store/atoms';
 import type { StyleReference } from '../types/dashboard';
-import { toast } from 'sonner';
 import {
   createStyleReference as createStyleReferenceService,
   uploadStyleReferenceToStorage,
@@ -10,25 +12,53 @@ import {
   deleteStyleReference as deleteStyleReferenceService,
 } from '../services/supabase/styleReferenceService';
 
+const styleReferenceQueryKeys = {
+  all: (storeBrandId: string | null) => ['styleReferences', storeBrandId] as const,
+};
+
 export function useSupabaseStyleReferences() {
   const [styleReferences, setStyleReferences] = useAtom(styleReferencesAtom);
   const currentStoreBrand = useAtomValue(currentStoreBrandAtom);
+  const storeBrandId = currentStoreBrand?.id ?? null;
+  const queryClient = useQueryClient();
+
+  const styleReferencesQuery = useQuery({
+    queryKey: styleReferenceQueryKeys.all(storeBrandId),
+    queryFn: () => fetchStyleReferences(storeBrandId!),
+    enabled: Boolean(storeBrandId),
+    staleTime: 5 * 60 * 1000,
+  });
+
+  useEffect(() => {
+    if (styleReferencesQuery.data) {
+      setStyleReferences(styleReferencesQuery.data);
+    } else if (!storeBrandId && !styleReferencesQuery.isLoading) {
+      setStyleReferences([]);
+    }
+  }, [styleReferencesQuery.data, styleReferencesQuery.isLoading, setStyleReferences, storeBrandId]);
+
+  const invalidateStyleReferences = () => {
+    if (storeBrandId) {
+      queryClient.invalidateQueries({ queryKey: styleReferenceQueryKeys.all(storeBrandId) });
+    }
+  };
 
   const addStyleReference = async (
     file: File,
     name: string,
     description?: string,
-    tags: string[] = []
+    tags: string[] = [],
   ): Promise<StyleReference> => {
     if (!currentStoreBrand) {
       throw new Error('No storeBrand selected');
     }
 
     try {
-      // Upload image to storage
-      const imageUrl = await uploadStyleReferenceToStorage(file, currentStoreBrand.brandName.toLowerCase().replace(/\s+/g, '-'));
+      const imageUrl = await uploadStyleReferenceToStorage(
+        file,
+        currentStoreBrand.brandName.toLowerCase().replace(/\s+/g, '-'),
+      );
 
-      // Create database record
       const styleReference = await createStyleReferenceService({
         storeBrandId: currentStoreBrand.id,
         name,
@@ -37,8 +67,12 @@ export function useSupabaseStyleReferences() {
         tags,
       });
 
-      setStyleReferences((prev) => [styleReference, ...prev]);
+      queryClient.setQueryData<StyleReference[]>(styleReferenceQueryKeys.all(storeBrandId), (old = []) => [
+        styleReference,
+        ...old,
+      ]);
       toast.success(`Style reference "${name}" added`);
+      invalidateStyleReferences();
       return styleReference;
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to add style reference';
@@ -49,12 +83,15 @@ export function useSupabaseStyleReferences() {
 
   const updateStyleReference = async (
     id: string,
-    updates: Partial<Omit<StyleReference, 'id' | 'createdAt' | 'storeBrandId'>>
+    updates: Partial<Omit<StyleReference, 'id' | 'createdAt' | 'storeBrandId'>>,
   ): Promise<void> => {
     try {
       const updated = await updateStyleReferenceService(id, updates);
-      setStyleReferences((prev) => prev.map((ref) => (ref.id === id ? updated : ref)));
+      queryClient.setQueryData<StyleReference[]>(styleReferenceQueryKeys.all(storeBrandId), (old = []) =>
+        old.map((ref) => (ref.id === updated.id ? updated : ref)),
+      );
       toast.success('Style reference updated');
+      invalidateStyleReferences();
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to update style reference';
       toast.error(message);
@@ -66,8 +103,11 @@ export function useSupabaseStyleReferences() {
     const styleRef = styleReferences.find((ref) => ref.id === id);
     try {
       await deleteStyleReferenceService(id);
-      setStyleReferences((prev) => prev.filter((ref) => ref.id !== id));
+      queryClient.setQueryData<StyleReference[]>(styleReferenceQueryKeys.all(storeBrandId), (old = []) =>
+        old.filter((ref) => ref.id !== id),
+      );
       toast.success(`Style reference "${styleRef?.name || 'Style'}" deleted`);
+      invalidateStyleReferences();
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to delete style reference';
       toast.error(message);
@@ -77,20 +117,18 @@ export function useSupabaseStyleReferences() {
 
   const loadStyleReferences = async (storeBrandId: string): Promise<void> => {
     try {
-      const refs = await fetchStyleReferences(storeBrandId);
-      setStyleReferences(refs);
+      await queryClient.invalidateQueries({ queryKey: styleReferenceQueryKeys.all(storeBrandId) });
     } catch (error) {
       console.error('Error loading style references:', error);
-      // Don't show toast for loading errors
     }
   };
 
   return {
     styleReferences,
+    styleReferencesQuery,
     addStyleReference,
     updateStyleReference,
     deleteStyleReference,
     loadStyleReferences,
   };
 }
-
