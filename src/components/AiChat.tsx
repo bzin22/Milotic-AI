@@ -1,12 +1,13 @@
 import { useState, useRef, useEffect } from 'react'
-import { useAtom, useSetAtom } from 'jotai'
+import { useAtom } from 'jotai'
 import { MessageCircle, X, Send, Mic, Upload, Sparkles } from 'lucide-react'
-import { chatMessagesAtom, isChatOpenAtom, adVariantsAtom } from '../store/atoms'
+import { chatMessagesAtom, isChatOpenAtom } from '../store/atoms'
 import type { ChatMessage, Product, AdVariant } from '../types/dashboard'
 import { toast } from 'sonner'
 import { ProductSelectorModal } from './ProductSelectorModal'
 import { VariantOptionsModal } from './VariantOptionsModal'
 import { generateVariantOptions, isOpenAIConfigured, isGeminiConfigured, type VariantOption } from '../services/aiService'
+import { useSupabaseAdVariants } from '../hooks/useSupabaseAdVariants'
 
 const quickActions = [
   { label: 'Generate variants', icon: Sparkles },
@@ -55,7 +56,7 @@ export function AiChat() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
-  const setAllVariants = useSetAtom(adVariantsAtom)
+  const { addVariant } = useSupabaseAdVariants()
 
   useEffect(() => {
     if (isOpen && inputRef.current) {
@@ -196,36 +197,34 @@ export function AiChat() {
     }
   }
 
-  const handleVariantsCreated = (variants: Omit<AdVariant, 'id' | 'createdAt'>[]) => {
-    // Add IDs and timestamps
-    const completeVariants: AdVariant[] = variants.map((v) => ({
-      ...v,
-      id: `ad-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
-      createdAt: new Date(),
-    })) as AdVariant[]
-    
-    // Add to state
-    setAllVariants((prev) => [...completeVariants, ...prev])
+  const handleVariantsCreated = async (variants: Omit<AdVariant, 'id' | 'createdAt'>[]) => {
+    try {
+      // Save each variant to the database
+      await Promise.all(variants.map(variant => addVariant(variant)))
 
-    const successMessage: ChatMessage = {
-      id: `msg-${Date.now()}-complete`,
-      role: 'assistant',
-      content: `🎉 Created ${variants.length} ad${variants.length > 1 ? 's' : ''} successfully! They're saved as drafts and ready for review.`,
-      timestamp: new Date(),
-    }
-    setMessages((prev) => [...prev, successMessage])
-
-    toast.success(
-      `Created ${variants.length} ad${variants.length > 1 ? 's' : ''}!`,
-      {
-        description: 'Review them in the draft section.',
+      const successMessage: ChatMessage = {
+        id: `msg-${Date.now()}-complete`,
+        role: 'assistant',
+        content: `🎉 Created ${variants.length} ad${variants.length > 1 ? 's' : ''} successfully! They're saved as drafts and ready for review.`,
+        timestamp: new Date(),
       }
-    )
+      setMessages((prev) => [...prev, successMessage])
 
-    // Close modal and reset state
-    setShowVariantOptions(false)
-    setVariantOptions([])
-    setSelectedProduct(null)
+      toast.success(
+        `Created ${variants.length} ad${variants.length > 1 ? 's' : ''}!`,
+        {
+          description: 'Review them in the draft section.',
+        }
+      )
+
+      // Close modal and reset state
+      setShowVariantOptions(false)
+      setVariantOptions([])
+      setSelectedProduct(null)
+    } catch (error) {
+      console.error('Failed to save variants:', error)
+      toast.error('Failed to save ad variants to database')
+    }
   }
 
   const handleQuickAction = (action: string) => {

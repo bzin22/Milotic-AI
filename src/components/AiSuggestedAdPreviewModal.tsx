@@ -2,11 +2,10 @@ import { X, Check, RefreshCw } from 'lucide-react'
 import type { AdVariant } from '../types/dashboard'
 import { Button } from './ui/button'
 import { useState } from 'react'
-import { useSetAtom } from 'jotai'
-import { adVariantsAtom } from '../store/atoms'
 import { generateImageFromDescription } from '../services/aiService'
 import { toast } from 'sonner'
 import { QRCodeSVG } from 'qrcode.react'
+import { useSupabaseAdVariants } from '../hooks/useSupabaseAdVariants'
 
 function buildOverlayGradient(color: string) {
   return `linear-gradient(to top, ${color}e6 0%, ${color}cc 60%, ${color}00 100%)`;
@@ -48,7 +47,7 @@ export function AiSuggestedAdPreviewModal({
   onReject 
 }: AiSuggestedAdPreviewModalProps) {
   const [isRegenerating, setIsRegenerating] = useState(false)
-  const setAdVariants = useSetAtom(adVariantsAtom)
+  const { updateVariant } = useSupabaseAdVariants()
   
   if (!variant) return null
 
@@ -56,9 +55,7 @@ export function AiSuggestedAdPreviewModal({
     setIsRegenerating(true)
     try {
       const newImageUrl = await generateImageFromDescription(variant.imageDescription, '16:9')
-      setAdVariants((prev) =>
-        prev.map((v) => (v.id === variant.id ? { ...v, imageUrl: newImageUrl } : v))
-      )
+      await updateVariant(variant.id, { imageUrl: newImageUrl })
       toast.success('Image regenerated successfully!')
     } catch (error) {
       console.error('Failed to regenerate image:', error)
